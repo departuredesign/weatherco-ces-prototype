@@ -111,7 +111,7 @@ button.ph{cursor:pointer}
 .scard .fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,17,65,.85)}
 .scard .fl.flip{animation:flap .16s ease-in-out}
 @keyframes flap{0%{transform:rotateX(0)}50%{transform:rotateX(80deg)}100%{transform:rotateX(0)}}
-.scard .sv b u{text-decoration:none;color:var(--accent);font-size:88px;margin-left:8px;transition:opacity .3s}
+.scard .sv b u{text-decoration:none;color:var(--accent);font-size:88px;margin-left:8px;transition:opacity .3s}.scard .sv b u.w{font:400 80px/1 var(--font-sans);letter-spacing:-.01em;margin-left:20px;padding-bottom:8px}
 .scard .sv span{font:300 36px/1.2 var(--font-sans);color:var(--ink-soft);transition:opacity .35s}
 .scard .sv em{position:absolute;top:-44px;left:0;font:500 18px/1 var(--font-mono);letter-spacing:.12em;color:var(--alert);font-style:normal;text-transform:uppercase;padding:10px 12px;border:2px dashed var(--alert);transition:opacity .3s}
 .scard .dots{position:absolute;top:36px;right:56px;display:flex;gap:10px}.scard .dots i{width:28px;height:4px;background:var(--line-soft);transition:background .3s}.scard .dots i.on{background:var(--accent)}
@@ -451,17 +451,17 @@ const tile=(v,u,label,s,f,extra='')=>`<div class="twc-card tile" style="padding:
 const PARTNERS=['amazon-logo-aws-logo','apple','arena-group','cbs','iata','jeep','kalshi','mapbox','nascar','nextdoor','nvidia','oppo','samsung','spotify','taboola-logo','tiktok','uber','ucar-ncar','united-airlines-7-logo','videoelephant','xai','yahoo'];
 const doornav=sec=>`<nav class="dnav" style="left:344px;top:96px;width:1480px">${DOORS.map(([id,l],i)=>`<button class="dbtn" data-go="${id}"${i+1===sec?' aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
 const n6=(v,u,l,f)=>`<div class="n${f?' fl':''}"><b>${v}<u>${u}</u></b><span>${l}</span>${f?`<em>${f}</em>`:''}</div>`;
-const STATS6=[['360','M','monthly average users globally','Confirm: 300/330/360M'],['4','B','monthly intent-based signals'],['50','','first-party audience segments'],['130','+','contextually relevant segments across industry verticals'],['750','+','articles and videos published monthly'],['90','%','of The Weather Channel app users opt in to share location']];
+const STATS6=[['360','Million','monthly average users globally','Confirm: 300/330/360M'],['4','Billion','monthly intent-based signals'],['50','','first-party audience segments'],['130','+','contextually relevant segments across industry verticals'],['750','+','articles and videos published monthly'],['90','%','of The Weather Channel app users opt in to share location']];
 function statCards(){[0,1].forEach(k=>{const card=$('#sc'+k);if(!card)return;const L=STATS6.filter((_,i)=>i%2===k),B=card.querySelector('b'),SP=card.querySelector('span'),EM=card.querySelector('em'),d=[...card.querySelectorAll('.dots i')];let i=0;
  const show=n=>{const [v,u,l,f]=L[n];d.forEach((e,j)=>e.classList.toggle('on',j===n));SP.style.opacity=0;EM.style.opacity=0;
-  const cells=[...v].map(()=>{const c=document.createElement('i');c.className='fl';c.textContent=' ';return c});const U=document.createElement('u');U.textContent=u;U.style.opacity=0;B.replaceChildren(...cells,U);
+  const cells=[...v].map(()=>{const c=document.createElement('i');c.className='fl';c.textContent=' ';return c});const U=document.createElement('u');U.textContent=u;if(u.length>1)U.className='w';U.style.opacity=0;B.replaceChildren(...cells,U);
   cells.forEach((c,j)=>{let t=0;const end=8+j*4;const iv=setInterval(()=>{if(!card.isConnected)return clearInterval(iv);t++;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');c.textContent=t>=end?v[j]:'0123456789'[Math.floor(Math.random()*10)];if(t>=end){clearInterval(iv);if(j===cells.length-1){U.style.opacity=1;SP.textContent=l;SP.style.opacity=1;if(f&&NOTES){EM.textContent=f;EM.style.opacity=1}}}},110)})};
  setTimeout(()=>{if(!card.isConnected)return;show(0);TIMERS.push(setInterval(()=>{i=(i+1)%L.length;show(i)},6000))},k*3000+300)})}
 const D5={id:'d5',name:'Four doors',grid:true,
  screens:[['attract','0 Attract · four doors',0],['signals','1 Wired for Weather · signals',1],['agent','2 Weather Agent · explore',2],['success','3 Customer Success',3],['end','4 End card',4]],
  secs:{1:'signals',2:'agent',3:'success'},
  after:{attract(){statCards()}},
- frame:(inner,sec)=>`${inner}${A(96,96,0,`<button data-go="attract" aria-label="The Weather Company, home" style="width:200px;height:80px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',48)}</button>`)}${S.screen==='attract'?'':doornav(sec)}`,
+ frame:(inner,sec)=>`${inner}${A(96,80,0,`<button data-go="attract" aria-label="The Weather Company, home" style="width:200px;height:112px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',112)}</button>`)}${S.screen==='attract'?'':doornav(sec)}`,
  r:{
   attract:()=>img(0,0,1920,1080,'Desktop.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))')+img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))','loop')+
    doornav(0)+
