@@ -14,10 +14,15 @@
    LAYOUT: thin switcher bar on top (H hides it), stage centred below */
 html,body{height:100%;margin:0;overflow:hidden;background:#000616}
 *{box-sizing:border-box}
-#bar{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#000a28;border-bottom:1px solid rgba(51,177,255,.25);font:500 14px/1 var(--font-sans);color:#c1c7cd;z-index:10;overflow-x:auto;white-space:nowrap}
+#bar{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#000a28;border-bottom:1px solid rgba(51,177,255,.25);font:500 14px/1 var(--font-sans);color:#c1c7cd;z-index:10;overflow:hidden;white-space:nowrap}
 #bar .bt{font:500 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#33b1ff;margin-right:8px}
 #bar button,#bar select,#bar label{font:500 14px/1 var(--font-sans);height:36px;padding:0 12px;border-radius:2px;background:transparent;color:#c1c7cd;border:1px solid rgba(193,199,205,.25);cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none}
-#bar select{background:#000a28;max-width:280px}
+#bar select{background:#000a28;max-width:280px;min-width:0}
+#bar #dirs{color:#fff;border-color:#0f62fe;font-weight:600}
+#bar .lbl2{font:500 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#a2a9b0}
+@media (max-width:1360px){#bar .bt,#bar .lbl2{display:none}#bar select{max-width:230px}}
+@media (max-width:1100px){#bar label,#fs{display:none}}
+@media (max-width:860px){#restart,#prev,#next{display:none}#bar select{max-width:180px}#hide{font-size:0 !important}#hide::after{content:"Hide";font-size:14px}}
 #bar button:active{background:#041a52}
 #bar .dir[aria-pressed=true]{background:#0f62fe;border-color:#0f62fe;color:#fff}
 #bar .sp{flex:1}
@@ -100,8 +105,10 @@ button.ph{cursor:pointer}
 </head>
 <body>
 <header id="bar">
-  <span class="bt">TWC CES · prototype</span>
-  <span id="dirs"></span>
+  <span class="bt">TWC CES</span>
+  <span class="lbl2">Select prototype</span>
+  <select id="dirs" aria-label="Select prototype"></select>
+  <span class="lbl2">Screen</span>
   <select id="sel" aria-label="Jump to screen"></select>
   <button id="prev" aria-label="Previous screen">‹</button>
   <button id="next" aria-label="Next screen">›</button>
@@ -512,14 +519,14 @@ function hideIdle(re){clearInterval(idleCd);const o=$('#idleov');if(o)o.remove()
 stage.addEventListener('pointerdown',poke,true);
 
 /* ---------- switcher bar ---------- */
-$('#dirs').innerHTML=Object.values(DIRS).map((d,i)=>`<button class="dir" data-d="${d.id}">${i+1} ${d.name}</button>`).join(' ');
-$('#dirs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)switchDir(b.dataset.d)});
+$('#dirs').innerHTML=Object.values(DIRS).map((d,i)=>`<option value="${d.id}">Prototype ${i+1}: ${d.name}</option>`).join('');
+$('#dirs').addEventListener('change',e=>switchDir(e.target.value));
 function switchDir(id){
  if(id===S.dir)return;const cur=S.screen;S.dir=id;
  let t=has(cur)?cur:(id==='d5'?ALIAS5[cur]:ALIAS[cur]);go(t||'attract');
 }
 function syncBar(){
- document.querySelectorAll('#dirs .dir').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.dir));
+ $('#dirs').value=S.dir;
  const sel=$('#sel');sel.innerHTML=D().screens.map(([id,l])=>`<option value="${id}">${l}</option>`).join('');sel.value=S.screen;
 }
 $('#sel').addEventListener('change',e=>go(e.target.value));
