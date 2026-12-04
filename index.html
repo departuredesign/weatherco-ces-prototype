@@ -104,6 +104,11 @@ button.ph{cursor:pointer}
 .dbtn[aria-current]::before{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:#fff;opacity:.85;transform-origin:left;animation:dfill 1.2s var(--ease-standard,ease) both,dglow 2.4s 1.2s ease-in-out infinite}
 @keyframes dfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes dglow{50%{opacity:.35}}
+.adprev{display:flex;gap:32px;align-items:center;padding:20px;background:rgba(0,17,65,.55);border:2px solid var(--line-soft);border-radius:12px;transition:opacity .3s}
+.adprev img{height:100%;max-width:56%;object-fit:contain;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:filter .3s}
+.adprev.off img{filter:grayscale(1) brightness(.5)}.adprev.off{opacity:.8}
+.adcap{flex:1;min-width:0}
+.adprev.v{flex-direction:column;align-items:stretch;gap:20px}.adprev.v img{height:auto;max-height:240px;max-width:100%;align-self:center}.adprev.v .adcap{flex:0}.adprev.v .adcap p:last-child{display:none}
 .scard{position:relative;height:350px;padding:48px 56px;background:rgba(0,17,65,.55);border:2px solid var(--line-soft);border-radius:12px;overflow:hidden;backdrop-filter:blur(6px)}
 .scard .sv{position:absolute;inset:72px 56px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px}
 .scard .sv b{display:flex;align-items:flex-end;font:500 136px/1 var(--font-mono);color:#fff;letter-spacing:-.02em}
@@ -206,9 +211,11 @@ const CASE_ROT=['ecoflow','mccormick','elf','chloraseptic'];
 const CITIES={Tampa:[76,74],Phoenix:[20,62],Chicago:[60,26]};
 const DAYS=['Fri','Sat','Sun','Mon','Day 15'];
 const DAYFULL={Fri:'Friday',Sat:'Saturday',Sun:'Sunday',Mon:'Monday','Day 15':'day 15'};
-const SCORES={Tampa:{Grills:[72,87,84,58,64],Sunscreen:[80,91,88,76,70]},Phoenix:{Grills:[61,66,63,49,70],Sunscreen:[94,96,95,92,90]},Chicago:{Grills:[38,44,52,30,61],Sunscreen:[22,27,35,18,40]}};
+const SCORES={Tampa:{Grills:[72,87,84,58,64],Sunscreen:[80,91,88,76,70],Power:[58,46,52,82,80],'Sore throat':[30,28,26,34,22]},Phoenix:{Grills:[61,66,63,49,70],Sunscreen:[94,96,95,92,90],Power:[40,38,36,62,64],'Sore throat':[24,22,20,30,18]},Chicago:{Grills:[38,44,52,30,61],Sunscreen:[22,27,35,18,40],Power:[72,81,60,90,52],'Sore throat':[84,88,76,93,62]}};
 const WX={Tampa:['Partly sunny, 74°','Sunny, 70°','Sunny, 72°','Showers, 69°','Warm, 78°'],Phoenix:['Clear, 71°','Clear, 73°','Clear, 75°','Windy, 66°','Hot, 84°'],Chicago:['Cloudy, 38°','Cold, 34°','Sunny, 41°','Snow, 29°','Mild, 52°']};
-const PROD={Grills:{noun:'grilling',ch:'Social',label:'Grilling',why:'a branded grilling forecast'},Sunscreen:{noun:'sunscreen',ch:'DOOH',label:'Sunscreen',why:'sunny-day creative on screens outside'}};
+const PROD={Grills:{noun:'grilling',ch:'Social',label:'Grilling',why:'a branded grilling forecast',hold:'Spend where it’s warmer',ad:'ad-grillmates.jpg',brand:'McCormick Grill Mates'},Sunscreen:{noun:'sunscreen',ch:'DOOH',label:'Sunscreen',why:'sunny-day creative on screens outside',hold:'Spend where it’s sunnier',ad:'ad-elf-sunscreen.jpg',brand:'e.l.f. SKIN'},Power:{noun:'backup power',ch:'Mobile',label:'Backup power',why:'a power-outage ad before the storm hits',hold:'Spend where storms are coming',ad:'ad-ecoflow.jpg',brand:'EcoFlow'},'Sore throat':{noun:'sore throat',ch:'CTV',label:'Sore throat',why:'cold-and-flu creative while the cold snap lasts',hold:'Spend where it’s colder',ad:'ad-chloraseptic.jpg',brand:'Chloraseptic'}};
+const PRODS=Object.keys(PROD);
+const adPrev=(e,w,h,v)=>{const on=e.lvl!=='low';return `<div class="adprev${on?'':' off'}${v?' v':''}" style="width:${w}px;height:${h?h+'px':'auto'}"><img src="assets/ads/${e.p.ad}" alt="${e.p.brand} ad"><div class="adcap">${eb(on?`The ad · ${e.p.ch}`:'Ad on hold','margin:0')}<p class="h3" style="margin:12px 0 0">${e.p.brand}</p><p style="margin:12px 0 0;font:300 28px/1.3 var(--font-sans);color:var(--ink-soft)">${on?`Serves in ${S.city}, ${e.dayFull}.`:`Paused for ${S.city}, ${e.dayFull}.`}</p></div></div>`};
 const ATTRACT=['Weather: the original influencer.','Turn the forecast into your next move.','25 billion forecasts a day. Each one is a signal.','Your customers check the weather. So should your media plan.','Sunny Saturday? Somebody’s about to sell a lot of charcoal.'];
 const SIGNALS={
  purchase:{chip:'Purchase',title:'Purchase signals',line:'A 68 to 71°F weekend lifts grilling, ZIP by ZIP.',kind:'meter',index:'Grilling index',score:87,photo:'Grill aisle',flag:'SCORE IS [GUESS] UNTIL 12/8'},
@@ -227,11 +234,11 @@ const cs=()=>CASES[S.caseId];
 function ex(){
  const i=Math.max(0,DAYS.indexOf(S.day)),score=SCORES[S.city][S.prod][i],wx=WX[S.city][i],p=PROD[S.prod];
  const lvl=score>=75?'high':score>=55?'average':'low';
- const move=lvl==='high'?`Run a ${p.noun} ad on ${p.ch}.`:lvl==='average'?`Run a light ${p.noun} ad, ${p.ch} only.`:`Hold the ${p.noun} ad. Spend where it’s warmer.`;
+ const move=lvl==='high'?`Run a ${p.noun} ad on ${p.ch}.`:lvl==='average'?`Run a light ${p.noun} ad, ${p.ch} only.`:`Hold the ${p.noun} ad. ${p.hold}.`;
  const wk=S.day==='Sat'||S.day==='Sun';
  const reason=`${wx}${wk?' and a weekend':''}: ${p.noun} demand runs ${lvl}${lvl==='high'?`, so the move is ${p.why}`:''}.`;
  const mind={Cloudy:'enduring',Cold:'enduring',Snow:'enduring',Showers:'relishing',Hot:'cocooning'}[wx.split(/[ ,]/)[0]]||'creating';
- return {score,wx,move,reason,mind,p,dayFull:DAYFULL[S.day]};
+ return {score,wx,move,reason,mind,p,lvl,dayFull:DAYFULL[S.day]};
 }
 
 /* ---------- helpers ---------- */
@@ -269,7 +276,7 @@ const skyStat=(v,size='numeral-l')=>v.val==null?stat('—','',v.stat,NI+' [CONFI
 const caseStat=(c,size='numeral-l',note=true)=>(c.val==null?stat('—','',c.label,'',size):stat(c.pre+num(c.val,c.dec,'case'),c.unit,c.label+(note&&c.note?` (${c.note})`:''),c.src,size))+(c.flag?`<div class="mt2">${flag(c.flag)}</div>`:'')+(S.noCase?`<div class="mt2">${flag('NO RELISHING CASE YET [NEED]')}</div>`:'');
 const pulse=(t,at='')=>`<div class="twc-attract" ${at}><span class="twc-attract__pulse"></span>${t}</div>`;
 const fcCard=(k,act,w)=>{const f=FC[k];return `<button class="twc-card twc-card--forecast fc ${S.fc===k?'is-selected':''}" data-act="${act}" data-v="${k}" ${w?`style="width:${w}px"`:''}><span class="twc-card__day">${f.day}</span><span class="twc-card__temp">${f.big}</span><span class="twc-card__cond">${f.cond}</span></button>`};
-const mapPh=(w,h,label)=>`<div class="ph mapph" style="width:${w}px;height:${h}px"><span>${label}</span>${Object.entries(CITIES).map(([c,[x,y]])=>`<button class="dot ${S.city===c?'on':''}" style="left:${x}%;top:${y}%" data-act="city" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>`;
+const mapPh=(w,h,label)=>`<div class="ph mapph" style="width:${w}px;height:${h?h+'px':'auto'}"><span>${label}</span>${Object.entries(CITIES).map(([c,[x,y]])=>`<button class="dot ${S.city===c?'on':''}" style="left:${x}%;top:${y}%" data-act="city" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>`;
 const chipsRow=(arr,key,act)=>`<div class="row" style="gap:16px">${arr.map(v=>chip(v,S[key]===v,`data-act="${act}" data-v="${v}"`)).join('')}</div>`;
 function summary(){
  if(S.src==='ex'){const e=ex();return `You asked about ${e.p.noun} in ${S.city}, ${e.dayFull}. Your next move: ${lc(e.move)}`}
@@ -320,8 +327,8 @@ const D1={id:'d1',name:'Split horizon',
    A(96,736,0,btn('Ask the agent','data-go="agent"'))+
    A(864,192,960,`<div class="row" style="gap:24px;flex-wrap:nowrap">${bug('Illustrative scenario')}${flag(s.flag)}</div><p class="h3 mt">${s.head}</p>${tb(s.move,'margin:32px 0')}${indicator(s,'ix')}<div class="row mt">${mtag(s.mind,s.mindLabel)}${s.ch.map(schip).join('')}</div>`)},
   agent:()=>{const e=ex();return A(96,96,576,eb('Where · when · what'))+A(864,96,960,eb('Your next move'))+
-   A(96,160,576,`<div style="display:flex;flex-direction:column;gap:24px">${mapPh(576,220,'Map · tap a city')}${chipsRow(Object.keys(CITIES),'city','city')}${eb('When · next 15 days','margin:0')}${chipsRow(['Fri','Sat','Sun','Day 15'],'day','day')}${eb('What','margin:0')}${chipsRow(['Grills','Sunscreen'],'prod','prod')}</div>`)+
-   A(864,160,960,`<div class="row" style="gap:24px">${bug('Illustrative scenario')}${flag('SAMPLE DATA [GUESS]')}</div><div class="mt">${stat(num(e.score,0,'ex'),'/100',`${e.p.label} score · ${S.city}, ${e.dayFull}`,'Weather Agent sample [GUESS]')}</div><p class="h3 mt">${e.move}</p><div class="row mt" style="gap:24px">${btn('Talk to us','data-go="end"')}${btn('Who is winning','data-go="win"','twc-btn--secondary')}</div>`)},
+   A(96,160,576,`<div style="display:flex;flex-direction:column;gap:24px">${mapPh(576,220,'Map · tap a city')}${chipsRow(Object.keys(CITIES),'city','city')}${eb('When · next 15 days','margin:0')}${chipsRow(['Fri','Sat','Sun','Day 15'],'day','day')}${eb('What','margin:0')}${chipsRow(PRODS,'prod','prod')}</div>`)+
+   A(864,160,960,`<div class="row" style="gap:24px">${bug('Illustrative scenario')}${flag('SAMPLE DATA [GUESS]')}</div><div class="mt">${stat(num(e.score,0,'ex'),'/100',`${e.p.label} score · ${S.city}, ${e.dayFull}`,'Weather Agent sample [GUESS]')}</div><p class="h3 mt" style="max-width:540px">${e.move}</p><div class="row mt" style="gap:24px">${btn('Talk to us','data-go="end"')}${btn('Who is winning','data-go="win"','twc-btn--secondary')}</div>`)+A(1448,208,376,adPrev(e,376,0,1))},
   win:()=>{const c=cs();return A(96,96,576,eb('Forecast used'))+A(864,96,960,eb('The result'))+
    A(96,300,576,`<p class="h3">${c.signal}</p><div style="margin:32px 0"><span class="twc-trigger">${c.trig}</span></div>${tb(c.support)}`)+
    A(864,192,960,`<p class="h3" style="margin-bottom:32px">${c.brand}</p>${caseStat(c)}<div class="row mt" style="gap:24px">${btn('Talk to us','data-go="end"')}${btn('More brands','data-act="nextcase"','twc-btn--secondary')}</div>`)},
@@ -488,8 +495,8 @@ const D5={id:'d5',name:'Four doors',grid:true,
    A(96,430,1728,`<div class="row">${Object.entries(SIGNALS).map(([k,s])=>chip(s.chip,S.signal===k,`data-act="signal" data-v="${k}"`)).join('')}</div>`)+
    img(96,560,820,420,SIGIMG[S.signal],'rgba(0,17,65,.40)','desat')+
    A(984,560,840,`<p class="h3">${g.title}</p>${tb(g.line,'margin:16px 0 40px')}${indicator(g,'sig',840)}<div class="mt">${flag(g.flag)}</div>`)},
-  agent:()=>{const e=ex();return A(96,220,760,`<div class="twc-card" style="padding:32px;gap:16px">${eb('1 · Where','margin:0')}${mapPh(696,180,'Map · tap a city')}${chipsRow(Object.keys(CITIES),'city','city')}${eb('2 · When · next 15 days','margin:0')}${chipsRow(['Fri','Sat','Sun','Day 15'],'day','day')}${eb('3 · What','margin:0')}${chipsRow(['Grills','Sunscreen'],'prod','prod')}</div>`)+
-   A(904,220,920,`<div class="row" style="gap:24px">${bug('Illustrative scenario')}${flag('SAMPLE DATA [GUESS]')}</div><div class="mt">${meter(`${e.p.label} score · ${S.city}, ${e.dayFull}`,e.score,'ex',920)}</div><p class="h3 mt">${e.move}</p>${tb(e.reason,'margin-top:24px')}`)},
+  agent:()=>{const e=ex();return A(96,220,760,`<div class="twc-card" style="padding:32px;gap:16px">${eb('1 · Where','margin:0')}${mapPh(696,180,'Map · tap a city')}${chipsRow(Object.keys(CITIES),'city','city')}${eb('2 · When · next 15 days','margin:0')}${chipsRow(['Fri','Sat','Sun','Day 15'],'day','day')}${eb('3 · What','margin:0')}${chipsRow(PRODS,'prod','prod')}</div>`)+
+   A(904,220,920,`<div class="row" style="gap:24px">${bug('Illustrative scenario')}${flag('SAMPLE DATA [GUESS]')}</div><div class="mt">${meter(`${e.p.label} score · ${S.city}, ${e.dayFull}`,e.score,'ex',920)}</div><p class="h3 mt">${e.move}</p>${tb(e.reason,'margin-top:24px')}`)+A(904,700,920,adPrev(e,920,300))},
   success:()=>{const c=cs();return img(160,208,700,560,CASEIMG[S.caseId][0],'rgba(0,17,65,.40)','desat')+
    A(24,472,0,`<button class="sidearrow" data-act="prevcase" aria-label="Previous brand">‹</button>`)+R(24,472,`<button class="sidearrow" data-act="nextcase" aria-label="Next brand">›</button>`)+
    A(920,208,860,`<div style="height:72px;display:flex;align-items:center">${plogo(CASEIMG[S.caseId][1],48,c.brand)}</div>`+`<div class="mt">${eb('Customer success')}</div>`+hl(c.head[0],c.head[1])+
