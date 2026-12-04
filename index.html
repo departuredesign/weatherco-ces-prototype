@@ -101,7 +101,7 @@ button.ph{cursor:pointer}
 .dbtn::after{content:"›";font:300 40px/1 var(--font-sans);opacity:.8}
 .dbtn:active{transform:scale(.98)}
 .dbtn[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
-.dbtn[aria-current]::before{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:#fff;opacity:.85;transform-origin:left;animation:dfill 1.2s var(--ease-standard,ease) both,dglow 2.4s 1.2s ease-in-out infinite}
+
 @keyframes dfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes dglow{50%{opacity:.35}}
 .prow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -114,13 +114,13 @@ button.ph{cursor:pointer}
 .prow2{grid-template-columns:1fr 1fr;gap:16px}.prow2 .pbtn{font-size:28px;padding:0 20px;gap:16px}
 .fcgrid5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .fcgrid5 .twc-card--forecast{min-height:0;width:auto;height:168px;padding:20px 24px;gap:4px;justify-content:space-between}.fcgrid5 .twc-card__temp{font-size:64px}.fcgrid5 .twc-card__day{font-size:20px}.fcgrid5 .twc-card__cond{font-size:24px}
-.adbig{position:relative;height:460px;display:flex;align-items:center;justify-content:center;background:#000b2b;border:2px solid var(--line-soft);border-radius:12px;overflow:hidden}
+.adbig{position:relative;height:540px;display:flex;align-items:center;justify-content:center;background:#000b2b;border:2px solid var(--line-soft);border-radius:12px;overflow:hidden}
 .adbig img{max-width:100%;max-height:100%;object-fit:contain;transition:filter .3s}
 .adbig.off img{filter:grayscale(1) brightness(.45)}
 .adtag{position:absolute;left:20px;top:20px;padding:10px 16px;background:rgba(0,17,65,.88);border-radius:6px;font:500 20px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .adbig.off .adtag{color:var(--ink-soft)}
 .adbug{position:absolute;right:16px;bottom:16px}.adbug .twc-bug{font-size:18px;padding:8px 12px;background:rgba(0,17,65,.9)}
-.res5 .twc-meter{gap:10px}.res5 .twc-meter__score{font-size:80px}.res5 .twc-meter__name{font-size:30px}.res5 .twc-meter__track{height:16px}.res5 .twc-meter__scale{display:none}
+.res5 .twc-meter{gap:8px}.res5 .twc-meter__head{align-items:flex-end}.res5 .twc-meter__score{font-size:56px}.res5 .twc-meter__name{font-size:26px}.res5 .twc-meter__track{height:10px}.res5 .h3{font-size:34px;line-height:1.2}.res5 .tb{font-size:22px!important;line-height:1.35}.res5 .twc-meter__scale{display:none}
 .adprev{display:flex;gap:32px;align-items:center;padding:20px;background:rgba(0,17,65,.55);border:2px solid var(--line-soft);border-radius:12px;transition:opacity .3s}
 .adprev img{height:100%;max-width:56%;object-fit:contain;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:filter .3s}
 .adprev.off img{filter:grayscale(1) brightness(.5)}.adprev.off{opacity:.8}
@@ -355,7 +355,7 @@ const D1={id:'d1',name:'Split horizon',
    A(864,192,960,`<div class="row" style="gap:24px;flex-wrap:nowrap">${bug('Illustrative scenario')}${flag(s.flag)}</div><p class="h3 mt">${s.head}</p>${tb(s.move,'margin:32px 0')}${indicator(s,'ix')}<div class="row mt">${mtag(s.mind,s.mindLabel)}${s.ch.map(schip).join('')}</div>`)},
   agent:()=>{const e=ex();return A(96,96,576,eb('Where · when · what'))+
    A(96,160,576,`<div style="display:flex;flex-direction:column;gap:24px">${mapPh(576,220,'Map · tap a city')}${chipsRow(Object.keys(CITIES),'city','city')}${eb('When · next 15 days','margin:0')}${chipsRow(['Fri','Sat','Sun','Day 15'],'day','day')}${eb('What','margin:0')}${chipsRow(PRODS,'prod','prod')}</div>`)+
-   A(864,96,960,`<div class="row" style="justify-content:space-between">${eb(e.lvl!=='low'?`Your next move · ${e.p.ch} · ${e.p.brand}`:`Ad on hold · ${e.p.brand}`,'margin:0')}</div><div class="adbig${e.lvl!=='low'?'':' off'}" style="height:420px;margin-top:16px"><img src="assets/ads/${e.p.ad}" alt="${e.p.brand} ad"><span class="adbug">${bug('Illustrative scenario')}</span></div><div class="res5" style="margin-top:20px">${meter(`${e.p.label} score · ${S.city}, ${e.dayFull}`,e.score,'ex',960)}<p class="h3" style="margin:8px 0 0">${e.move}</p></div><div class="row" style="gap:24px;margin-top:20px">${btn('Talk to us','data-go="end"')}${btn('Who is winning','data-go="win"','twc-btn--secondary')}</div>`)},
+   A(864,96,960,`<div class="row" style="justify-content:space-between">${eb(e.p.brand,'margin:0')}</div><div class="adbig${e.lvl!=='low'?'':' off'}" style="height:470px;margin-top:16px"><img src="assets/ads/${e.p.ad}" alt="${e.p.brand} ad"></div><div class="res5" style="margin-top:20px">${meter(`${e.p.label} score · ${S.city}, ${e.dayFull}`,e.score,'ex',960)}<p class="h3" style="margin:8px 0 0">${e.move}</p></div><div class="row" style="gap:24px;margin-top:20px">${btn('Talk to us','data-go="end"')}${btn('Who is winning','data-go="win"','twc-btn--secondary')}</div>`)},
   win:()=>{const c=cs();return A(96,96,576,eb('Forecast used'))+A(864,96,960,eb('The result'))+
    A(96,300,576,`<p class="h3">${c.signal}</p><div style="margin:32px 0"><span class="twc-trigger">${c.trig}</span></div>${tb(c.support)}`)+
    A(864,192,960,`<p class="h3" style="margin-bottom:32px">${c.brand}</p>${caseStat(c)}<div class="row mt" style="gap:24px">${btn('Talk to us','data-go="end"')}${btn('More brands','data-act="nextcase"','twc-btn--secondary')}</div>`)},
@@ -522,8 +522,8 @@ const D5={id:'d5',name:'Four doors',grid:true,
    A(96,430,1728,`<div class="row">${Object.entries(SIGNALS).map(([k,s])=>chip(s.chip,S.signal===k,`data-act="signal" data-v="${k}"`)).join('')}</div>`)+
    img(96,560,820,420,SIGIMG[S.signal],'rgba(0,17,65,.40)','desat')+
    A(984,560,840,`<p class="h3">${g.title}</p>${tb(g.line,'margin:16px 0 40px')}${indicator(g,'sig',840)}<div class="mt">${flag(g.flag)}</div>`)},
-  agent:()=>{const e=ex5();const on=e.lvl!=='low';return A(96,212,760,`${eb('1 · Pick a product','margin:0 0 16px')}<div class="prow prow2">${PRODS.map(k=>`<button class="pbtn${S.prod===k?' on':''}" data-act="prod5" data-v="${k}">${pIcon(k)}<span>${k}</span></button>`).join('')}</div>${eb('2 · Pick the weather','margin:40px 0 16px')}<div class="fcgrid5">${FCK.map(k=>fcCard(k,'fc5')).join('')}<div style="display:flex;align-items:flex-end;justify-content:flex-start">${bug('Illustrative scenario')}</div></div>`)+
-   A(920,212,904,`${eb(on?`The ad · ${e.p.ch} · ${e.p.brand}`:`Ad on hold · ${e.p.brand}`,'margin:0 0 16px')}<div class="adbig${on?'':' off'}"><img src="assets/ads/${e.p.ad}" alt="${e.p.brand} ad"></div><div class="res5" style="margin-top:28px">${meter(`${e.p.label} score · ${e.where}`,e.score,'ex',904)}<p class="h3" style="margin:12px 0 0">${e.move}</p>${tb(e.reason,'margin-top:8px;font-size:26px')}</div>`)},
+  agent:()=>{const e=ex5();const on=e.lvl!=='low';return A(96,212,760,`${eb('1 · Pick a product','margin:0 0 16px')}<div class="prow prow2">${PRODS.map(k=>`<button class="pbtn${S.prod===k?' on':''}" data-act="prod5" data-v="${k}">${pIcon(k)}<span>${k}</span></button>`).join('')}</div>${eb('2 · Pick the weather','margin:40px 0 16px')}<div class="fcgrid5">${FCK.map(k=>fcCard(k,'fc5')).join('')}</div>`)+
+   A(920,212,904,`${eb(e.p.brand,'margin:0 0 16px')}<div class="adbig${on?'':' off'}"><img src="assets/ads/${e.p.ad}" alt="${e.p.brand} ad"></div><div class="res5" style="margin-top:20px">${meter(`${e.p.label} score · ${e.where}`,e.score,'ex',904)}<p class="h3" style="margin:10px 0 0">${e.move}</p>${tb(e.reason,'margin-top:4px')}</div>`)},
   success:()=>{const c=cs();return img(160,208,700,560,CASEIMG[S.caseId][0],'rgba(0,17,65,.40)','desat')+
    A(24,472,0,`<button class="sidearrow" data-act="prevcase" aria-label="Previous brand">‹</button>`)+R(24,472,`<button class="sidearrow" data-act="nextcase" aria-label="Next brand">›</button>`)+
    A(920,208,860,`<div style="height:72px;display:flex;align-items:center">${plogo(CASEIMG[S.caseId][1],48,c.brand)}</div>`+`<div class="mt">${eb('Customer success')}</div>`+hl(c.head[0],c.head[1])+
