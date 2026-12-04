@@ -96,6 +96,27 @@ button.ph{cursor:pointer}
 .tile .flag{position:absolute;top:32px;right:32px}
 .mbtn{border:0;background:transparent;cursor:pointer}
 .mbtn[aria-pressed=true]{background:var(--surface-raised);box-shadow:inset 0 0 0 4px var(--mindset)}
+.dnav{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dbtn{position:relative;height:96px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px;background:var(--surface-raised,rgba(255,255,255,.06));border:2px solid var(--line,#33508a);border-radius:12px;color:var(--ink-soft,#c1c7cd);font:600 26px/1.15 var(--font-sans);text-align:left;cursor:pointer;overflow:hidden;transition:background .2s,border-color .2s}
+.dbtn::after{content:"›";font:300 44px/1 var(--font-sans);opacity:.8}
+.dbtn:active{transform:scale(.98)}
+.dbtn[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.dbtn[aria-current]::before{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:#fff;opacity:.85;transform-origin:left;animation:dfill 1.2s var(--ease-standard,ease) both,dglow 2.4s 1.2s ease-in-out infinite}
+@keyframes dfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dglow{50%{opacity:.35}}
+.nums6{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.nums6 .n{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--line-soft)}
+.nums6 .n b{font:500 56px/1 var(--font-mono);color:var(--ink)}.nums6 .n b span{font:inherit;color:inherit}.nums6 .n b u{text-decoration:none;color:var(--accent);font-size:32px}
+.nums6 .n span{font:400 22px/1.25 var(--font-sans);color:var(--ink-soft)}
+.nums6 .n.fl{border-top:2px dashed var(--alert)}.nums6 .n em{font:500 16px/1 var(--font-mono);letter-spacing:.12em;color:var(--alert);font-style:normal;text-transform:uppercase}
+.marq{overflow:hidden;flex:1;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marq>div{display:flex;gap:64px;align-items:center;width:max-content;animation:marq 40s linear infinite}
+.marq img{height:40px;width:auto;opacity:.75;display:block}
+@keyframes marq{to{transform:translateX(-50%)}}
+.caserow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cbtn{height:96px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:2px solid var(--line-soft);border-radius:12px;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.cbtn[aria-current]{opacity:1;border-color:var(--accent);box-shadow:0 0 0 6px var(--glow,rgba(51,177,255,.25))}
+.sidearrow{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:rgba(0,17,65,.7);border:2px solid var(--ink-soft,#c1c7cd);color:#fff;font:300 56px/1 var(--font-sans);cursor:pointer}
 .cdots{display:flex;gap:12px}.cdots i{width:48px;height:6px;border-radius:2px;background:var(--line-soft)}.cdots i.on{background:var(--accent)}
 .twc-btn--round{font-size:44px;font-weight:300}
 .idle{position:absolute;inset:0;background:rgba(0,10,40,.82);display:grid;place-items:center;z-index:5}
@@ -414,16 +435,20 @@ const D4={id:'d4',name:'The Explainer',grid:true,
 /* ---------- Direction 5: Four doors ---------- */
 const DOORS=[['wired','Wired for Weather'],['signals','Ad Solutions'],['agent','Weather Agent'],['success','Customer Success']];
 const tile=(v,u,label,s,f,extra='')=>`<div class="twc-card tile" style="padding:40px;${extra}">${f?flag(f):''}${stat(v,u,label,s,'numeral-m')}</div>`;
+const PARTNERS=['amazon-logo-aws-logo','apple','arena-group','cbs','iata','jeep','kalshi','mapbox','nascar','nextdoor','nvidia','oppo','samsung','spotify','taboola-logo','tiktok','uber','ucar-ncar','united-airlines-7-logo','videoelephant','xai','yahoo'];
+const doornav=sec=>`<nav class="dnav" style="left:344px;top:96px;width:1480px">${DOORS.map(([id,l],i)=>`<button class="dbtn" data-go="${id}"${i+1===sec?' aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
+const n6=(v,u,l,f)=>`<div class="n${f?' fl':''}"><b>${v}<u>${u}</u></b><span>${l}</span>${f?`<em>${f}</em>`:''}</div>`;
 const D5={id:'d5',name:'Four doors',grid:true,
- screens:[['attract','0 Attract · four doors',0],['audience','1 What it is · our audience',0],['wired','2 Wired for Weather',1],['signals','3a Ad Solutions · signals',2],['agent','3b Weather Agent · explore',3],['success','4 Customer Success',4],['end','5 End card',5]],
+ screens:[['attract','0 Attract · four doors',0],['wired','2 Wired for Weather',1],['signals','3a Ad Solutions · signals',2],['agent','3b Weather Agent · explore',3],['success','4 Customer Success',4],['end','5 End card',5]],
  secs:{1:'wired',2:'signals',3:'agent',4:'success'},
- frame:(inner,sec)=>`${inner}${A(96,96,0,`<button data-go="attract" aria-label="The Weather Company, home" style="width:200px;height:80px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',48)}</button>`)}${S.screen==='attract'?'':rail(DOORS.map(d=>d[1]),sec,{top:96,left:344,width:1480,next:true})}`,
+ frame:(inner,sec)=>`${inner}${A(96,96,0,`<button data-go="attract" aria-label="The Weather Company, home" style="width:200px;height:80px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',48)}</button>`)}${S.screen==='attract'?'':doornav(sec)}`,
  r:{
-  attract:()=>img(0,0,1920,1080,'Desktop.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))')+img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))','loop')+R(96,96,pulse('Touch a door to start'))+
-   A(96,300,1400,eb('The Weather Company')+hl('Advertising that','harnesses Mother Nature.','headline-1'))+
-   A(96,590,1728,`<div class="row" style="gap:24px">${DOORS.map(([id,l],i)=>btn(l,`data-go="${id}"`,i?'twc-btn--secondary':'')).join('')}</div>`)+
-   A(96,736,0,btn('Our audience in six numbers','data-go="audience"','twc-btn--tertiary'))+
-   A(96,900,1728,`<div class="row" style="gap:24px">${eb('Trusted by','margin:0 24px 0 0;color:var(--ink-muted)')}${['nvidia','samsung','spotify','uber'].map(n=>`<span style="display:flex;align-items:center;height:72px;padding:0 16px">${wlogo(n+'.png',40,.7,n)}</span>`).join('')}${flag('LOGOS NEED CLEARANCE')}</div>`)+
+  attract:()=>img(0,0,1920,1080,'Desktop.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))')+img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))','loop')+
+   R(96,104,flag('LOGOS NEED CLEARANCE'))+
+   A(96,236,1400,eb('The Weather Company')+hl('Advertising that','harnesses Mother Nature.','headline-1'))+
+   A(96,520,1728,`<div class="row" style="gap:24px">${DOORS.map(([id,l],i)=>btn(l,`data-go="${id}"`,i?'twc-btn--secondary':'')).join('')}</div>`)+
+   A(96,680,1728,`<div class="nums6">${[n6(num(360,0,'a1'),'M','monthly average users globally','Confirm: 300/330/360M'),n6(num(4,0,'a2'),'B','monthly intent-based signals'),n6(num(50,0,'a3'),'','first-party audience segments'),n6(num(130,0,'a4'),'+','contextually relevant segments across industry verticals'),n6(num(750,0,'a5'),'+','articles and videos published monthly'),n6(num(90,0,'a6'),'%','of The Weather Channel app users opt in to share location')].join('')}</div>`)+
+   A(96,900,1728,`<div class="row" style="gap:32px;flex-wrap:nowrap">${eb('Trusted by','margin:0;color:var(--ink-muted);white-space:nowrap')}<div class="marq"><div>${[...PARTNERS,...PARTNERS].map(n=>`<img src="${AS}${n}.png" alt="${n}">`).join('')}</div></div></div>`)+
    R(96,1000,`<p class="slabel">Photo loop · storm, field [NEED: snow]</p>`),
   audience:()=>A(96,208,1500,eb('What it is')+hl('Our audience,','in six numbers.'))+
    A(96,360,1728,`<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;gap:24px">${[
@@ -445,12 +470,12 @@ const D5={id:'d5',name:'Four doors',grid:true,
    img(96,560,820,420,SIGIMG[S.signal],'rgba(0,17,65,.40)','desat')+
    A(984,560,840,`<p class="h3">${g.title}</p>${tb(g.line,'margin:16px 0 40px')}${indicator(g,'sig',840)}<div class="mt">${flag(g.flag)}</div>`)},
   agent:()=>{const e=ex();return A(96,220,760,`<div class="twc-card" style="padding:32px;gap:16px">${eb('1 · Where','margin:0')}${mapPh(696,180,'Map · tap a city')}${chipsRow(Object.keys(CITIES),'city','city')}${eb('2 · When · next 15 days','margin:0')}${chipsRow(['Fri','Sat','Sun','Day 15'],'day','day')}${eb('3 · What','margin:0')}${chipsRow(['Grills','Sunscreen'],'prod','prod')}</div>`)+
-   A(904,220,920,`<div class="row" style="gap:24px">${bug('Illustrative scenario')}${flag('SAMPLE DATA [GUESS]')}</div><div class="mt">${meter(`${e.p.label} score · ${S.city}, ${e.dayFull}`,e.score,'ex',920)}</div><p class="h3 mt">${e.move}</p>${tb(e.reason,'margin-top:24px')}<div class="row mt" style="gap:24px">${mtag(e.mind,cap(e.mind))}${btn('Talk to us','data-go="end"')}</div>`)},
-  success:()=>{const c=cs(),i=CASE_ROT.indexOf(S.caseId);return img(96,220,760,600,CASEIMG[S.caseId][0],'rgba(0,17,65,.40)','desat')+
-   A(96,860,760,`<div class="row" style="gap:32px">${btn('‹','data-act="prevcase" aria-label="Previous brand"','twc-btn--secondary twc-btn--round')}<div class="cdots">${CASE_ROT.map((k,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>${btn('›','data-act="nextcase" aria-label="Next brand"','twc-btn--secondary twc-btn--round')}</div>`)+
-   A(904,220,920,`<div style="height:72px;display:flex;align-items:center">${plogo(CASEIMG[S.caseId][1],48,c.brand)}</div>`+`<div class="mt">${eb('Customer success')}</div>`+hl(c.head[0],c.head[1])+
-    `<div class="row mt" style="gap:96px;align-items:flex-start">${S.caseId==='ecoflow'?stat(num(8.1,1,'c1'),'x','average ROI, hurricane season 2023','EcoFlow case, 2023','numeral-m')+`<div>${stat(num(8,0,'c2'),'%','awareness lift','Ben’s site design','numeral-m')}<div class="mt2">${flag('UNVERIFIED')}</div></div>`:caseStat(c,'numeral-m')}</div>`+
-    `<div class="mt">${btn('Talk to us','data-go="end"')}</div>`)},
+   A(904,220,920,`<div class="row" style="gap:24px">${bug('Illustrative scenario')}${flag('SAMPLE DATA [GUESS]')}</div><div class="mt">${meter(`${e.p.label} score · ${S.city}, ${e.dayFull}`,e.score,'ex',920)}</div><p class="h3 mt">${e.move}</p>${tb(e.reason,'margin-top:24px')}`)},
+  success:()=>{const c=cs();return img(160,208,700,560,CASEIMG[S.caseId][0],'rgba(0,17,65,.40)','desat')+
+   A(24,472,0,`<button class="sidearrow" data-act="prevcase" aria-label="Previous brand">‹</button>`)+R(24,472,`<button class="sidearrow" data-act="nextcase" aria-label="Next brand">›</button>`)+
+   A(920,208,860,`<div style="height:72px;display:flex;align-items:center">${plogo(CASEIMG[S.caseId][1],48,c.brand)}</div>`+`<div class="mt">${eb('Customer success')}</div>`+hl(c.head[0],c.head[1])+
+    `<div class="row mt" style="gap:64px;align-items:flex-start;flex-wrap:nowrap">${S.caseId==='ecoflow'?stat(num(8.1,1,'c1'),'x','average ROI, hurricane season 2023','EcoFlow case, 2023','numeral-m')+`<div>${stat(num(8,0,'c2'),'%','awareness lift','Ben’s site design','numeral-m')}<div class="mt2">${flag('UNVERIFIED')}</div></div>`:caseStat({...c,flag:null},'numeral-m')+(c.flag?`<div style="align-self:center">${flag(c.flag)}</div>`:'')}</div>`)+
+   A(160,920,1600,`<div class="caserow">${CASE_ROT.map(k=>`<button class="cbtn" data-act="case5" data-v="${k}" aria-label="${CASES[k].brand}"${k===S.caseId?' aria-current="true"':''}>${plogo(CASEIMG[k][1],40,CASES[k].brand)}</button>`).join('')}</div>`)},
   end:()=>endScreen(96,220)
  }
 };
@@ -458,7 +483,7 @@ const D5={id:'d5',name:'Four doors',grid:true,
 const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5};
 const D=()=>DIRS[S.dir];
 const ALIAS={audience:'what',wired:'why',signals:'apply',success:'win',more:'win'};
-const ALIAS5={what:'audience',why:'wired',apply:'signals',win:'success',more:'success'};
+const ALIAS5={what:'attract',audience:'attract',why:'wired',apply:'signals',win:'success',more:'success'};
 
 /* ---------- render ---------- */
 function clearTimers(){TIMERS.forEach(t=>clearInterval(t));TIMERS=[]}
@@ -474,6 +499,7 @@ function render(isNew){
  if(d.after&&d.after[S.screen])d.after[S.screen]();
  if(S.screen==='end')countdown();
  if(S.dir==='d1'&&S.screen==='what')bindDrag();
+ if(S.dir==='d5'&&S.screen==='success')bindSwipe();
  syncBar();
  const h='#'+S.dir+'-'+S.screen;if(location.hash!==h)location.replace(h);
 }
@@ -491,6 +517,9 @@ function animate(){
  });
 }
 function countdown(){let n=30;TIMERS.push(setInterval(()=>{n--;const el=$('#cd');if(el)el.textContent='Starting over in '+n;if(n<=0)go('attract')},1000))}
+function bindSwipe(){const el=stage.querySelector('.scr');if(!el)return;let x0=null;
+ el.addEventListener('pointerdown',e=>{x0=e.clientX});
+ el.addEventListener('pointerup',e=>{if(x0===null)return;const dx=(e.clientX-x0)/(stage.getBoundingClientRect().width/1920);x0=null;if(Math.abs(dx)>120){const i=Math.max(0,CASE_ROT.indexOf(S.caseId));S.caseId=CASE_ROT[(i+(dx<0?1:3))%4];upd()}});}
 function bindDrag(){
  const h=$('#drag'),fill=$('#dragfill');if(!h)return;let sx=null,dx=0;
  h.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;h.setPointerCapture(e.pointerId);h.style.cursor='grabbing'});
@@ -510,6 +539,7 @@ function act(a,v){
   case 'city':case 'day':case 'prod':S[a]=v;S.src='ex';return upd();
   case 'who':matchCase();return go('win');
   case 'nextcase':case 'prevcase':{const i=Math.max(0,CASE_ROT.indexOf(S.caseId));S.caseId=CASE_ROT[(i+(a==='nextcase'?1:3))%4];S.noCase=false;return upd()}
+  case 'case5':S.caseId=v;S.noCase=false;return upd();
   case 'setcase':S.caseId=v;S.noCase=false;return go('win');
   case 'grid':S.grid=!S.grid;return upd();
   case 'signal':S.signal=v;return upd();
