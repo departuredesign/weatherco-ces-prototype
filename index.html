@@ -137,7 +137,7 @@ button.ph{cursor:pointer}
 .img::after{content:"";position:absolute;inset:0;background:var(--sc,rgba(0,17,65,.72))}
 .img.desat{filter:saturate(.7)}
 .mapcard{position:relative;background:#fff;border:1px solid var(--hairline,#c1c7cd);padding:0 0 48px}
-.stag{position:absolute;right:16px;bottom:16px;z-index:1;font:500 20px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);font-style:normal}
+.stag{display:none;position:absolute;right:16px;bottom:16px;z-index:1;font:500 20px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);font-style:normal}
 .wlogo{filter:brightness(0) invert(1);display:block}
 .lplate{display:inline-flex;align-items:center;background:#fff;padding:10px 16px;border-radius:2px}
 .lplate img{display:block;width:auto;height:auto}
@@ -255,7 +255,9 @@ const src=t=>`<p class="twc-source">${t}</p>`;
 const btn=(l,at,k='')=>`<button class="twc-btn ${k}" ${at}>${l}</button>`;
 const chip=(l,on,at)=>`<button class="twc-chip" aria-pressed="${!!on}" ${at}>${l}</button>`;
 const schip=l=>`<span class="twc-chip static">${l}</span>`;
-const flag=t=>`<span class="flag">${t}</span>`;
+/* Review notes are kept in review-log.md, not on screen. Set NOTES=true to show them again. */
+const NOTES=false;
+const flag=t=>NOTES?`<span class="flag">${t}</span>`:'';
 const bug=t=>`<span class="twc-bug">${t}</span>`;
 const num=(v,d,k)=>`<span data-count="${v}" data-dec="${d||0}" data-key="${k}">${fmt(v,d)}</span>`;
 const mtag=(m,l)=>`<span class="twc-mindset ${m?'twc-mindset--'+m:''}" ${m?'':'style="--mindset:var(--alert)"'}>${l}</span>`;
@@ -333,7 +335,7 @@ const D1={id:'d1',name:'Split horizon',
 
 /* ---------- Direction 2: On air ---------- */
 const lowerThird=(t,r='')=>A(96,760,1728,`<div class="lt"><p class="lt__t" id="lt">${t}</p><div class="lt__r">${r}</div></div>`);
-const slabel=(t,y=200,x=0,w=1920)=>A(x,y,w,`<p class="slabel">${t}</p>`,'pointer-events:none');
+const slabel=(t,y=200,x=0,w=1920)=>!NOTES?'':A(x,y,w,`<p class="slabel">${t}</p>`,'pointer-events:none');
 const D2={id:'d2',name:'On air',
  screens:[['attract','0 Attract',0],['what','1 What it is',1],['why','2 Why it matters',2],['apply','3a How it applies · pick a forecast',3],['agent','3b How it applies · Weather Agent',3],['win','4 Who is winning',4],['end','5 End card',5]],
  secs:{1:'what',2:'why',3:'apply',4:'win'},tap:{attract:'what'},
@@ -453,7 +455,7 @@ const STATS6=[['360','M','monthly average users globally','Confirm: 300/330/360M
 function statCards(){[0,1].forEach(k=>{const card=$('#sc'+k);if(!card)return;const L=STATS6.filter((_,i)=>i%2===k),B=card.querySelector('b'),SP=card.querySelector('span'),EM=card.querySelector('em'),d=[...card.querySelectorAll('.dots i')];let i=0;
  const show=n=>{const [v,u,l,f]=L[n];d.forEach((e,j)=>e.classList.toggle('on',j===n));SP.style.opacity=0;EM.style.opacity=0;
   const cells=[...v].map(()=>{const c=document.createElement('i');c.className='fl';c.textContent=' ';return c});const U=document.createElement('u');U.textContent=u;U.style.opacity=0;B.replaceChildren(...cells,U);
-  cells.forEach((c,j)=>{let t=0;const end=8+j*4;const iv=setInterval(()=>{if(!card.isConnected)return clearInterval(iv);t++;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');c.textContent=t>=end?v[j]:'0123456789'[Math.floor(Math.random()*10)];if(t>=end){clearInterval(iv);if(j===cells.length-1){U.style.opacity=1;SP.textContent=l;SP.style.opacity=1;if(f){EM.textContent=f;EM.style.opacity=1}}}},110)})};
+  cells.forEach((c,j)=>{let t=0;const end=8+j*4;const iv=setInterval(()=>{if(!card.isConnected)return clearInterval(iv);t++;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');c.textContent=t>=end?v[j]:'0123456789'[Math.floor(Math.random()*10)];if(t>=end){clearInterval(iv);if(j===cells.length-1){U.style.opacity=1;SP.textContent=l;SP.style.opacity=1;if(f&&NOTES){EM.textContent=f;EM.style.opacity=1}}}},110)})};
  setTimeout(()=>{if(!card.isConnected)return;show(0);TIMERS.push(setInterval(()=>{i=(i+1)%L.length;show(i)},6000))},k*3000+300)})}
 const D5={id:'d5',name:'Four doors',grid:true,
  screens:[['attract','0 Attract · four doors',0],['signals','1 Wired for Weather · signals',1],['agent','2 Weather Agent · explore',2],['success','3 Customer Success',3],['end','4 End card',4]],
@@ -466,7 +468,7 @@ const D5={id:'d5',name:'Four doors',grid:true,
    A(96,232,1600,hl('Advertising that','harnesses Mother Nature.','headline-1'))+
    A(96,500,1728,`<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${[0,1].map(k=>`<div class="scard" id="sc${k}"><div class="dots">${[0,1,2].map(j=>`<i></i>`).join('')}</div><div class="sv"><b></b><span></span><em style="opacity:0"></em></div></div>`).join('')}</div>`)+
    A(96,900,1728,`<div class="row" style="gap:32px;flex-wrap:nowrap">${eb('Trusted by','margin:0;color:var(--ink-muted);white-space:nowrap')}<div class="marq"><div>${[...PARTNERS,...PARTNERS].map(n=>`<img src="${AS}${n}.png" alt="${n}">`).join('')}</div></div></div>`)+
-   A(96,992,0,flag('LOGOS NEED CLEARANCE'))+R(96,1000,`<p class="slabel">Photo loop · storm, field [NEED: snow]</p>`),
+   A(96,992,0,flag('LOGOS NEED CLEARANCE'))+slabel('Photo loop · storm, field [NEED: snow]',1000),
   audience:()=>A(96,208,1500,eb('What it is')+hl('Our audience,','in six numbers.'))+
    A(96,360,1728,`<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;gap:24px">${[
     tile(num(25,0,'a1'),'B','forecasts a day','Proven Accuracy page'),
@@ -517,9 +519,11 @@ function render(isNew){
  if(S.screen==='end')countdown();
  if(S.dir==='d1'&&S.screen==='what')bindDrag();
  if(S.dir==='d5'&&S.screen==='success')bindSwipe();
+ if(!NOTES)stripNotes(stage);
  syncBar();
  const h='#'+S.dir+'-'+S.screen;if(location.hash!==h){try{history.replaceState(history.state,'',h)}catch(e){}}
 }
+function stripNotes(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];let n;while((n=w.nextNode()))if(/\[(GUESS|CONFIRM|NEED[^\]]*)\]/.test(n.textContent))ns.push(n);ns.forEach(n=>{n.textContent=n.textContent.replace(/\s*·?\s*\[(GUESS|CONFIRM|NEED[^\]]*)\]/g,'').trim()})}
 function animate(){
  stage.querySelectorAll('[data-count]').forEach(el=>{
   const t=+el.dataset.count,dec=+el.dataset.dec,k=el.dataset.key,f=k in LAST?LAST[k]:0;LAST[k]=t;
