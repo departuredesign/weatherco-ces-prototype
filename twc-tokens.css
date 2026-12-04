@@ -1,0 +1,162 @@
+/* TWC CES Touchscreen tokens, generated from tokens.json. Night is the default; add data-theme="day" to switch. */
+
+@font-face { font-family: "IBM Plex Sans"; font-weight: 300; font-style: normal; font-display: block; src: url("fonts/IBMPlexSans-300.woff2") format("woff2"); }
+
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; font-display: block; src: url("fonts/IBMPlexSans-400.woff2") format("woff2"); }
+
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-style: normal; font-display: block; src: url("fonts/IBMPlexSans-500.woff2") format("woff2"); }
+
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: normal; font-display: block; src: url("fonts/IBMPlexSans-600.woff2") format("woff2"); }
+
+@font-face { font-family: "IBM Plex Sans"; font-weight: 700; font-style: normal; font-display: block; src: url("fonts/IBMPlexSans-700.woff2") format("woff2"); }
+
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: block; src: url("fonts/IBMPlexMono-400.woff2") format("woff2"); }
+
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: block; src: url("fonts/IBMPlexMono-500.woff2") format("woff2"); }
+
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-style: normal; font-display: block; src: url("fonts/IBMPlexMono-600.woff2") format("woff2"); }
+
+:root, [data-theme="night"] {
+  --surface: #001141;
+  --surface-raised: #041a52;
+  --surface-sunken: #000a28;
+  --scrim: rgba(0, 12, 44, 0.68);
+  --ink: #ffffff;
+  --ink-soft: #c1c7cd;
+  --ink-muted: #a2a9b0;
+  --accent: #33b1ff;
+  --action: #0f62fe;
+  --action-pressed: #002d9c;
+  --on-action: #ffffff;
+  --link: #78a9ff;
+  --brand-blue: #002d9c;
+  --brand-cyan: #33b1ff;
+  --line: rgba(51, 177, 255, 0.25);
+  --line-soft: rgba(193, 199, 205, 0.14);
+  --grid-line: rgba(51, 177, 255, 0.05);
+  --glow: rgba(51, 177, 255, 0.22);
+  --focus: #33b1ff;
+  --mindset-creating: #f1c21b;
+  --mindset-relishing: #be95ff;
+  --mindset-enduring: #3ddbd9;
+  --mindset-cocooning: #ff832b;
+  --alert: #fa4d56;
+  --index-1: #012749;
+  --index-2: #00539a;
+  --index-3: #0072c3;
+  --index-4: #33b1ff;
+  --index-5: #bae6ff;
+  --shadow-focus: 0 0 0 4px #33b1ff;
+  --shadow-lift: 0 16px 48px rgba(0, 10, 40, 0.6);
+}
+
+[data-theme="day"] {
+  --surface: #ffffff;
+  --surface-raised: #f2f4f8;
+  --surface-sunken: #dde1e6;
+  --scrim: rgba(255, 255, 255, 0.8);
+  --ink: #001141;
+  --ink-soft: #4a5157;
+  --ink-muted: #697077;
+  --accent: #0072c3;
+  --action: #0f62fe;
+  --action-pressed: #002d9c;
+  --on-action: #ffffff;
+  --link: #0f62fe;
+  --brand-blue: #002d9c;
+  --brand-cyan: #33b1ff;
+  --line: #dde1e6;
+  --line-soft: #e1e6ec;
+  --grid-line: rgba(0, 17, 65, 0.05);
+  --glow: rgba(15, 98, 254, 0.1);
+  --focus: #0f62fe;
+  --mindset-creating: #8e6a00;
+  --mindset-relishing: #6929c4;
+  --mindset-enduring: #007d79;
+  --mindset-cocooning: #ba4e00;
+  --alert: #da1e28;
+  --index-1: #e5f6ff;
+  --index-2: #bae6ff;
+  --index-3: #82cfff;
+  --index-4: #1192e8;
+  --index-5: #00539a;
+  --shadow-focus: 0 0 0 4px #0f62fe;
+  --shadow-lift: 0 16px 48px rgba(0, 17, 65, 0.16);
+}
+
+:root {
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+  --space-10: 192px;
+  /* radius */
+  --radius-0: 0px;
+  --radius-1: 2px;
+  --radius-2: 10px;
+  --radius-round: 50%;
+  /* layout */
+  --stage-width: 1920px;
+  --stage-height: 1080px;
+  --safe-margin: 96px;
+  --gutter: 32px;
+  --columns: 12;
+  --seam: 768px;
+  --reach-top: 360px;
+  --rail-height: 96px;
+  /* touch */
+  --touch-min: 80px;
+  --touch-primary: 112px;
+  --touch-gap: 24px;
+  --drag-handle: 120px;
+  /* duration */
+  --duration-instant: 70ms;
+  --duration-fast: 110ms;
+  --duration-moderate: 240ms;
+  --duration-slow: 400ms;
+  --duration-hero: 700ms;
+  --idle-timeout: 45s;
+  /* easing */
+  --ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-entrance: cubic-bezier(0, 0, 0.38, 0.9);
+  --ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+  --ease-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);
+}
+
+.display { font-family: var(--font-sans); font-size: 128px; line-height: 1.0; font-weight: 300; letter-spacing: -0.01em; }
+
+.headline-1 { font-family: var(--font-sans); font-size: 88px; line-height: 1.05; font-weight: 300; letter-spacing: -0.01em; }
+
+.headline-2 { font-family: var(--font-sans); font-size: 64px; line-height: 1.1; font-weight: 300; letter-spacing: -0.01em; }
+
+.headline-3 { font-family: var(--font-sans); font-size: 44px; line-height: 1.2; font-weight: 400; letter-spacing: -0.005em; }
+
+.numeral-xl { font-family: var(--font-mono); font-size: 480px; line-height: 0.9; font-weight: 400; letter-spacing: -0.04em; }
+
+.numeral-l { font-family: var(--font-mono); font-size: 240px; line-height: 0.95; font-weight: 400; letter-spacing: -0.03em; }
+
+.numeral-m { font-family: var(--font-mono); font-size: 120px; line-height: 1.0; font-weight: 400; letter-spacing: -0.02em; }
+
+.numeral-s { font-family: var(--font-mono); font-size: 64px; line-height: 1.0; font-weight: 500; letter-spacing: -0.01em; }
+
+.body-l { font-family: var(--font-sans); font-size: 36px; line-height: 1.35; font-weight: 400; }
+
+.body { font-family: var(--font-sans); font-size: 30px; line-height: 1.4; font-weight: 400; }
+
+.label { font-family: var(--font-sans); font-size: 30px; line-height: 1.2; font-weight: 600; }
+
+.label-s { font-family: var(--font-sans); font-size: 24px; line-height: 1.2; font-weight: 600; }
+
+.eyebrow { font-family: var(--font-mono); font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.source { font-family: var(--font-mono); font-size: 24px; line-height: 1.4; font-weight: 400; letter-spacing: 0.02em; }
+
+.data { font-family: var(--font-mono); font-size: 28px; line-height: 1.3; font-weight: 500; letter-spacing: 0.02em; }
