@@ -100,6 +100,17 @@ button.ph{cursor:pointer}
 .twc-btn--round{font-size:44px;font-weight:300}
 .idle{position:absolute;inset:0;background:rgba(0,10,40,.82);display:grid;place-items:center;z-index:5}
 .idlecard{width:900px;padding:64px !important;gap:24px !important}
+/* site assets (client-approved, swap for cleared originals) */
+.img{position:absolute;background-size:cover;background-position:center;overflow:hidden}
+.img::after{content:"";position:absolute;inset:0;background:var(--sc,rgba(0,17,65,.72))}
+.img.desat{filter:saturate(.7)}
+.mapcard{position:relative;background:#fff;border:1px solid var(--hairline,#c1c7cd);padding:0 0 48px}
+.stag{position:absolute;right:16px;bottom:16px;z-index:1;font:500 20px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);font-style:normal}
+.wlogo{filter:brightness(0) invert(1);display:block}
+.lplate{display:inline-flex;align-items:center;background:#fff;padding:10px 16px;border-radius:2px}
+.lplate img{display:block;width:auto;height:auto}
+.loop{animation:loop 16s infinite}
+@keyframes loop{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
 </head>
@@ -192,6 +203,13 @@ function ex(){
 }
 
 /* ---------- helpers ---------- */
+const AS='assets/site/';
+const img=(x,y,w,h,f,sc='rgba(0,17,65,.72)',cls='',extra='')=>`<div class="img a ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url('${AS}${f}');--sc:${sc};${extra}" aria-hidden="true"><i class="stag">Site asset · swap before prod</i></div>`;
+const wlogo=(f,h,op=1,alt='')=>`<img class="wlogo" src="${AS}${f}" alt="${alt}" style="height:${h}px;width:auto;opacity:${op}">`;
+const plogo=(f,h,alt='')=>`<span class="lplate"><img src="${AS}${f}" alt="${alt}" style="height:${h}px;max-width:${h*3.5}px;object-fit:contain"></span>`;
+const SKYIMG={cold:'vertical-woman-stretch-snow-GettyImages_1359167778.jpg',overcast:'rain-window-sunset-GettyImages-904479214.jpg',heat:'thumb-vacation-palmtrees-sun-shutterstock_2364559479.jpg'};
+const CASEIMG={ecoflow:['Eco-flow-RM-TWCo-1.jpg','Ecoflow_BW-2-e1732128560694-t.png'],mccormick:['thumb-grilling-outdoors-mccormick-shutterstock_1394835290.jpg','McCormick-Color-Padded-t.png'],elf:['Powdering_face.jpg','elf-logo-black-sized-t.png'],chloraseptic:['Chloraseptic-RM-TWCo-1.jpg','Chloraseptic_orig-t.png'],off:['AdobeStock_204814719-scaled.jpeg','Off_BW-t.png']};
+const SIGIMG={purchase:'thumb-grilling-outdoors-mccormick-shutterstock_1394835290.jpg',emotion:'thumb-vacation-palmtrees-sun-shutterstock_2364559479.jpg',health:'Chloraseptic-RM-TWCo-1.jpg',activity:'AdobeStock_204814719-scaled.jpeg',relative:'rain-window-sunset-GettyImages-904479214.jpg',absolute:'hero-storm-powerlines-utilities-shutterstock_1161956662.jpg'};
 const fmt=(v,d=0)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
 const lc=s=>s[0].toLowerCase()+s.slice(1);
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -250,14 +268,16 @@ const D1={id:'d1',name:'Split horizon',
    A(96,520,576,`<p class="h3">Four steps, about 90 seconds.</p>`)+A(96,658,0,btn('Start','data-go="what"','twc-btn--secondary'))+
    A(864,360,960,eb('Weather Agent')+hl('Turn the forecast into','your next move.')+tb('Pick tomorrow’s weather. We’ll show you what a brand should do about it.','margin-top:32px'))+
    A(864,693,0,btn('Go','data-go="apply"')),
-  what:()=>A(96,96,576,eb('Standard grid'))+A(864,96,960,eb('Proximity'))+
+  what:()=>img(0,0,768,1080,'resort-grid-vs-proximity-wasatch.png','rgba(0,17,65,.80)','','background-size:2880px auto;background-position:-96px -144px')+
+   (S.prox?img(768,0,1152,1080,'resort-grid-vs-proximity-wasatch.png','rgba(0,17,65,.84)','','background-size:5640px auto;background-position:-4230px -658px'):'')+
+   A(96,96,576,eb('Standard grid'))+A(864,96,960,eb('Proximity'))+
    A(96,300,560,stat(num(32,0,'g'),'°F','One number for the whole resort.','Standard global grid'))+
    A(864,192,960,eb('01 · What it is')+hl('Weather is local.','This is micro.')+`<div class="mt2">${src('Proximity page, Nov 2026')}</div>`)+
    A(864,391,400,stat(S.prox?num(44,0,'b'):'––','°','At the base','Proximity','numeral-m'))+
    A(1312,391,400,stat(S.prox?num(31,0,'s'):'––','°','At the summit','Proximity','numeral-m'))+
    (S.prox?A(864,651,960,`<p class="body-l" style="margin:0;color:var(--accent)">Same mountain. Same hour. 13 degrees apart.</p>`):A(568,620,400,`<p class="twc-source" style="text-align:center;color:var(--accent)">Drag to zoom in →</p>`))+
    A(864,744,0,btn('Next','data-go="why"')),
-  why:()=>{const v=SKIES[S.sky];return A(96,96,576,eb('Pick a sky'))+A(864,96,960,eb('The mindset'))+
+  why:()=>{const v=SKIES[S.sky];return (SKYIMG[S.sky]?img(0,0,768,1080,SKYIMG[S.sky],'rgba(0,17,65,.80)','desat','background-position:center 40%'):'')+A(96,96,576,eb('Pick a sky'))+A(864,96,960,eb('The mindset'))+
    A(96,240,576,`<div class="chips-col">${Object.entries(SKIES).map(([k,s])=>chip(s.label,S.sky===k,`data-act="sky" data-v="${k}"`)).join('')}</div>`)+
    A(96,700,0,btn('Try it','data-go="apply"'))+
    A(864,192,960,mtag(v.mind,v.mindLabel)+`<div style="height:32px"></div>`+eb('02 · Why it matters')+hl(...v.head)+`<div style="height:32px"></div>`+skyStat(v))},
@@ -289,8 +309,8 @@ const D2={id:'d2',name:'On air',
  r:{
   attract:()=>dotMap()+blips([[520,420],[760,330],[1000,400],[1150,560],[640,560],[1380,360]])+slabel('Map · national, live forecast')+
    A(96,96,0,pulse('Touch to start'))+R(96,96,`<span class="twc-bug twc-bug--live">Live forecast</span>`)+lowerThird(ATTRACT[0]),
-  what:()=>{const g=S.grid;return A(96,110,0,`<p class="slabel" style="text-align:left">Footage · mountain</p>`)+
-   `<svg class="a" style="left:0;top:0" width="1920" height="1080" aria-hidden="true"><polygon points="520,640 960,250 1400,640" fill="rgba(15,98,254,.22)" stroke="#33b1ff" stroke-opacity=".7" stroke-width="2"/>${g?'<line x1="400" y1="450" x2="1520" y2="450" stroke="#c1c7cd" stroke-dasharray="10 10"/>':''}</svg>`+
+  what:()=>{const g=S.grid;return img(0,0,1920,1080,'proximity-slider-16x9-1920w.gif','linear-gradient(180deg,rgba(0,17,65,.55) 60%,rgba(0,10,40,.92))')+
+   `<svg class="a" style="left:0;top:0" width="1920" height="1080" aria-hidden="true">${g?'<line x1="400" y1="450" x2="1520" y2="450" stroke="#c1c7cd" stroke-dasharray="10 10"/>':''}</svg>`+
    `<button class="a" data-act="grid" aria-label="Compare grid and Proximity" style="left:520px;top:250px;width:880px;height:390px;background:none;border:0;cursor:pointer"></button>`+
    A(880,174,0,`<span class="mtag">${g?'Grid 32°F':'Summit 31°'}</span>`)+A(1260,556,0,`<span class="mtag">${g?'Grid 32°F':'Base 44°'}</span>`)+
    R(96,96,`<div class="cs"><div class="numeral-s">${num(300,0,'ft')} ft</div><p class="twc-source mt2">forecast resolution · Proximity, Nov 2026</p></div>`)+
@@ -311,7 +331,7 @@ const D2={id:'d2',name:'On air',
    A(850,290,220,`<div class="marker" style="${String(mv).length>3?'font-size:88px':''}">${mv}</div>`)+
    A(560,560,800,`<div style="text-align:center"><p class="tb">${s.index} · ZIP ${s.zip}</p><div class="mt2">${flag(s.flag)}</div></div>`)+
    lowerThird(`${s.city}, ${s.dayS}: ${lc(s.short)}.`,btn('Who did this?','data-act="who"','twc-btn--secondary')+btn('Talk to us','data-go="end"'))},
-  win:()=>{const c=cs();return slabel(`Footage · ${c.photo}`,460,904,1016)+
+  win:()=>{const c=cs();return img(904,0,1016,1080,CASEIMG[S.caseId][0],'linear-gradient(90deg,rgba(0,10,40,1),rgba(0,17,65,.35) 40%)','desat','background-position:70% center')+
    A(144,144,760,`<div class="cs" style="padding:48px;width:760px"><p class="h3" style="margin-bottom:32px">${c.brand}</p>${caseStat(c)}</div>`)+
    lowerThird(`Forecast used: ${lc(c.signal)}.`,btn('More brands','data-act="nextcase"','twc-btn--secondary')+btn('Talk to us','data-go="end"'))},
   end:()=>endScreen(96,96)
@@ -363,9 +383,8 @@ const D4={id:'d4',name:'The Explainer',grid:true,
   what:()=>head4('01 · What is it?','Weather is local.','This is micro.','The grid gives the whole resort one number: 32°F. Proximity reads 44° at the base, 31° at the summit.',760)+
    A(96,462,0,src('Proximity page, Nov 2026'))+
    A(96,540,760,stat(num(300,0,'ft'),'ft','Forecasts down to about 300 ft (90 m).','Proximity page, Nov 2026','numeral-m'))+
-   `<svg class="a" style="left:960px;top:96px" width="864" height="640" aria-hidden="true"><polygon points="60,600 520,80 820,600" fill="rgba(15,98,254,.2)" stroke="#33b1ff" stroke-opacity=".6" stroke-width="2"/><line x1="0" y1="340" x2="864" y2="340" stroke="#c1c7cd" stroke-opacity=".7" stroke-dasharray="10 10"/><circle cx="520" cy="80" r="12" fill="#33b1ff"/><circle cx="150" cy="520" r="12" fill="#33b1ff"/></svg>`+
-   A(994,396,0,`<span class="lbl">Standard grid · 32°F everywhere</span>`)+
-   A(1500,140,0,`<span class="numeral-s">Summit ${num(31,0,'s')}°</span>`)+A(1136,586,0,`<span class="numeral-s">Base ${num(44,0,'bb')}°</span>`)+
+   A(960,150,864,`<div class="mapcard"><img src="${AS}resort-grid-vs-proximity-wasatch.png" alt="Wasatch resort: the standard grid shows 32°F, Proximity shows 44°F at the base and 31°F at the summit" style="display:block;width:100%;height:auto"><i class="stag" style="color:#525252">Site asset · swap before prod</i></div>`)+
+   A(960,676,0,`<span class="lbl">Left: standard grid. Right: Proximity, same hour.</span>`)+
    A(960,750,864,`<p class="body-l" style="margin:0;color:var(--accent)">Same mountain. Same hour. 13 degrees apart.</p>`),
   why:()=>head4('02 · Why does it matter?','Wired for weather.','Pick a sky.','Sun, clouds, cold and heat each put people in a different mindset. Match the creative to it.',1100)+
    A(96,360,0,src('Detected at ZIP level from the forecast.'))+
@@ -387,7 +406,7 @@ const D4={id:'d4',name:'The Explainer',grid:true,
     <div class="twc-card" style="width:560px;padding:40px">${eb('03 · The result','margin:0')}${caseStat(c,'numeral-m',false)}</div></div>`)},
   more:()=>head4('04 · Who is winning?','Meet the','Rainmakers.','Brands that planned around the forecast, with the numbers to show for it.',1040)+
    R(96,96,btn('Talk to us','data-go="end"'))+
-   A(96,400,1728,`<div class="row" style="gap:24px;flex-wrap:nowrap">${['mccormick','elf','chloraseptic'].map(k=>{const c=CASES[k];return `<button class="twc-card cardbtn" data-act="setcase" data-v="${k}" style="width:560px;min-height:440px;padding:48px;gap:24px"><span class="tb">${c.brand}</span><span class="h3" style="flex:1">${c.tile}</span><span class="numeral-s">${c.pre}${fmt(c.val,c.dec)}${c.unit}</span>${src(c.tileLabel)}</button>`}).join('')}</div>`),
+   A(96,400,1728,`<div class="row" style="gap:24px;flex-wrap:nowrap">${['mccormick','elf','chloraseptic'].map(k=>{const c=CASES[k];return `<button class="twc-card cardbtn" data-act="setcase" data-v="${k}" style="width:560px;min-height:440px;padding:48px;gap:24px">${plogo(CASEIMG[k][1],44,c.brand)}<span class="h3" style="flex:1">${c.tile}</span><span class="numeral-s">${c.pre}${fmt(c.val,c.dec)}${c.unit}</span>${src(c.tileLabel)}</button>`}).join('')}</div>`),
   end:()=>endScreen(96,96)
  }
 };
@@ -398,14 +417,14 @@ const tile=(v,u,label,s,f,extra='')=>`<div class="twc-card tile" style="padding:
 const D5={id:'d5',name:'Four doors',grid:true,
  screens:[['attract','0 Attract · four doors',0],['audience','1 What it is · our audience',0],['wired','2 Wired for Weather',1],['signals','3a Ad Solutions · signals',2],['agent','3b Weather Agent · explore',3],['success','4 Customer Success',4],['end','5 End card',5]],
  secs:{1:'wired',2:'signals',3:'agent',4:'success'},
- frame:(inner,sec)=>`${inner}${A(96,96,0,`<button class="ph" data-go="attract" style="width:200px;height:80px">TWC logo</button>`)}${S.screen==='attract'?'':rail(DOORS.map(d=>d[1]),sec,{top:96,left:344,width:1480,next:true})}`,
+ frame:(inner,sec)=>`${inner}${A(96,96,0,`<button data-go="attract" aria-label="The Weather Company, home" style="width:200px;height:80px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',48)}</button>`)}${S.screen==='attract'?'':rail(DOORS.map(d=>d[1]),sec,{top:96,left:344,width:1480,next:true})}`,
  r:{
-  attract:()=>R(96,96,pulse('Touch a door to start'))+
+  attract:()=>img(0,0,1920,1080,'Desktop.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))')+img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))','loop')+R(96,96,pulse('Touch a door to start'))+
    A(96,300,1400,eb('The Weather Company')+hl('Advertising that','harnesses Mother Nature.','headline-1'))+
    A(96,590,1728,`<div class="row" style="gap:24px">${DOORS.map(([id,l],i)=>btn(l,`data-go="${id}"`,i?'twc-btn--secondary':'')).join('')}</div>`)+
    A(96,736,0,btn('Our audience in six numbers','data-go="audience"','twc-btn--tertiary'))+
-   A(96,900,1728,`<div class="row" style="gap:24px">${eb('Trusted by','margin:0 24px 0 0;color:var(--ink-muted)')}${'<span class="ph" style="width:180px;height:72px">Logo</span>'.repeat(4)}${flag('LOGOS NEED CLEARANCE')}</div>`)+
-   R(96,1000,`<p class="slabel">Photo loop · storm, sun, snow</p>`),
+   A(96,900,1728,`<div class="row" style="gap:24px">${eb('Trusted by','margin:0 24px 0 0;color:var(--ink-muted)')}${['nvidia','samsung','spotify','uber'].map(n=>`<span style="display:flex;align-items:center;height:72px;padding:0 16px">${wlogo(n+'.png',40,.7,n)}</span>`).join('')}${flag('LOGOS NEED CLEARANCE')}</div>`)+
+   R(96,1000,`<p class="slabel">Photo loop · storm, field [NEED: snow]</p>`),
   audience:()=>A(96,208,1500,eb('What it is')+hl('Our audience,','in six numbers.'))+
    A(96,360,1728,`<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;gap:24px">${[
     tile(num(25,0,'a1'),'B','forecasts a day','Proven Accuracy page'),
@@ -423,13 +442,13 @@ const D5={id:'d5',name:'Four doors',grid:true,
    (v?A(96,860,1728,`<div class="twc-card" style="flex-direction:row;align-items:center;gap:48px;padding:32px 48px"><span class="h3" style="width:240px">${v.label}</span><span class="numeral-s" style="width:200px">${v.val==null?'—':v.pre+num(v.val,0,'sky')+v.unit}</span><span class="tb" style="flex:1">${cap(v.stat)} ${v.head.join(' ')}</span>${src(v.val==null?'Neuro-Insight [CONFIRM]':'Neuro-Insight, Apr 2025')}</div>`):'')},
   signals:()=>{const g=SIGNALS[S.signal];return A(96,208,1500,eb('Ad Solutions')+hl('Humans are','wired for weather.')+tb('We help you forecast their next move.','margin-top:16px'))+
    A(96,430,1728,`<div class="row">${Object.entries(SIGNALS).map(([k,s])=>chip(s.chip,S.signal===k,`data-act="signal" data-v="${k}"`)).join('')}</div>`)+
-   A(96,560,820,`<div class="ph" style="width:820px;height:420px">Photo · ${g.photo}</div>`)+
+   img(96,560,820,420,SIGIMG[S.signal],'rgba(0,17,65,.40)','desat')+
    A(984,560,840,`<p class="h3">${g.title}</p>${tb(g.line,'margin:16px 0 40px')}${indicator(g,'sig',840)}<div class="mt">${flag(g.flag)}</div>`)},
   agent:()=>{const e=ex();return A(96,220,760,`<div class="twc-card" style="padding:32px;gap:16px">${eb('1 · Where','margin:0')}${mapPh(696,180,'Map · tap a city')}${chipsRow(Object.keys(CITIES),'city','city')}${eb('2 · When · next 15 days','margin:0')}${chipsRow(['Fri','Sat','Sun','Day 15'],'day','day')}${eb('3 · What','margin:0')}${chipsRow(['Grills','Sunscreen'],'prod','prod')}</div>`)+
    A(904,220,920,`<div class="row" style="gap:24px">${bug('Illustrative scenario')}${flag('SAMPLE DATA [GUESS]')}</div><div class="mt">${meter(`${e.p.label} score · ${S.city}, ${e.dayFull}`,e.score,'ex',920)}</div><p class="h3 mt">${e.move}</p>${tb(e.reason,'margin-top:24px')}<div class="row mt" style="gap:24px">${mtag(e.mind,cap(e.mind))}${btn('Talk to us','data-go="end"')}</div>`)},
-  success:()=>{const c=cs(),i=CASE_ROT.indexOf(S.caseId);return A(96,220,760,`<div class="ph" style="width:760px;height:600px">Photo · ${c.brand} in use</div>`)+
+  success:()=>{const c=cs(),i=CASE_ROT.indexOf(S.caseId);return img(96,220,760,600,CASEIMG[S.caseId][0],'rgba(0,17,65,.40)','desat')+
    A(96,860,760,`<div class="row" style="gap:32px">${btn('‹','data-act="prevcase" aria-label="Previous brand"','twc-btn--secondary twc-btn--round')}<div class="cdots">${CASE_ROT.map((k,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>${btn('›','data-act="nextcase" aria-label="Next brand"','twc-btn--secondary twc-btn--round')}</div>`)+
-   A(904,220,920,`<span class="ph" style="width:320px;height:72px">${c.brand} logo</span>`+`<div class="mt">${eb('Customer success')}</div>`+hl(c.head[0],c.head[1])+
+   A(904,220,920,`<div style="height:72px;display:flex;align-items:center">${plogo(CASEIMG[S.caseId][1],48,c.brand)}</div>`+`<div class="mt">${eb('Customer success')}</div>`+hl(c.head[0],c.head[1])+
     `<div class="row mt" style="gap:96px;align-items:flex-start">${S.caseId==='ecoflow'?stat(num(8.1,1,'c1'),'x','average ROI, hurricane season 2023','EcoFlow case, 2023','numeral-m')+`<div>${stat(num(8,0,'c2'),'%','awareness lift','Ben’s site design','numeral-m')}<div class="mt2">${flag('UNVERIFIED')}</div></div>`:caseStat(c,'numeral-m')}</div>`+
     `<div class="mt">${btn('Talk to us','data-go="end"')}</div>`)},
   end:()=>endScreen(96,220)
