@@ -104,15 +104,17 @@ button.ph{cursor:pointer}
 .dbtn[aria-current]::before{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:#fff;opacity:.85;transform-origin:left;animation:dfill 1.2s var(--ease-standard,ease) both,dglow 2.4s 1.2s ease-in-out infinite}
 @keyframes dfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes dglow{50%{opacity:.35}}
-.scard{position:relative;height:330px;padding:48px 56px;background:rgba(0,17,65,.55);border:2px solid var(--line-soft);border-radius:12px;overflow:hidden;backdrop-filter:blur(6px)}
-.scard .sv{position:absolute;inset:48px 56px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease-standard,ease),transform .7s var(--ease-standard,ease)}
-.scard .sv.on{opacity:1;transform:none}.scard .sv.out{opacity:0;transform:translateY(-40px)}
-.scard .sv b{font:500 168px/.9 var(--font-mono);color:#fff;letter-spacing:-.02em}.scard .sv b u{text-decoration:none;color:var(--accent);font-size:88px}
-.scard .sv span{font:300 36px/1.2 var(--font-sans);color:var(--ink-soft)}
-.scard .sv em{position:absolute;top:0;right:0;font:500 18px/1 var(--font-mono);letter-spacing:.12em;color:var(--alert);font-style:normal;text-transform:uppercase;padding:10px 12px;border:2px dashed var(--alert)}
-.scard .prog{position:absolute;left:0;bottom:0;height:6px;background:var(--accent);width:0}
-.scard .prog.run{animation:sprog 5s linear both}@keyframes sprog{to{width:100%}}
-.scard .dots{position:absolute;top:48px;left:56px;display:flex;gap:10px}.scard .dots i{width:28px;height:4px;background:var(--line-soft)}.scard .dots i.on{background:var(--accent)}
+.scard{position:relative;height:350px;padding:48px 56px;background:rgba(0,17,65,.55);border:2px solid var(--line-soft);border-radius:12px;overflow:hidden;backdrop-filter:blur(6px)}
+.scard .sv{position:absolute;inset:72px 56px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px}
+.scard .sv b{display:flex;align-items:flex-end;font:500 136px/1 var(--font-mono);color:#fff;letter-spacing:-.02em}
+.scard .fl{display:inline-block;font-style:normal;line-height:1;min-width:.62em;text-align:center;padding:10px 4px 6px;margin-right:6px;background:rgba(255,255,255,.06);border-radius:6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);position:relative}
+.scard .fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,17,65,.85)}
+.scard .fl.flip{animation:flap .09s linear}
+@keyframes flap{0%{transform:rotateX(0)}50%{transform:rotateX(80deg)}100%{transform:rotateX(0)}}
+.scard .sv b u{text-decoration:none;color:var(--accent);font-size:88px;margin-left:8px;transition:opacity .3s}
+.scard .sv span{font:300 36px/1.2 var(--font-sans);color:var(--ink-soft);transition:opacity .35s}
+.scard .sv em{position:absolute;top:-44px;left:0;font:500 18px/1 var(--font-mono);letter-spacing:.12em;color:var(--alert);font-style:normal;text-transform:uppercase;padding:10px 12px;border:2px dashed var(--alert);transition:opacity .3s}
+.scard .dots{position:absolute;top:36px;right:56px;display:flex;gap:10px}.scard .dots i{width:28px;height:4px;background:var(--line-soft);transition:background .3s}.scard .dots i.on{background:var(--accent)}
 .nums6{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
 .nums6 .n{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--line-soft)}
 .nums6 .n b{font:500 56px/1 var(--font-mono);color:var(--ink)}.nums6 .n b span{font:inherit;color:inherit}.nums6 .n b u{text-decoration:none;color:var(--accent);font-size:32px}
@@ -448,9 +450,11 @@ const PARTNERS=['amazon-logo-aws-logo','apple','arena-group','cbs','iata','jeep'
 const doornav=sec=>`<nav class="dnav" style="left:344px;top:96px;width:1480px">${DOORS.map(([id,l],i)=>`<button class="dbtn" data-go="${id}"${i+1===sec?' aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
 const n6=(v,u,l,f)=>`<div class="n${f?' fl':''}"><b>${v}<u>${u}</u></b><span>${l}</span>${f?`<em>${f}</em>`:''}</div>`;
 const STATS6=[['360','M','monthly average users globally','Confirm: 300/330/360M'],['4','B','monthly intent-based signals'],['50','','first-party audience segments'],['130','+','contextually relevant segments across industry verticals'],['750','+','articles and videos published monthly'],['90','%','of The Weather Channel app users opt in to share location']];
-function statCards(){[0,1].forEach(k=>{const card=$('#sc'+k);if(!card)return;const v=[...card.querySelectorAll('.sv')],d=[...card.querySelectorAll('.dots i')],pg=card.querySelector('.prog');let i=0;
- const show=n=>{v.forEach((e,j)=>{e.classList.toggle('on',j===n);e.classList.toggle('out',j!==n&&e.classList.contains('on'))});d.forEach((e,j)=>e.classList.toggle('on',j===n));pg.classList.remove('run');void pg.offsetWidth;pg.classList.add('run')};
- setTimeout(()=>{if(!card.isConnected)return;show(0);TIMERS.push(setInterval(()=>{i=(i+1)%v.length;show(i)},5000))},k*2500+300)})}
+function statCards(){[0,1].forEach(k=>{const card=$('#sc'+k);if(!card)return;const L=STATS6.filter((_,i)=>i%2===k),B=card.querySelector('b'),SP=card.querySelector('span'),EM=card.querySelector('em'),d=[...card.querySelectorAll('.dots i')];let i=0;
+ const show=n=>{const [v,u,l,f]=L[n];d.forEach((e,j)=>e.classList.toggle('on',j===n));SP.style.opacity=0;EM.style.opacity=0;
+  const cells=[...v].map(()=>{const c=document.createElement('i');c.className='fl';c.textContent=' ';return c});const U=document.createElement('u');U.textContent=u;U.style.opacity=0;B.replaceChildren(...cells,U);
+  cells.forEach((c,j)=>{let t=0;const end=8+j*4;const iv=setInterval(()=>{if(!card.isConnected)return clearInterval(iv);t++;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');c.textContent=t>=end?v[j]:'0123456789'[Math.floor(Math.random()*10)];if(t>=end){clearInterval(iv);if(j===cells.length-1){U.style.opacity=1;SP.textContent=l;SP.style.opacity=1;if(f){EM.textContent=f;EM.style.opacity=1}}}},60)})};
+ setTimeout(()=>{if(!card.isConnected)return;show(0);TIMERS.push(setInterval(()=>{i=(i+1)%L.length;show(i)},5000))},k*2500+300)})}
 const D5={id:'d5',name:'Four doors',grid:true,
  screens:[['attract','0 Attract · four doors',0],['wired','2 Wired for Weather',1],['signals','3a Ad Solutions · signals',2],['agent','3b Weather Agent · explore',3],['success','4 Customer Success',4],['end','5 End card',5]],
  secs:{1:'wired',2:'signals',3:'agent',4:'success'},
@@ -460,7 +464,7 @@ const D5={id:'d5',name:'Four doors',grid:true,
   attract:()=>img(0,0,1920,1080,'Desktop.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))')+img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))','loop')+
    doornav(0)+
    A(96,232,1600,hl('Advertising that','harnesses Mother Nature.','headline-1'))+
-   A(96,500,1728,`<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${[0,1].map(k=>`<div class="scard" id="sc${k}"><div class="dots">${[0,1,2].map(j=>`<i></i>`).join('')}</div>${STATS6.filter((_,i)=>i%2===k).map(([v,u,l,f])=>`<div class="sv"><b>${v}<u>${u}</u></b><span>${l}</span>${f?`<em>${f}</em>`:''}</div>`).join('')}<i class="prog"></i></div>`).join('')}</div>`)+
+   A(96,500,1728,`<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${[0,1].map(k=>`<div class="scard" id="sc${k}"><div class="dots">${[0,1,2].map(j=>`<i></i>`).join('')}</div><div class="sv"><b></b><span></span><em style="opacity:0"></em></div></div>`).join('')}</div>`)+
    A(96,900,1728,`<div class="row" style="gap:32px;flex-wrap:nowrap">${eb('Trusted by','margin:0;color:var(--ink-muted);white-space:nowrap')}<div class="marq"><div>${[...PARTNERS,...PARTNERS].map(n=>`<img src="${AS}${n}.png" alt="${n}">`).join('')}</div></div></div>`)+
    A(96,992,0,flag('LOGOS NEED CLEARANCE'))+R(96,1000,`<p class="slabel">Photo loop · storm, field [NEED: snow]</p>`),
   audience:()=>A(96,208,1500,eb('What it is')+hl('Our audience,','in six numbers.'))+
