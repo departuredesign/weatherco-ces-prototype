@@ -518,7 +518,7 @@ function render(isNew){
  if(S.dir==='d1'&&S.screen==='what')bindDrag();
  if(S.dir==='d5'&&S.screen==='success')bindSwipe();
  syncBar();
- const h='#'+S.dir+'-'+S.screen;if(location.hash!==h)location.replace(h);
+ const h='#'+S.dir+'-'+S.screen;if(location.hash!==h){try{history.replaceState(history.state,'',h)}catch(e){}}
 }
 function animate(){
  stage.querySelectorAll('[data-count]').forEach(el=>{
