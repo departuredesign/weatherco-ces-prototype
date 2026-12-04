@@ -120,7 +120,7 @@ button.ph{cursor:pointer}
 .adtag{position:absolute;left:20px;top:20px;padding:10px 16px;background:rgba(0,17,65,.88);border-radius:6px;font:500 20px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .adbig.off .adtag{color:var(--ink-soft)}
 .adbug{position:absolute;right:16px;bottom:16px}.adbug .twc-bug{font-size:18px;padding:8px 12px;background:rgba(0,17,65,.9)}
-.res5 .twc-meter{gap:8px}.res5 .twc-meter__head{align-items:flex-end}.res5 .twc-meter__score{font-size:56px}.res5 .twc-meter__name{font-size:26px}.res5 .twc-meter__track{height:10px}.res5 .h3{font-size:34px;line-height:1.2}.res5 .tb{font-size:22px!important;line-height:1.35}.res5 .twc-meter__scale{display:none}
+.res5 .twc-meter{gap:8px}.res5 .twc-meter__head{align-items:flex-end}.res5 .twc-meter__score{font-size:56px}.res5 .twc-meter__name{font-size:26px}.res5 .twc-meter__track{height:10px}.res5 .h3{font-size:34px;line-height:1.2}.res5 .tb{font-size:22px!important;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.res5 .twc-meter__scale{display:none}
 .adprev{display:flex;gap:32px;align-items:center;padding:20px;background:rgba(0,17,65,.55);border:2px solid var(--line-soft);border-radius:12px;transition:opacity .3s}
 .adprev img{height:100%;max-width:56%;object-fit:contain;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:filter .3s}
 .adprev.off img{filter:grayscale(1) brightness(.5)}.adprev.off{opacity:.8}
@@ -238,7 +238,7 @@ const FCS={hurricane:{Grilling:18,Sunscreen:12,'Backup generator':96,'Cold & flu
 function ex5(){const f=FC[S.fc],p=PROD[S.prod]||PROD.Grilling,score=FCS[S.fc][S.prod]??50;
  const lvl=score>=75?'high':score>=55?'average':'low';
  const move=lvl==='high'?`Run a ${p.noun} ad on ${p.ch}.`:lvl==='average'?`Run a light ${p.noun} ad, ${p.ch} only.`:`Hold the ${p.noun} ad. ${p.hold}.`;
- const reason=`${f.cond}, ${f.city}: ${p.noun} demand runs ${lvl}${lvl==='high'?`, so the move is ${p.why}`:''}.`;
+ const reason=`${f.cond}, ${f.city}: ${p.noun} demand runs ${lvl}.`;
  return {score,lvl,move,reason,p,where:`${f.city}, ${f.dayS}`}}
 const adPrev5=e=>{const on=e.lvl!=='low';return `<div class="adprev${on?'':' off'}" style="width:840px;height:330px"><img src="assets/ads/${e.p.ad}" alt="${e.p.brand} ad"><div class="adcap">${eb(on?`The ad · ${e.p.ch}`:'Ad on hold','margin:0')}<p class="h3" style="margin:12px 0 0">${e.p.brand}</p><p style="margin:12px 0 0;font:300 28px/1.3 var(--font-sans);color:var(--ink-soft)">${on?`Serves in ${e.where}.`:`Paused for ${e.where}.`}</p></div></div>`};
 
