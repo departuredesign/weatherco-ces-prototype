@@ -43,5 +43,5 @@ These photos come from weathercompany.com and were used with TWC's OK for the wi
 The full list of source files and URLs is in `ces-content/site-assets/inventory.md` and `assets/sources.csv` in the repo.
 
 ## Mock ads (added Dec 4)
-- Weather Agent (P1, P5) shows four mock ads from Ben's Assets/ads folder: McCormick Grill Mates (Grills), e.l.f. SKIN (Sunscreen), EcoFlow (Power), Chloraseptic (Sore throat). These are screenshots of the brands' own ads. Confirm use with TWC, or swap for TWC-made examples, before CES.
-- Power and Sore throat scores and channels (Mobile, CTV) are made up, like the other sample scores.
+- Weather Agent (P1, P5) shows four mock ads from Ben's Assets/ads folder: McCormick Grill Mates (Grilling), e.l.f. SKIN (Sunscreen), EcoFlow (Backup generator), Chloraseptic (Cold & flu). These are screenshots of the brands' own ads. Confirm use with TWC, or swap for TWC-made examples, before CES.
+- P5 Weather Agent: product x forecast scores, and the Backup generator and Cold & flu channels (Mobile, CTV), are made up like the other sample scores.
