@@ -96,14 +96,23 @@ button.ph{cursor:pointer}
 .tile .flag{position:absolute;top:32px;right:32px}
 .mbtn{border:0;background:transparent;cursor:pointer}
 .mbtn[aria-pressed=true]{background:var(--surface-raised);box-shadow:inset 0 0 0 4px var(--mindset)}
-.dnav{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.dbtn{position:relative;height:96px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px;background:var(--surface-raised,rgba(255,255,255,.06));border:2px solid var(--line,#33508a);border-radius:12px;color:var(--ink-soft,#c1c7cd);font:600 26px/1.15 var(--font-sans);text-align:left;cursor:pointer;overflow:hidden;transition:background .2s,border-color .2s}
-.dbtn::after{content:"›";font:300 44px/1 var(--font-sans);opacity:.8}
+.dnav{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dbtn{position:relative;height:80px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;background:var(--surface-raised,rgba(255,255,255,.06));border:2px solid var(--line,#33508a);border-radius:12px;color:var(--ink-soft,#c1c7cd);font:600 24px/1.15 var(--font-sans);text-align:left;cursor:pointer;overflow:hidden;transition:background .2s,border-color .2s}
+.dbtn::after{content:"›";font:300 40px/1 var(--font-sans);opacity:.8}
 .dbtn:active{transform:scale(.98)}
 .dbtn[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
 .dbtn[aria-current]::before{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:#fff;opacity:.85;transform-origin:left;animation:dfill 1.2s var(--ease-standard,ease) both,dglow 2.4s 1.2s ease-in-out infinite}
 @keyframes dfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes dglow{50%{opacity:.35}}
+.scard{position:relative;height:330px;padding:48px 56px;background:rgba(0,17,65,.55);border:2px solid var(--line-soft);border-radius:12px;overflow:hidden;backdrop-filter:blur(6px)}
+.scard .sv{position:absolute;inset:48px 56px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease-standard,ease),transform .7s var(--ease-standard,ease)}
+.scard .sv.on{opacity:1;transform:none}.scard .sv.out{opacity:0;transform:translateY(-40px)}
+.scard .sv b{font:500 168px/.9 var(--font-mono);color:#fff;letter-spacing:-.02em}.scard .sv b u{text-decoration:none;color:var(--accent);font-size:88px}
+.scard .sv span{font:300 36px/1.2 var(--font-sans);color:var(--ink-soft)}
+.scard .sv em{position:absolute;top:0;right:0;font:500 18px/1 var(--font-mono);letter-spacing:.12em;color:var(--alert);font-style:normal;text-transform:uppercase;padding:10px 12px;border:2px dashed var(--alert)}
+.scard .prog{position:absolute;left:0;bottom:0;height:6px;background:var(--accent);width:0}
+.scard .prog.run{animation:sprog 5s linear both}@keyframes sprog{to{width:100%}}
+.scard .dots{position:absolute;top:48px;left:56px;display:flex;gap:10px}.scard .dots i{width:28px;height:4px;background:var(--line-soft)}.scard .dots i.on{background:var(--accent)}
 .nums6{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
 .nums6 .n{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid var(--line-soft)}
 .nums6 .n b{font:500 56px/1 var(--font-mono);color:var(--ink)}.nums6 .n b span{font:inherit;color:inherit}.nums6 .n b u{text-decoration:none;color:var(--accent);font-size:32px}
@@ -438,18 +447,22 @@ const tile=(v,u,label,s,f,extra='')=>`<div class="twc-card tile" style="padding:
 const PARTNERS=['amazon-logo-aws-logo','apple','arena-group','cbs','iata','jeep','kalshi','mapbox','nascar','nextdoor','nvidia','oppo','samsung','spotify','taboola-logo','tiktok','uber','ucar-ncar','united-airlines-7-logo','videoelephant','xai','yahoo'];
 const doornav=sec=>`<nav class="dnav" style="left:344px;top:96px;width:1480px">${DOORS.map(([id,l],i)=>`<button class="dbtn" data-go="${id}"${i+1===sec?' aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
 const n6=(v,u,l,f)=>`<div class="n${f?' fl':''}"><b>${v}<u>${u}</u></b><span>${l}</span>${f?`<em>${f}</em>`:''}</div>`;
+const STATS6=[['360','M','monthly average users globally','Confirm: 300/330/360M'],['4','B','monthly intent-based signals'],['50','','first-party audience segments'],['130','+','contextually relevant segments across industry verticals'],['750','+','articles and videos published monthly'],['90','%','of The Weather Channel app users opt in to share location']];
+function statCards(){[0,1].forEach(k=>{const card=$('#sc'+k);if(!card)return;const v=[...card.querySelectorAll('.sv')],d=[...card.querySelectorAll('.dots i')],pg=card.querySelector('.prog');let i=0;
+ const show=n=>{v.forEach((e,j)=>{e.classList.toggle('on',j===n);e.classList.toggle('out',j!==n&&e.classList.contains('on'))});d.forEach((e,j)=>e.classList.toggle('on',j===n));pg.classList.remove('run');void pg.offsetWidth;pg.classList.add('run')};
+ setTimeout(()=>{if(!card.isConnected)return;show(0);TIMERS.push(setInterval(()=>{i=(i+1)%v.length;show(i)},5000))},k*2500+300)})}
 const D5={id:'d5',name:'Four doors',grid:true,
  screens:[['attract','0 Attract · four doors',0],['wired','2 Wired for Weather',1],['signals','3a Ad Solutions · signals',2],['agent','3b Weather Agent · explore',3],['success','4 Customer Success',4],['end','5 End card',5]],
  secs:{1:'wired',2:'signals',3:'agent',4:'success'},
+ after:{attract(){statCards()}},
  frame:(inner,sec)=>`${inner}${A(96,96,0,`<button data-go="attract" aria-label="The Weather Company, home" style="width:200px;height:80px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',48)}</button>`)}${S.screen==='attract'?'':doornav(sec)}`,
  r:{
   attract:()=>img(0,0,1920,1080,'Desktop.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))')+img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))','loop')+
-   R(96,104,flag('LOGOS NEED CLEARANCE'))+
-   A(96,236,1400,eb('The Weather Company')+hl('Advertising that','harnesses Mother Nature.','headline-1'))+
-   A(96,520,1728,`<div class="row" style="gap:24px">${DOORS.map(([id,l],i)=>btn(l,`data-go="${id}"`,i?'twc-btn--secondary':'')).join('')}</div>`)+
-   A(96,680,1728,`<div class="nums6">${[n6(num(360,0,'a1'),'M','monthly average users globally','Confirm: 300/330/360M'),n6(num(4,0,'a2'),'B','monthly intent-based signals'),n6(num(50,0,'a3'),'','first-party audience segments'),n6(num(130,0,'a4'),'+','contextually relevant segments across industry verticals'),n6(num(750,0,'a5'),'+','articles and videos published monthly'),n6(num(90,0,'a6'),'%','of The Weather Channel app users opt in to share location')].join('')}</div>`)+
+   doornav(0)+
+   A(96,232,1600,hl('Advertising that','harnesses Mother Nature.','headline-1'))+
+   A(96,500,1728,`<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${[0,1].map(k=>`<div class="scard" id="sc${k}"><div class="dots">${[0,1,2].map(j=>`<i></i>`).join('')}</div>${STATS6.filter((_,i)=>i%2===k).map(([v,u,l,f])=>`<div class="sv"><b>${v}<u>${u}</u></b><span>${l}</span>${f?`<em>${f}</em>`:''}</div>`).join('')}<i class="prog"></i></div>`).join('')}</div>`)+
    A(96,900,1728,`<div class="row" style="gap:32px;flex-wrap:nowrap">${eb('Trusted by','margin:0;color:var(--ink-muted);white-space:nowrap')}<div class="marq"><div>${[...PARTNERS,...PARTNERS].map(n=>`<img src="${AS}${n}.png" alt="${n}">`).join('')}</div></div></div>`)+
-   R(96,1000,`<p class="slabel">Photo loop · storm, field [NEED: snow]</p>`),
+   A(96,992,0,flag('LOGOS NEED CLEARANCE'))+R(96,1000,`<p class="slabel">Photo loop · storm, field [NEED: snow]</p>`),
   audience:()=>A(96,208,1500,eb('What it is')+hl('Our audience,','in six numbers.'))+
    A(96,360,1728,`<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;gap:24px">${[
     tile(num(25,0,'a1'),'B','forecasts a day','Proven Accuracy page'),
