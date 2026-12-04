@@ -96,7 +96,7 @@ button.ph{cursor:pointer}
 .tile .flag{position:absolute;top:32px;right:32px}
 .mbtn{border:0;background:transparent;cursor:pointer}
 .mbtn[aria-pressed=true]{background:var(--surface-raised);box-shadow:inset 0 0 0 4px var(--mindset)}
-.dnav{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dnav{position:absolute;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .dbtn{position:relative;height:80px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;background:var(--surface-raised,rgba(255,255,255,.06));border:2px solid var(--line,#33508a);border-radius:12px;color:var(--ink-soft,#c1c7cd);font:600 24px/1.15 var(--font-sans);text-align:left;cursor:pointer;overflow:hidden;transition:background .2s,border-color .2s}
 .dbtn::after{content:"›";font:300 40px/1 var(--font-sans);opacity:.8}
 .dbtn:active{transform:scale(.98)}
@@ -444,7 +444,7 @@ const D4={id:'d4',name:'The Explainer',grid:true,
 };
 
 /* ---------- Direction 5: Four doors ---------- */
-const DOORS=[['wired','Wired for Weather'],['signals','Ad Solutions'],['agent','Weather Agent'],['success','Customer Success']];
+const DOORS=[['signals','Wired for Weather'],['agent','Weather Agent'],['success','Customer Success']];
 const tile=(v,u,label,s,f,extra='')=>`<div class="twc-card tile" style="padding:40px;${extra}">${f?flag(f):''}${stat(v,u,label,s,'numeral-m')}</div>`;
 const PARTNERS=['amazon-logo-aws-logo','apple','arena-group','cbs','iata','jeep','kalshi','mapbox','nascar','nextdoor','nvidia','oppo','samsung','spotify','taboola-logo','tiktok','uber','ucar-ncar','united-airlines-7-logo','videoelephant','xai','yahoo'];
 const doornav=sec=>`<nav class="dnav" style="left:344px;top:96px;width:1480px">${DOORS.map(([id,l],i)=>`<button class="dbtn" data-go="${id}"${i+1===sec?' aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
@@ -456,8 +456,8 @@ function statCards(){[0,1].forEach(k=>{const card=$('#sc'+k);if(!card)return;con
   cells.forEach((c,j)=>{let t=0;const end=8+j*4;const iv=setInterval(()=>{if(!card.isConnected)return clearInterval(iv);t++;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');c.textContent=t>=end?v[j]:'0123456789'[Math.floor(Math.random()*10)];if(t>=end){clearInterval(iv);if(j===cells.length-1){U.style.opacity=1;SP.textContent=l;SP.style.opacity=1;if(f){EM.textContent=f;EM.style.opacity=1}}}},110)})};
  setTimeout(()=>{if(!card.isConnected)return;show(0);TIMERS.push(setInterval(()=>{i=(i+1)%L.length;show(i)},6000))},k*3000+300)})}
 const D5={id:'d5',name:'Four doors',grid:true,
- screens:[['attract','0 Attract · four doors',0],['wired','2 Wired for Weather',1],['signals','3a Ad Solutions · signals',2],['agent','3b Weather Agent · explore',3],['success','4 Customer Success',4],['end','5 End card',5]],
- secs:{1:'wired',2:'signals',3:'agent',4:'success'},
+ screens:[['attract','0 Attract · four doors',0],['signals','1 Wired for Weather · signals',1],['agent','2 Weather Agent · explore',2],['success','3 Customer Success',3],['end','4 End card',4]],
+ secs:{1:'signals',2:'agent',3:'success'},
  after:{attract(){statCards()}},
  frame:(inner,sec)=>`${inner}${A(96,96,0,`<button data-go="attract" aria-label="The Weather Company, home" style="width:200px;height:80px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',48)}</button>`)}${S.screen==='attract'?'':doornav(sec)}`,
  r:{
@@ -482,7 +482,7 @@ const D5={id:'d5',name:'Four doors',grid:true,
     tile('~'+num(20,0,'w3'),'%','higher ROI when ads match the mindset','Neuro-Insight, Apr 2025','','box-shadow:inset 0 0 0 2px var(--accent)')].join('')}</div>`)+
    A(96,736,1728,`<div class="row" style="gap:24px">${eb('Mindsets','margin:0;color:var(--ink-muted)')}${Object.values(SKIES).map(s=>`<button class="twc-mindset twc-mindset--${s.mind} mbtn" aria-pressed="${S.mind===s.mind}" data-act="mind" data-v="${s.mind}">${s.mindLabel}</button>`).join('')}${v?'':`<span class="twc-source">Tap one to see the science</span>`}</div>`)+
    (v?A(96,860,1728,`<div class="twc-card" style="flex-direction:row;align-items:center;gap:48px;padding:32px 48px"><span class="h3" style="width:240px">${v.label}</span><span class="numeral-s" style="width:200px">${v.val==null?'—':v.pre+num(v.val,0,'sky')+v.unit}</span><span class="tb" style="flex:1">${cap(v.stat)} ${v.head.join(' ')}</span>${src(v.val==null?'Neuro-Insight [CONFIRM]':'Neuro-Insight, Apr 2025')}</div>`):'')},
-  signals:()=>{const g=SIGNALS[S.signal];return A(96,208,1500,eb('Ad Solutions')+hl('Humans are','wired for weather.')+tb('We help you forecast their next move.','margin-top:16px'))+
+  signals:()=>{const g=SIGNALS[S.signal];return A(96,208,1500,eb('Wired for Weather')+hl('Humans are','wired for weather.')+tb('We help you forecast their next move.','margin-top:16px'))+
    A(96,430,1728,`<div class="row">${Object.entries(SIGNALS).map(([k,s])=>chip(s.chip,S.signal===k,`data-act="signal" data-v="${k}"`)).join('')}</div>`)+
    img(96,560,820,420,SIGIMG[S.signal],'rgba(0,17,65,.40)','desat')+
    A(984,560,840,`<p class="h3">${g.title}</p>${tb(g.line,'margin:16px 0 40px')}${indicator(g,'sig',840)}<div class="mt">${flag(g.flag)}</div>`)},
@@ -500,7 +500,7 @@ const D5={id:'d5',name:'Four doors',grid:true,
 const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5};
 const D=()=>DIRS[S.dir];
 const ALIAS={audience:'what',wired:'why',signals:'apply',success:'win',more:'win'};
-const ALIAS5={what:'attract',audience:'attract',why:'wired',apply:'signals',win:'success',more:'success'};
+const ALIAS5={what:'attract',audience:'attract',wired:'signals',why:'signals',apply:'signals',win:'success',more:'success'};
 
 /* ---------- render ---------- */
 function clearTimers(){TIMERS.forEach(t=>clearInterval(t));TIMERS=[]}
