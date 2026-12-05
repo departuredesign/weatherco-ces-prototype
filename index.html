@@ -168,7 +168,7 @@ button.ph{cursor:pointer}
 /* D6 The thread: numbered step strip, one forward action */
 .strip6{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;z-index:2}
 .t6{position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 28px;border:2px solid var(--line);border-radius:12px;background:rgba(0,17,65,.72);color:var(--ink-soft);font:500 30px/1.15 var(--font-sans);text-align:left;cursor:pointer;overflow:visible;backdrop-filter:blur(6px)}
-.t6 small{font:500 20px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.t6 small{font:500 19px/1 var(--font-mono);letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;color:var(--ink-muted)}
 .t6 b{font-weight:500}
 .t6.later{opacity:.55}
 .t6.done{background:var(--surface-raised);border-color:var(--line-soft)}
@@ -577,7 +577,7 @@ const D5={id:'d5',name:'Four doors',grid:true,
    One story, four numbered steps. The step strip at the bottom is the progress bar and the
    forward button: every tile stays tappable (free movement for a rep), but only the next
    step is filled blue. Each choice carries into the next screen. */
-const STEPS6=[['what','Weather is local'],['why','Wired for Weather'],['agent','Weather Agent'],['success','Customer Success']];
+const STEPS6=[['what','Hyperlocal'],['why','Wired for Weather'],['agent','Weather Agent'],['success','Customer Success']];
 const SKY2FC={sunny:'sunny',overcast:'overcast',cold:'flu',heat:'humid'};
 const SKY2PROD={sunny:'Grilling',overcast:'Backup generator',cold:'Cold & flu',heat:'Sunscreen'};
 const PROD2CASE={Grilling:'mccormick',Sunscreen:'elf','Backup generator':'ecoflow','Cold & flu':'chloraseptic'};
@@ -585,14 +585,15 @@ const SKYIMG6={sunny:'thumb-grilling-outdoors-mccormick-shutterstock_1394835290.
 const STATS6A=[['25','B','forecasts a day. Each one is a signal.','Proven Accuracy page'],['3.4','%','of US retail sales swing with the weather.','NRF, via TWC homepage'],['4','B','intent-based signals a month.','TWC homepage']];
 const T6={prox:false,sky:false,prod:false,caseSeen:false};
 const thread6=k=>k==='what'?(T6.prox?'31° / 44°':''):k==='why'?(T6.sky?SKIES[S.sky].label+' · '+SKIES[S.sky].mindLabel:''):k==='agent'?(T6.prod||T6.sky?S.prod:''):k==='success'?(T6.caseSeen?CASES[S.caseId].brand:''):'';
+const CTX6={what:'Down to 300 ft',why:'Weather moves shoppers',agent:'Forecast to media plan',success:'Brands already winning'};
 function strip6(sec,att){
- // sec: 0 attract, 1..4 steps, 5 end
+ // sec: 0 attract, 1..4 steps, 5 end. Eyebrow = what the step gives you; label = the step, or the visitor's pick once done.
  return `<nav class="strip6${att?' att6':''}" style="left:96px;top:${att?808:880}px;width:1728px;height:${att?176:104}px" aria-label="Steps">${STEPS6.map(([id,l],i)=>{const n=i+1;
-  let cls='later',top=`0${n} · ${l}`,main=l,go=id;
-  if(n<sec){cls='done';top=`✓ 0${n} · ${l}`;main=thread6(id)||l}
-  else if(n===sec&&sec<4){cls='cur';top=`0${n} / 04 · You are here`;main=l}
-  if(n===sec+1&&sec<4){cls='next';top=att?'Start here':`Next · 0${n}`;main=l}
-  if(sec===4&&n===4){cls='next';top='04 / 04 · Done here?';main='Keep your move';go='end'}
+  let cls='later',top=CTX6[id],main=l,go=id;
+  if(n<sec){cls='done';top='✓ '+l;main=thread6(id)||l}
+  else if(n===sec&&sec<4){cls='cur'}
+  if(n===sec+1&&sec<4){cls='next';if(att)top='Start here'}
+  if(sec===4&&n===4){cls='next';top='Scan to take it with you';main='Keep your move';go='end'}
   return `<button class="t6 ${cls}" data-go="${go}"${n===sec?' aria-current="step"':''}><small>${top}</small><b>${main}</b>${cls==='next'?'<i class="ring6"></i>':''}</button>`}).join('')}</nav>`;
 }
 function flap6(){const card=$('#fl6');if(!card)return;const B=card.querySelector('b'),P=card.querySelector('p'),SRC=card.querySelector('.twc-source');let i=0;
@@ -615,7 +616,7 @@ const mtn6=p=>`<div style="position:relative;width:864px;height:620px;border-rad
 </div>`;
 const head6=(e,a,b,w=1100)=>A(96,200,w,eb(e)+hl(a,b));
 const D6={id:'d6',name:'The thread',grid:true,
- screens:[['attract','0 Attract · one number',0],['what','1 Weather is local · Proximity',1],['why','2 Wired for Weather · pick a sky',2],['agent','3 Weather Agent · your sky, pick a product',3],['success','4 Customer Success · matched case',4],['end','5 End card',5]],
+ screens:[['attract','0 Attract · one number',0],['what','1 Hyperlocal · Proximity',1],['why','2 Wired for Weather · pick a sky',2],['agent','3 Weather Agent · your sky, pick a product',3],['success','4 Customer Success · matched case',4],['end','5 End card',5]],
  secs:{1:'what',2:'why',3:'agent',4:'success'},tap:{attract:'what'},
  after:{attract(){flap6()}},
  frame:(inner,sec)=>`${inner}${A(96,64,0,`<div style="height:112px;display:flex;align-items:center">${wlogo('brand-white.svg',S.screen==='attract'?112:96)}</div>`,'pointer-events:none;z-index:2')}${S.screen==='end'?strip6(5):S.screen==='attract'?'':strip6(sec)}`,
@@ -624,21 +625,21 @@ const D6={id:'d6',name:'The thread',grid:true,
    A(96,236,1500,`<div class="flap6" id="fl6"><b></b><p></p><div class="twc-source"></div></div>`)+
    A(96,736,1728,`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p style="margin:0;font:400 40px/1.2 var(--font-sans);color:#fff">Turn the forecast into <span style="color:var(--accent)">your next move.</span></p><p class="twc-source" style="margin:0;white-space:nowrap">4 steps · about 90 seconds</p></div>`)+
    strip6(0,true),
-  what:()=>{const p=T6.prox;return head6('01 · Weather is local','One mountain.','13 degrees apart.',800)+
+  what:()=>{const p=T6.prox;return head6('Hyperlocal · Down to 300 ft','One mountain.','13 degrees apart.',800)+
    A(96,400,760,p?`<div class="row" style="gap:64px;align-items:flex-end;flex-wrap:nowrap">${stat(num(31,0,'s6'),'°','At the summit','','numeral-l')}${stat(num(44,0,'b6'),'°','At the base','','numeral-l')}</div><p class="tb" style="margin-top:32px;color:#fff">Proximity forecasts down to about 300 ft, so the ad can change from the lifts to the lodge. <span class="twc-source" style="display:block;margin-top:12px">Proximity page, Nov 2026</span></p>`
     :`${stat(num(32,0,'g6'),'°F','A standard forecast gives the whole resort one number. So every skier gets the same ad.','Standard global grid','numeral-l')}`)+
    A(960,200,864,mtn6(p))},
-  why:()=>{const v=SKIES[S.sky];return head6('02 · Wired for Weather','Weather changes the mindset.','Pick a sky.',1300)+
+  why:()=>{const v=SKIES[S.sky];return head6('Wired for Weather · Weather moves shoppers','Weather changes the mindset.','Pick a sky.',1300)+
    A(96,400,560,`<div class="sky6">${Object.entries(SKIES).map(([k,s])=>`<button data-act="sky6" data-v="${k}" aria-pressed="${T6.sky&&S.sky===k}">${s.label}<span>${s.mindLabel}</span></button>`).join('')}</div>`)+
    (T6.sky?img(720,400,480,432,SKYIMG6[S.sky],'rgba(0,17,65,.30)','desat')+
    A(1248,400,576,mtag(v.mind,v.mindLabel)+`<p class="h3" style="margin:24px 0">${v.head.join(' ')}</p>`+(v.val==null?stat('—','',v.stat,'','numeral-m'):stat(v.pre+num(v.val,0,'sky'),v.unit,v.stat,'Neuro-Insight, Apr 2025','numeral-m')))
    :A(720,400,1104,`<div class="twc-card" style="height:432px;justify-content:center;padding:56px;gap:24px">${stat('~'+num(20,0,'r6'),'%','higher ROI when the creative matches the weather mindset',NI,'numeral-l')}</div>`))},
   agent:()=>{const e=ex5();const on=e.lvl!=='low';const f=FC[S.fc];
-   return A(96,200,1728,eb(`03 · Weather Agent · ${f.cond}, ${f.city} ${f.dayS}`,'margin:0'))+
+   return A(96,200,1728,eb(`Weather Agent · ${f.cond}, ${f.city} ${f.dayS}`,'margin:0'))+
    A(96,264,760,`${eb('Pick a product','margin:0 0 16px;color:var(--ink-soft)')}<div class="prow prow2">${PRODS.map(k=>`<button class="pbtn${S.prod===k?' on6':''}" data-act="prod6" data-v="${k}" style="height:80px">${pIcon(k)}<span>${k}</span></button>`).join('')}</div>${eb(T6.sky?'Your sky set the forecast · tap to change':'Pick the weather','margin:28px 0 16px;color:var(--ink-soft)')}<div class="fcgrid6">${FCK.map(k=>fcCard(k,'fc6')).join('')}</div>`)+
    A(920,264,904,`<div class="adbig${on?'':' off'}" style="height:400px"><span class="adtag" style="z-index:1">${on?e.p.brand+' · '+e.p.ch:'Ad on hold'}</span><img src="assets/ads/${e.p.ad}" alt="${e.p.brand} ad"></div><div class="res5" style="margin-top:16px">${meter(`${e.p.label} score · ${e.where}`,e.score,'ex6',904)}<p class="h3" style="margin:8px 0 0">${e.move}</p></div>`)},
   success:()=>{const c=cs();const m=(T6.prod||T6.sky)&&PROD2CASE[S.prod]===S.caseId;return img(96,184,760,544,CASEIMG[S.caseId][0],'rgba(0,17,65,.30)','desat')+
-   A(920,184,904,`<div class="row" style="gap:24px">${plogo(CASEIMG[S.caseId][1],44,c.brand)}${m?`<span class="match6">Matches your pick: ${S.prod}</span>`:''}</div><div style="margin-top:24px">${eb('04 · Customer Success · Who did this?')}</div>`+hl(c.head[0],c.head[1])+
+   A(920,184,904,`<div class="row" style="gap:24px">${plogo(CASEIMG[S.caseId][1],44,c.brand)}${m?`<span class="match6">Matches your pick: ${S.prod}</span>`:''}</div><div style="margin-top:24px">${eb('Customer Success · Who did this?')}</div>`+hl(c.head[0],c.head[1])+
     `<div style="margin-top:24px">${S.caseId==='ecoflow'?stat(num(8.1,1,'c6'),'x','average ROI, hurricane season 2023','EcoFlow case, 2023','numeral-m'):caseStat({...c,flag:null},'numeral-m',false)}</div>`)+
    A(96,760,1728,`<div style="display:grid;grid-template-columns:96px 1fr 96px;gap:24px;align-items:center"><button class="sidearrow" data-act="prevcase" aria-label="Previous brand">‹</button><div class="caserow">${CASE_ROT.map(k=>`<button class="cbtn" data-act="case5" data-v="${k}" aria-label="${CASES[k].brand}"${k===S.caseId?' aria-current="true"':''}>${plogo(CASEIMG[k][1],40,CASES[k].brand)}</button>`).join('')}</div><button class="sidearrow" data-act="nextcase" aria-label="Next brand">›</button></div>`)},
   end:()=>{const e=ex5(),c=cs();const sum=`You picked ${lc(FC[S.fc].cond)} in ${FC[S.fc].city} and ${S.prod.toLowerCase()}. The agent said: ${lc(e.move)} ${c.brand} did it for real.`;
