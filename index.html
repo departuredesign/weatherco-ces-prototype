@@ -203,6 +203,7 @@ button.ph{cursor:pointer}
 .pbtn.on6{background:var(--surface-raised);border:4px solid var(--accent)}
 .fcgrid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .fcgrid6 .twc-card--forecast{min-height:0;width:auto;height:132px;padding:12px 22px;gap:0;justify-content:space-between}.fcgrid6 .twc-card__temp{font-size:48px;line-height:1.05}.fcgrid6 .twc-card__day{font-size:20px}.fcgrid6 .twc-card__cond{font-size:24px}
+.pin6{position:absolute;display:flex;flex-direction:column;gap:6px;padding:20px 28px;background:rgba(0,17,65,.9);border:2px solid var(--accent);border-radius:12px;animation:scrIn .5s var(--ease-entrance) both}.pin6 b{font:500 72px/1 var(--font-mono);color:#fff}.pin6 span{font:500 20px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}.pin6 em{font:600 30px/1.2 var(--font-sans);font-style:normal;color:var(--accent)}
 .match6{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;background:rgba(51,177,255,.14);color:var(--accent);font:500 22px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
@@ -576,14 +577,14 @@ const D5={id:'d5',name:'Four doors',grid:true,
    One story, four numbered steps. The step strip at the bottom is the progress bar and the
    forward button: every tile stays tappable (free movement for a rep), but only the next
    step is filled blue. Each choice carries into the next screen. */
-const STEPS6=[['what','What it is'],['why','Wired for Weather'],['agent','Weather Agent'],['success','Customer Success']];
+const STEPS6=[['what','Weather is local'],['why','Wired for Weather'],['agent','Weather Agent'],['success','Customer Success']];
 const SKY2FC={sunny:'sunny',overcast:'overcast',cold:'flu',heat:'humid'};
 const SKY2PROD={sunny:'Grilling',overcast:'Backup generator',cold:'Cold & flu',heat:'Sunscreen'};
 const PROD2CASE={Grilling:'mccormick',Sunscreen:'elf','Backup generator':'ecoflow','Cold & flu':'chloraseptic'};
 const SKYIMG6={sunny:'thumb-grilling-outdoors-mccormick-shutterstock_1394835290.jpg',overcast:'rain-window-sunset-GettyImages-904479214.jpg',cold:'vertical-woman-stretch-snow-GettyImages_1359167778.jpg',heat:'thumb-vacation-palmtrees-sun-shutterstock_2364559479.jpg'};
 const STATS6A=[['25','B','forecasts a day. Each one is a signal.','Proven Accuracy page'],['3.4','%','of US retail sales swing with the weather.','NRF, via TWC homepage'],['4','B','intent-based signals a month.','TWC homepage']];
 const T6={prox:false,sky:false,prod:false,caseSeen:false};
-const thread6=k=>k==='what'?(T6.prox?'13° apart':''):k==='why'?(T6.sky?SKIES[S.sky].label+' · '+SKIES[S.sky].mindLabel:''):k==='agent'?(T6.prod||T6.sky?S.prod:''):k==='success'?(T6.caseSeen?CASES[S.caseId].brand:''):'';
+const thread6=k=>k==='what'?(T6.prox?'31° / 44°':''):k==='why'?(T6.sky?SKIES[S.sky].label+' · '+SKIES[S.sky].mindLabel:''):k==='agent'?(T6.prod||T6.sky?S.prod:''):k==='success'?(T6.caseSeen?CASES[S.caseId].brand:''):'';
 function strip6(sec,att){
  // sec: 0 attract, 1..4 steps, 5 end
  return `<nav class="strip6${att?' att6':''}" style="left:96px;top:${att?808:880}px;width:1728px;height:${att?176:104}px" aria-label="Steps">${STEPS6.map(([id,l],i)=>{const n=i+1;
@@ -600,9 +601,21 @@ function flap6(){const card=$('#fl6');if(!card)return;const B=card.querySelector
   if(RM){cells.forEach((c,j)=>c.textContent=v[j]);U.style.opacity=1;P.textContent=l;P.style.opacity=1;SRC.textContent=s;SRC.style.opacity=1;return}
   cells.forEach((c,j)=>{if(v[j]==='.')return;let t=0;const end=8+j*4;const iv=setInterval(()=>{if(!card.isConnected)return clearInterval(iv);t++;c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');c.textContent=t>=end?v[j]:'0123456789'[Math.floor(Math.random()*10)];if(t>=end){clearInterval(iv);if(j===cells.length-1){U.style.opacity=1;P.textContent=l;P.style.opacity=1;SRC.textContent=s;SRC.style.opacity=1}}},110)})};
  show(0);TIMERS.push(setInterval(()=>{i=(i+1)%STATS6A.length;show(i)},7500))}
+const mtn6=p=>`<div style="position:relative;width:864px;height:620px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#0a2a6b,#001141 70%);border:2px solid var(--line-soft)">
+ <svg width="864" height="620" viewBox="0 0 864 620" style="position:absolute;inset:0" aria-hidden="true">
+  <path d="M0 620 L0 470 L150 360 L250 410 L432 120 L560 300 L640 250 L864 450 L864 620 Z" fill="#163a7a"/>
+  <path d="M432 120 L382 200 L410 192 L432 214 L456 188 L486 200 Z" fill="#e8eef7"/>
+  <path d="M0 620 L0 540 L864 520 L864 620 Z" fill="#0d2c63"/>
+  ${p?`<circle cx="432" cy="142" r="14" fill="#33b1ff"/><circle cx="432" cy="142" r="30" fill="none" stroke="#33b1ff" stroke-opacity=".4" stroke-width="4"/>
+  <circle cx="660" cy="528" r="14" fill="#33b1ff"/><circle cx="660" cy="528" r="30" fill="none" stroke="#33b1ff" stroke-opacity=".4" stroke-width="4"/>`:''}
+ </svg>
+ ${p?`<div class="pin6" style="left:470px;top:56px"><b>31°</b><span>Summit</span><em>Hand-warmer ad</em></div><div class="pin6" style="left:330px;top:440px"><b>44°</b><span>Base</span><em>Spring-jacket ad</em></div>`
+  :`<div style="position:absolute;inset:40px;border:3px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);display:grid;place-items:center"><div style="text-align:center"><div style="font:500 120px/1 var(--font-mono);color:#fff">32°F</div><p style="margin:16px 0 0;font:500 24px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)">One grid cell · one ad</p></div></div>
+   <button class="reveal6" data-act="prox6" aria-label="See it with Proximity" style="inset:auto 40px 64px auto;width:auto;background:none"><span style="background:rgba(0,17,65,.9)">See it with Proximity ›</span></button>`}
+</div>`;
 const head6=(e,a,b,w=1100)=>A(96,200,w,eb(e)+hl(a,b));
 const D6={id:'d6',name:'The thread',grid:true,
- screens:[['attract','0 Attract · one number',0],['what','1 What it is · Proximity',1],['why','2 Wired for Weather · pick a sky',2],['agent','3 Weather Agent · your sky, pick a product',3],['success','4 Customer Success · matched case',4],['end','5 End card',5]],
+ screens:[['attract','0 Attract · one number',0],['what','1 Weather is local · Proximity',1],['why','2 Wired for Weather · pick a sky',2],['agent','3 Weather Agent · your sky, pick a product',3],['success','4 Customer Success · matched case',4],['end','5 End card',5]],
  secs:{1:'what',2:'why',3:'agent',4:'success'},tap:{attract:'what'},
  after:{attract(){flap6()}},
  frame:(inner,sec)=>`${inner}${A(96,64,0,`<div style="height:112px;display:flex;align-items:center">${wlogo('brand-white.svg',S.screen==='attract'?112:96)}</div>`,'pointer-events:none;z-index:2')}${S.screen==='end'?strip6(5):S.screen==='attract'?'':strip6(sec)}`,
@@ -611,10 +624,10 @@ const D6={id:'d6',name:'The thread',grid:true,
    A(96,236,1500,`<div class="flap6" id="fl6"><b></b><p></p><div class="twc-source"></div></div>`)+
    A(96,736,1728,`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p style="margin:0;font:400 40px/1.2 var(--font-sans);color:#fff">Turn the forecast into <span style="color:var(--accent)">your next move.</span></p><p class="twc-source" style="margin:0;white-space:nowrap">4 steps · about 90 seconds</p></div>`)+
    strip6(0,true),
-  what:()=>{const p=T6.prox;return head6('01 · What it is','Weather is local.','This is micro.',760)+
-   A(96,470,760,p?`<div class="row" style="gap:64px;align-items:flex-end;flex-wrap:nowrap">${stat(num(44,0,'b6'),'°','At the base','','numeral-l')}${stat(num(31,0,'s6'),'°','At the summit','','numeral-l')}</div><p class="body-l" style="margin:24px 0 0;color:var(--accent)">Same mountain. Same hour. 13 degrees apart.</p>`:`${stat(num(32,0,'g6'),'°F','The standard grid gives the whole resort one number.','Standard global grid','numeral-l')}`)+
-   A(960,200,864,`<div class="mapcard" style="position:relative;overflow:hidden"><img src="${AS}resort-grid-vs-proximity-wasatch.png" alt="Wasatch resort: standard grid 32°F, Proximity 44°F base and 31°F summit" style="display:block;width:100%;height:auto">${p?'':`<button class="reveal6" data-act="prox6" aria-label="Reveal Proximity"><span>Tap to see Proximity ›</span></button>`}</div>`)+
-   A(960,752,864,src(p?'Left: standard grid. Right: Proximity, same hour. Proximity page, Nov 2026':'Left: standard grid. Proximity page, Nov 2026'))},
+  what:()=>{const p=T6.prox;return head6('01 · Weather is local','One mountain.','13 degrees apart.',800)+
+   A(96,400,760,p?`<div class="row" style="gap:64px;align-items:flex-end;flex-wrap:nowrap">${stat(num(31,0,'s6'),'°','At the summit','','numeral-l')}${stat(num(44,0,'b6'),'°','At the base','','numeral-l')}</div><p class="tb" style="margin-top:32px;color:#fff">Proximity forecasts down to about 300 ft, so the ad can change from the lifts to the lodge. <span class="twc-source" style="display:block;margin-top:12px">Proximity page, Nov 2026</span></p>`
+    :`${stat(num(32,0,'g6'),'°F','A standard forecast gives the whole resort one number. So every skier gets the same ad.','Standard global grid','numeral-l')}`)+
+   A(960,200,864,mtn6(p))},
   why:()=>{const v=SKIES[S.sky];return head6('02 · Wired for Weather','Weather changes the mindset.','Pick a sky.',1300)+
    A(96,400,560,`<div class="sky6">${Object.entries(SKIES).map(([k,s])=>`<button data-act="sky6" data-v="${k}" aria-pressed="${T6.sky&&S.sky===k}">${s.label}<span>${s.mindLabel}</span></button>`).join('')}</div>`)+
    (T6.sky?img(720,400,480,432,SKYIMG6[S.sky],'rgba(0,17,65,.30)','desat')+
