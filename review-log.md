@@ -46,3 +46,10 @@ The full list of source files and URLs is in `ces-content/site-assets/inventory.
 - Weather Agent (P1, P5) shows four mock ads from Ben's Assets/ads folder: McCormick Grill Mates (Grilling), e.l.f. SKIN (Sunscreen), EcoFlow (Backup generator), Chloraseptic (Cold & flu). These are screenshots of the brands' own ads. Confirm use with TWC, or swap for TWC-made examples, before CES.
 - P5 Weather Agent: product x forecast scores, and the Backup generator and Cold & flu channels (Mobile, CTV), are made up like the other sample scores.
 - Weather Agent (P1, P5): the "Illustrative scenario" label was removed from the screen (Ben, Dec 4). The scores are still sample data.
+
+## Prototype 6, The thread (added Dec 5)
+- Attract stats: 25B forecasts a day (Proven Accuracy page), 3.4% of US retail sales (NRF via TWC homepage), 4B intent-based signals (TWC homepage). 360M is left off until TWC confirms it.
+- Sky to forecast pairing in step 2 (Cold front → Flu rising, Heat → Humid night, Overcast → Backup generator) is ours. Confirm it holds with TWC.
+- Product to case pairing (Grilling → McCormick, Sunscreen → e.l.f., Backup generator → EcoFlow, Cold & flu → Chloraseptic).
+- EcoFlow: P5 and P6 lead with the 8.1x average; P1 to P4 lead with 14.7x. Pick one.
+- Step 1 should become the sizzle cut from TWC (30s or less) once it exists; Proximity stands in.
