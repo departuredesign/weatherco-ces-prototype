@@ -597,6 +597,63 @@ function strip6(sec,att){
   if(sec===4&&n===4){cls='next';top='Scan to take it with you';main='Keep your move';go='end'}
   return `<button class="t6 ${cls}" data-go="${go}"${n===sec?' aria-current="step"':''}><small>${top}</small><b>${main}</b>${cls==='next'?'<i class="ring6"></i>':''}</button>`}).join('')}</nav>`;
 }
+/* Living storm: WebGL treatment of the attract photo (clouds drift, bolts strike, rain falls, lights twinkle). Falls back to the still photo. */
+const SKY_FS=`precision highp float;
+uniform sampler2D T;uniform float t;uniform vec2 R;varying vec2 v;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float h1(float x){return fract(sin(x*91.37)*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+/* strike envelope for one bolt: slots of len seconds, fires in ~60% of slots, with a double flicker */
+float strike(float id,float len,float off){float s=(t+off)/len,k=floor(s),f=fract(s)*len;if(h1(k+id*17.)>.62)return 0.;float st=h1(k*3.1+id)*(len-1.2);float x=f-st;if(x<0.)return 0.;
+ return clamp(exp(-x*9.)+.7*step(.12,x)*exp(-(x-.12)*7.)+.45*step(.34,x)*exp(-(x-.34)*12.),0.,1.3);}
+vec3 tex(vec2 u){return texture2D(T,clamp(u,vec2(.001),vec2(.999))).rgb;}
+void main(){
+ vec2 uv=v;float H=.655; /* horizon in image v (0 top) */
+ float sky=1.-smoothstep(H-.06,H-.005,uv.y);
+ /* clouds: slow domain-warped flow, stronger toward the top */
+ vec2 q=vec2(uv.x*3.,uv.y*4.);float tt=t*.035;
+ vec2 w=vec2(fbm(q+vec2(tt,0.)),fbm(q+vec2(5.2,1.3)-vec2(0.,tt)));
+ vec2 flow=(w-.5)*.018*sky*(1.2-uv.y);
+ flow.x+=sky*sin(t*.05+uv.y*3.)*.004*(1.-uv.y);
+ vec3 c=tex(uv+flow);
+ /* lightning: find the bolts (near-white pixels inside the storm cell) */
+ float cell=smoothstep(.44,.48,uv.x)*(1.-smoothstep(.87,.9,uv.x))*smoothstep(.34,.4,uv.y)*(1.-smoothstep(H,H+.01,uv.y));
+ float mn=min(c.r,min(c.g,c.b));
+ vec3 bg=min(tex(uv+flow+vec2(.006,0.)),tex(uv+flow-vec2(.006,0.)));float bm=min(bg.r,min(bg.g,bg.b));
+ float bolt=smoothstep(.05,.16,mn-bm)*smoothstep(.5,.7,mn)*cell;
+ float e1=strike(1.,3.6,0.),e2=strike(2.,4.4,1.9),e3=strike(3.,3.3,2.6);
+ float bx=uv.x;float sel=e1*(1.-smoothstep(.535,.56,bx))+e2*smoothstep(.65,.67,bx)*(1.-smoothstep(.72,.74,bx))+e3*smoothstep(.74,.76,bx);
+ float on=clamp(sel,0.,1.);
+ c=mix(c,bg,bolt*.92*(1.-on));
+ c=mix(c,vec3(1.,.97,1.)*1.15,bolt*on);
+ /* flash glow: warm-white bloom around the striking bolt, lights the cloud base */
+ float g1=exp(-pow((uv.x-.5)/.08,2.)),g2=exp(-pow((uv.x-.69)/.07,2.)),g3=exp(-pow((uv.x-.81)/.09,2.));
+ float vy=smoothstep(.15,.45,uv.y)*(1.-smoothstep(H,H+.08,uv.y));
+ float glow=(e1*g1+e2*g2+e3*g3)*vy;
+ c+=glow*vec3(.55,.42,.36)*(.35+c);
+ c*=1.+.12*(e1+e2+e3)*sky;
+ /* rain shafts drifting down inside the cell */
+ float rain=n(vec2(uv.x*260.,uv.y*6.-t*2.6))*n(vec2(uv.x*90.+3.,uv.y*3.-t*1.7));
+ c+=cell*smoothstep(.55,.95,rain)*.06*vec3(1.,.8,.7);
+ /* city lights twinkle */
+ float gnd=smoothstep(H-.005,H+.02,uv.y);float lum=dot(c,vec3(.3,.5,.2));
+ float tw=n(uv*vec2(420.,240.)+t*1.3);c*=1.+gnd*smoothstep(.45,.8,lum)*(tw-.5)*.55;
+ gl_FragColor=vec4(c,1.);}`;
+function sky6(){const cv=$('#sky6');if(!cv)return;const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!gl)return;
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s};
+ const vs=sh(gl.VERTEX_SHADER,'attribute vec2 p;uniform vec4 M;varying vec2 v;void main(){vec2 q=p*.5+.5;v=M.xy+vec2(q.x,1.-q.y)*M.zw;gl_Position=vec4(p,0,1);}'),fs=sh(gl.FRAGMENT_SHADER,SKY_FS);if(!vs||!fs)return;
+ const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const im=new Image();im.onload=()=>{if(!cv.isConnected)return;const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im)}catch(e){return}
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  /* background-size:cover crop of the image into 1920x1080 */
+  const ia=im.width/im.height,ca=cv.width/cv.height;let M=ia>ca?[(1-ca/ia)/2,0,ca/ia,1]:[0,(1-ia/ca)/2,1,ia/ca];
+  gl.uniform4fv(gl.getUniformLocation(pr,'M'),M);gl.uniform2f(gl.getUniformLocation(pr,'R'),cv.width,cv.height);const ut=gl.getUniformLocation(pr,'t');
+  const t0=performance.now();const draw=()=>{if(!cv.isConnected)return;gl.uniform1f(ut,RM?6:(performance.now()-t0)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!RM)requestAnimationFrame(draw)};
+  draw();cv.style.opacity=1};
+ im.src=AS+'hero-lightning-city-weather-shutterstock_326137739.jpg';}
 function lbug6(){const box=$('#lb6');if(!box||RM)return;let i=0;TIMERS.push(setInterval(()=>{const im=box.querySelector('img');if(!im)return;im.style.opacity=0;setTimeout(()=>{i=(i+1)%PARTNERS.length;im.src=AS+PARTNERS[i]+'.png';im.alt=PARTNERS[i];im.style.opacity=.9},400)},2600))}
 function flap6(){const card=$('#fl6');if(!card)return;const B=card.querySelector('b'),P=card.querySelector('p'),SRC=card.querySelector('.twc-source');let i=0;
  const show=n=>{const [v,u,l,s]=STATS6A[n];P.style.opacity=0;SRC.style.opacity=0;
@@ -620,10 +677,10 @@ const head6=(e,a,b,w=1100)=>A(96,200,w,eb(e)+hl(a,b));
 const D6={id:'d6',name:'The thread',grid:true,
  screens:[['attract','0 Attract · one number',0],['what','1 Hyperlocal · Proximity',1],['why','2 Wired for Weather · pick a sky',2],['agent','3 Weather Agent · your sky, pick a product',3],['success','4 Customer Success · matched case',4],['end','5 End card',5]],
  secs:{1:'what',2:'why',3:'agent',4:'success'},tap:{attract:'what'},
- after:{attract(){flap6();lbug6()}},
+ after:{attract(){flap6();lbug6();sky6()}},
  frame:(inner,sec)=>`${inner}${A(96,64,0,`<div style="height:112px;display:flex;align-items:center">${wlogo('brand-white.svg',S.screen==='attract'?112:96)}</div>`,'pointer-events:none;z-index:2')}${S.screen==='end'?strip6(5):S.screen==='attract'?'':strip6(sec)}`,
  r:{
-  attract:()=>`<div class="a zoom6" style="inset:0;overflow:hidden">${img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.82) 25%,rgba(0,17,65,.45))')}</div>`+
+  attract:()=>`<div class="a zoom6" style="inset:0;overflow:hidden"><div class="img a" style="left:0;top:0;width:1920px;height:1080px;background-image:url('${AS}hero-lightning-city-weather-shutterstock_326137739.jpg');--sc:linear-gradient(90deg,rgba(0,17,65,.78) 25%,rgba(0,17,65,.38))" aria-hidden="true"><canvas id="sky6" width="1920" height="1080" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s"></canvas></div></div>`+
    A(96,236,1500,`<div class="flap6" id="fl6"><b></b><p></p><div class="twc-source"></div></div>`)+
    A(96,736,1728,`<p style="margin:0;font:400 40px/1.2 var(--font-sans);color:#fff">Turn the forecast into <span style="color:var(--accent)">your next move.</span></p>`)+
    R(96,88,`<div class="lbug6"><span>Trusted by</span><div id="lb6"><img src="${AS}${PARTNERS[0]}.png" alt="${PARTNERS[0]}"></div></div>`)+
