@@ -191,7 +191,7 @@ button.ph{cursor:pointer}
 .flap6 .fl{display:inline-block;font-style:normal;min-width:.62em;text-align:center;padding:16px 6px 8px;margin-right:10px;background:rgba(255,255,255,.07);border-radius:10px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35);position:relative}
 .flap6 .fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:rgba(0,17,65,.85)}
 .flap6 .fl.flip{animation:flap .16s ease-in-out}
-.flap6 b u{text-decoration:none;color:var(--accent);font:300 120px/1 var(--font-sans);margin-left:20px;padding-bottom:20px;transition:opacity .3s}
+.flap6 b u{text-decoration:none;color:var(--accent);font:300 144px/1 var(--font-sans);letter-spacing:-.01em;margin-left:32px;padding-bottom:16px;transition:opacity .3s}
 .flap6 p{margin:24px 0 0;font:300 64px/1.15 var(--font-sans);color:#fff;transition:opacity .35s}
 .flap6 .twc-source{font-size:24px;margin-top:16px;transition:opacity .35s}
 .sky6{display:flex;flex-direction:column;gap:16px}
@@ -204,6 +204,7 @@ button.ph{cursor:pointer}
 .fcgrid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .fcgrid6 .twc-card--forecast{min-height:0;width:auto;height:132px;padding:12px 22px;gap:0;justify-content:space-between}.fcgrid6 .twc-card__temp{font-size:48px;line-height:1.05}.fcgrid6 .twc-card__day{font-size:20px}.fcgrid6 .twc-card__cond{font-size:24px}
 .pin6{position:absolute;display:flex;flex-direction:column;gap:6px;padding:20px 28px;background:rgba(0,17,65,.9);border:2px solid var(--accent);border-radius:12px;animation:scrIn .5s var(--ease-entrance) both}.pin6 b{font:500 72px/1 var(--font-mono);color:#fff}.pin6 span{font:500 20px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}.pin6 em{font:600 30px/1.2 var(--font-sans);font-style:normal;color:var(--accent)}
+.lbug6{display:flex;align-items:center;gap:24px;height:88px;padding:0 28px;background:rgba(0,17,65,.6);border:2px solid var(--line-soft);border-radius:12px;backdrop-filter:blur(6px)}.lbug6 span{font:500 18px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}.lbug6 div{width:200px;height:48px;display:flex;align-items:center;justify-content:center}.lbug6 img{max-width:200px;max-height:48px;width:auto;height:auto;opacity:.9;transition:opacity .4s}
 .match6{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;background:rgba(51,177,255,.14);color:var(--accent);font:500 22px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
@@ -582,7 +583,7 @@ const SKY2FC={sunny:'sunny',overcast:'overcast',cold:'flu',heat:'humid'};
 const SKY2PROD={sunny:'Grilling',overcast:'Backup generator',cold:'Cold & flu',heat:'Sunscreen'};
 const PROD2CASE={Grilling:'mccormick',Sunscreen:'elf','Backup generator':'ecoflow','Cold & flu':'chloraseptic'};
 const SKYIMG6={sunny:'thumb-grilling-outdoors-mccormick-shutterstock_1394835290.jpg',overcast:'rain-window-sunset-GettyImages-904479214.jpg',cold:'vertical-woman-stretch-snow-GettyImages_1359167778.jpg',heat:'thumb-vacation-palmtrees-sun-shutterstock_2364559479.jpg'};
-const STATS6A=[['25','B','forecasts a day. Each one is a signal.','Proven Accuracy page'],['3.4','%','of US retail sales swing with the weather.','NRF, via TWC homepage'],['4','B','intent-based signals a month.','TWC homepage']];
+const STATS6A=[['25','Billion','forecasts a day. Each one is a signal.','Proven Accuracy page'],['3.4','%','of US retail sales swing with the weather.','NRF, via TWC homepage'],['4','Billion','intent-based signals a month.','TWC homepage']];
 const T6={prox:false,sky:false,prod:false,caseSeen:false};
 const thread6=k=>k==='what'?(T6.prox?'31° / 44°':''):k==='why'?(T6.sky?SKIES[S.sky].label+' · '+SKIES[S.sky].mindLabel:''):k==='agent'?(T6.prod||T6.sky?S.prod:''):k==='success'?(T6.caseSeen?CASES[S.caseId].brand:''):'';
 const CTX6={what:'Down to 300 ft',why:'Weather moves shoppers',agent:'Forecast to media plan',success:'Brands already winning'};
@@ -596,6 +597,7 @@ function strip6(sec,att){
   if(sec===4&&n===4){cls='next';top='Scan to take it with you';main='Keep your move';go='end'}
   return `<button class="t6 ${cls}" data-go="${go}"${n===sec?' aria-current="step"':''}><small>${top}</small><b>${main}</b>${cls==='next'?'<i class="ring6"></i>':''}</button>`}).join('')}</nav>`;
 }
+function lbug6(){const box=$('#lb6');if(!box||RM)return;let i=0;TIMERS.push(setInterval(()=>{const im=box.querySelector('img');if(!im)return;im.style.opacity=0;setTimeout(()=>{i=(i+1)%PARTNERS.length;im.src=AS+PARTNERS[i]+'.png';im.alt=PARTNERS[i];im.style.opacity=.9},400)},2600))}
 function flap6(){const card=$('#fl6');if(!card)return;const B=card.querySelector('b'),P=card.querySelector('p'),SRC=card.querySelector('.twc-source');let i=0;
  const show=n=>{const [v,u,l,s]=STATS6A[n];P.style.opacity=0;SRC.style.opacity=0;
   const cells=[...v].map(ch=>{const c=document.createElement('i');c.className='fl';c.textContent=ch==='.'?'.':' ';if(ch==='.')c.style.cssText='background:none;box-shadow:none;min-width:.4em;margin-right:0';return c});const U=document.createElement('u');U.textContent=u;U.style.opacity=0;B.replaceChildren(...cells,U);
@@ -618,12 +620,13 @@ const head6=(e,a,b,w=1100)=>A(96,200,w,eb(e)+hl(a,b));
 const D6={id:'d6',name:'The thread',grid:true,
  screens:[['attract','0 Attract · one number',0],['what','1 Hyperlocal · Proximity',1],['why','2 Wired for Weather · pick a sky',2],['agent','3 Weather Agent · your sky, pick a product',3],['success','4 Customer Success · matched case',4],['end','5 End card',5]],
  secs:{1:'what',2:'why',3:'agent',4:'success'},tap:{attract:'what'},
- after:{attract(){flap6()}},
+ after:{attract(){flap6();lbug6()}},
  frame:(inner,sec)=>`${inner}${A(96,64,0,`<div style="height:112px;display:flex;align-items:center">${wlogo('brand-white.svg',S.screen==='attract'?112:96)}</div>`,'pointer-events:none;z-index:2')}${S.screen==='end'?strip6(5):S.screen==='attract'?'':strip6(sec)}`,
  r:{
   attract:()=>`<div class="a zoom6" style="inset:0;overflow:hidden">${img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.82) 25%,rgba(0,17,65,.45))')}</div>`+
    A(96,236,1500,`<div class="flap6" id="fl6"><b></b><p></p><div class="twc-source"></div></div>`)+
-   A(96,736,1728,`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p style="margin:0;font:400 40px/1.2 var(--font-sans);color:#fff">Turn the forecast into <span style="color:var(--accent)">your next move.</span></p><p class="twc-source" style="margin:0;white-space:nowrap">4 steps · about 90 seconds</p></div>`)+
+   A(96,736,1728,`<p style="margin:0;font:400 40px/1.2 var(--font-sans);color:#fff">Turn the forecast into <span style="color:var(--accent)">your next move.</span></p>`)+
+   R(96,88,`<div class="lbug6"><span>Trusted by</span><div id="lb6"><img src="${AS}${PARTNERS[0]}.png" alt="${PARTNERS[0]}"></div></div>`)+
    strip6(0,true),
   what:()=>{const p=T6.prox;return head6('Hyperlocal · Down to 300 ft','One mountain.','13 degrees apart.',800)+
    A(96,400,760,p?`<div class="row" style="gap:64px;align-items:flex-end;flex-wrap:nowrap">${stat(num(31,0,'s6'),'°','At the summit','','numeral-l')}${stat(num(44,0,'b6'),'°','At the base','','numeral-l')}</div><p class="tb" style="margin-top:32px;color:#fff">Proximity forecasts down to about 300 ft, so the ad can change from the lifts to the lodge. <span class="twc-source" style="display:block;margin-top:12px">Proximity page, Nov 2026</span></p>`
