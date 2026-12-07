@@ -536,7 +536,7 @@ const D5={id:'d5',name:'Four doors',grid:true,
  screens:[['attract','0 Attract · four doors',0],['signals','1 Wired for Weather · signals',1],['agent','2 Weather Agent · explore',2],['success','3 Customer Success',3],['end','4 End card',4]],
  secs:{1:'signals',2:'agent',3:'success'},
  after:{attract(){statCards()}},
- frame:(inner,sec)=>`${inner}${A(96,80,0,`<button data-go="attract" aria-label="The Weather Company, home" style="width:200px;height:112px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',112)}</button>`)}${S.screen==='attract'?'':doornav(sec)}`,
+ frame:(inner,sec)=>`${inner}${A(96,80,0,`<button data-act="home" aria-label="The Weather Company, start over" style="width:200px;height:112px;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center">${wlogo('brand-white.svg',112)}</button>`)}${S.screen==='attract'?'':doornav(sec)}`,
  r:{
   attract:()=>img(0,0,1920,1080,'Desktop.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))')+img(0,0,1920,1080,'hero-lightning-city-weather-shutterstock_326137739.jpg','linear-gradient(90deg,rgba(0,17,65,.9) 30%,rgba(0,17,65,.72))','loop')+
    doornav(0)+
@@ -678,7 +678,7 @@ const D6={id:'d6',name:'The thread',grid:true,
  screens:[['attract','0 Attract · one number',0],['what','1 Hyperlocal · Proximity',1],['why','2 Wired for Weather · pick a sky',2],['agent','3 Weather Agent · your sky, pick a product',3],['success','4 Customer Success · matched case',4],['end','5 End card',5]],
  secs:{1:'what',2:'why',3:'agent',4:'success'},tap:{attract:'what'},
  after:{attract(){flap6();lbug6();sky6()}},
- frame:(inner,sec)=>`${inner}${A(96,64,0,`<div style="height:112px;display:flex;align-items:center">${wlogo('brand-white.svg',S.screen==='attract'?112:96)}</div>`,'pointer-events:none;z-index:2')}${S.screen==='end'?strip6(5):S.screen==='attract'?'':strip6(sec)}`,
+ frame:(inner,sec)=>`${inner}${A(96,64,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:112px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer;pointer-events:auto">${wlogo('brand-white.svg',S.screen==='attract'?112:96)}</button>`,'pointer-events:none;z-index:2')}${S.screen==='end'?strip6(5):S.screen==='attract'?'':strip6(sec)}`,
  r:{
   attract:()=>`<div class="a zoom6" style="inset:0;overflow:hidden"><div class="img a" style="left:0;top:0;width:1920px;height:1080px;background-image:url('${AS}hero-lightning-city-weather-shutterstock_326137739.jpg');--sc:linear-gradient(90deg,rgba(0,17,65,.78) 25%,rgba(0,17,65,.38))" aria-hidden="true"><canvas id="sky6" width="1920" height="1080" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s"></canvas></div></div>`+
    A(96,236,1500,`<div class="flap6" id="fl6"><b></b><p></p><div class="twc-source"></div></div>`)+
@@ -774,6 +774,7 @@ function act(a,v){
   case 'city':case 'day':case 'prod':S[a]=v;S.src='ex';return upd();
   case 'who':matchCase();return go('win');
   case 'nextcase':case 'prevcase':{const i=Math.max(0,CASE_ROT.indexOf(S.caseId));S.caseId=CASE_ROT[(i+(a==='nextcase'?1:3))%4];S.noCase=false;return upd()}
+  case 'home':return startOver();
   case 'case5':S.caseId=v;S.noCase=false;return upd();
   case 'setcase':S.caseId=v;S.noCase=false;return go('win');
   case 'grid':S.grid=!S.grid;return upd();
@@ -821,7 +822,8 @@ function syncBar(){
 $('#sel').addEventListener('change',e=>go(e.target.value));
 const stepScreen=n=>{const l=D().screens,i=l.findIndex(s=>s[0]===S.screen);go(l[Math.max(0,Math.min(l.length-1,i+n))][0])};
 $('#prev').onclick=()=>stepScreen(-1);$('#next').onclick=()=>stepScreen(1);
-$('#restart').onclick=()=>{Object.assign(S,DEF);Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false});go('attract')};
+function startOver(){Object.assign(S,DEF);Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false});go('attract')}
+$('#restart').onclick=startOver;
 $('#idle').onchange=e=>{idleOn=e.target.checked;poke()};
 const toggleBar=()=>{document.body.classList.toggle('nobar');fit()};
 $('#hide').onclick=toggleBar;$('#peek').onclick=toggleBar;
