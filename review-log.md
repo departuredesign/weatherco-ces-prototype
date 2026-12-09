@@ -53,3 +53,15 @@ The full list of source files and URLs is in `ces-content/site-assets/inventory.
 - Product to case pairing (Grilling → McCormick, Sunscreen → e.l.f., Backup generator → EcoFlow, Cold & flu → Chloraseptic).
 - EcoFlow: P5 and P6 lead with the 8.1x average; P1 to P4 lead with 14.7x. Pick one.
 - Step 1 should become the sizzle cut from TWC (30s or less) once it exists; Proximity stands in.
+
+## Prototype 7, Five tabs (TWC) (added Dec 9)
+Built to Jeff's outline (Dec 9) so it can be compared with ours. No attract screen; it opens on Who We Are.
+- Who We Are: 360M global monthly users is the homepage figure (300/330/360M conflict still open). US monthly uniques shows "—" until TWC sends it.
+- Who We Are usage: 25B forecasts a day and 2.2B locations (Proven Accuracy page); 4B intent-based signals and 90% location opt-in (TWC homepage).
+- Hero claims are stand-ins from sourced pages (10–20% ROI Weather Targeting, ~20% ROI Neuro-Insight, 3.4% NRF). Swap in the aggregate measurement claims Jeff wants.
+- Sizzle reel: poster is the lightning hero photo; Play shows the Proximity slider GIF as a stand-in until TWC sends the latest sizzle cut. The "2026" label is ours.
+- How to work with us: "IM" read as Integrated Marquee. Confirm the name and send real IM creative; the showcase cycles the four mock ads. Format descriptions (Display, Sponsorships, CTV, DOOH) are our wording. The Grill Mates sponsored forecast in the phone is a mock.
+- Off platform and Data partnerships: copy drawn from the Weather Targeting page and homepage (no cookies, 40+ years, six signal types, CDC/IQVIA/Merative, 6T API calls, 99.95% SLA). "Trusted by" logos are the homepage partners, not confirmed data partners.
+- Wired for Weather: "The opportunity" line for each mindset is ours, not from the study.
+- Identifying your audience: all four Weather Agent briefs (T1 Automotive, Streaming Service, CPG, Pharma) are canned. Index names, markets, scores, ZIP counts, timing, mindsets and channels are made up. Automotive and Streaming use site photos as sample creative.
+- Success Stories: same four cases as P5/P6, EcoFlow leads with 8.1x. Industry filters are ours.

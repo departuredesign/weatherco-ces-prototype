@@ -8,3 +8,4 @@ Static site: no build step. Vercel framework preset: Other.
 - Styles come from the TWC CES design system (`twc-tokens.css`, `twc-primitives.css`, `fonts/`).
 - Weather Agent sample scores are illustrative (review notes live in review-log.md).
 - Prototype 6, The thread (Dec 5): a sixth direction from the art director and strategist review. Numbered step strip at the bottom; only the next step is blue.
+- Prototype 7, Five tabs (TWC) (Dec 9): Jeff's proposed structure, built for side-by-side comparison. Persistent tab bar: Who We Are, How to work with us, Wired for Weather, Identifying your audience, Success Stories.
