@@ -317,6 +317,40 @@ button.ph{cursor:pointer}
 .adslot7{position:relative}.adslot7 .bl{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.6)}
 .adslot7 img{position:relative;object-fit:contain}
 @media (prefers-reduced-motion: reduce){.ask7,.steps7 li,.res7,.mk7 div i::after{animation:none;opacity:1}}
+/* D7b: Who We Are as an animated loop (Ben, Dec 9): uniques, usage, results, reel, each full bleed */
+.wa7{position:absolute;inset:0;overflow:hidden}
+.wa7 .sc{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease-standard);pointer-events:none}
+.wa7 .sc.on{opacity:1;pointer-events:auto}
+.wa7 .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.08)}
+.wa7 .sc.on .bg{animation:kb7 14s linear both}
+@keyframes kb7{from{transform:scale(1.08)}to{transform:scale(1)}}
+.wa7 .bg::after{content:"";position:absolute;inset:0;background:var(--sc7,linear-gradient(90deg,rgba(0,17,65,.9) 25%,rgba(0,17,65,.5) 80%))}
+.wa7 .tx{position:absolute;left:96px;right:96px;top:260px}
+.wa7 .sc .in{opacity:0;transform:translateY(24px)}
+.wa7 .sc.on .in{animation:in7 .8s var(--ease-entrance) both}
+.wa7 .ey{font:500 24px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 28px}
+.wa7 .hd{font:300 72px/1.1 var(--font-sans);color:#fff;margin:0;max-width:1300px;letter-spacing:-.01em}
+.wa7 .row7{display:flex;gap:96px;margin-top:64px;align-items:flex-start}.wa7 .row7 .bs.m{flex:1;min-width:0}
+.wa7 .bs b{display:block;font:500 200px/.95 var(--font-mono);letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.wa7 .bs b u{text-decoration:none;font:300 88px/1 var(--font-sans);color:var(--accent);margin-left:20px}
+.wa7 .bs.m b{font-size:120px}.wa7 .bs.m b u{font-size:56px;margin-left:12px}
+.wa7 .bs span{display:block;margin-top:16px;font:300 36px/1.25 var(--font-sans);color:#fff;max-width:520px}
+.wa7 .bs i{display:block;margin-top:14px;font:500 18px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-style:normal}
+.wa7 .bs.pend b{color:rgba(255,255,255,.45)}
+.wa7 .reelbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.35) saturate(.8)}
+.wa7 .reel{position:absolute;left:320px;top:216px;width:1280px;height:720px;background-size:cover;background-position:center;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+.wa7 .reel .ey{position:absolute;left:24px;top:24px;margin:0;padding:12px 16px;border-radius:6px;background:rgba(0,17,65,.88)}
+.prog7{position:absolute;left:96px;right:96px;bottom:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;z-index:2}
+.prog7 button{display:flex;flex-direction:column;gap:14px;padding:16px 0 0;border:0;background:none;cursor:pointer;text-align:left;color:rgba(255,255,255,.6);font:500 20px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.prog7 button i{position:relative;display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.prog7 button i::after{content:"";position:absolute;inset:0;width:0;background:var(--accent)}
+.prog7 button.done i::after{width:100%}
+.prog7 button.on{color:#fff}
+.prog7 button.on i::after{animation:fill7 var(--dur,8s) linear both}
+@keyframes fill7{from{width:0}to{width:100%}}
+.prog7.paused button.on i::after{animation:none;width:100%}
+.pause7{position:absolute;right:96px;bottom:130px;z-index:2;height:64px;padding:0 24px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:rgba(0,17,65,.6);color:#fff;font:500 20px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.wa7 .sc.on .bg,.wa7 .sc.on .in{animation:none;opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
 </head>
@@ -862,8 +896,8 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
  r:{
   attract:()=>A(96,232,864,grp('Monthly unique users')+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${k7('360','Million','monthly users, global','TWC homepage','big')}${k7('—','','monthly users, US','Number from TWC','big pend')}</div>`)+
    A(96,560,864,grp('Usage')+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${k7('25','Billion','forecasts a day','Proven Accuracy page','s')}${k7('2.2','Billion','locations forecast','Proven Accuracy page','s')}${k7('4','Billion','intent-based signals a month','TWC homepage','s')}${k7('90','%','of TWC app users share location','TWC homepage','s')}</div>`)+
-   A(1008,232,816,grp('Latest sizzle reel')+`<div class="reel7" id="reel7"><div class="poster" style="background-image:url('${AS}hero-lightning-city-weather-shutterstock_326137739.jpg')"></div><button class="play" data-act="play7" aria-label="Play the sizzle reel"><span><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><span class="cap">Sizzle reel · 2026</span></div>`)+
-   A(1008,760,816,grp('Hero claims')+`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">${k7('10–20','%','higher ROI with Weather Targeting','Weather Targeting page','s')}${k7('~20','%','higher ROI when creative matches the mindset','Neuro-Insight, Apr 2025','s')}${k7('3.4','%','of US retail sales swing with weather','NRF, via TWC homepage','s')}</div>`),
+   A(1008,232,816,grp('Watch')+`<div class="reel7" id="reel7"><div class="poster" style="background-image:url('${AS}hero-lightning-city-weather-shutterstock_326137739.jpg')"></div><button class="play" data-act="play7" aria-label="Play the video"><span><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>`)+
+   A(1008,760,816,grp('Proven results')+`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">${k7('10–20','%','higher ROI with Weather Targeting','Weather Targeting page','s')}${k7('~20','%','higher ROI when creative matches the mindset','Neuro-Insight, Apr 2025','s')}${k7('3.4','%','of US retail sales swing with weather','NRF, via TWC homepage','s')}</div>`),
   work:()=>{const w=S.wk;return A(96,216,1000,eb('How to work with us')+`<h2 class="twc-headline headline-2">${w==='on'?'On our platforms.':w==='off'?'Off our platforms.':'Data partnerships.'}</h2>`)+
    R(96,232,`<div class="sub7">${[['on','On platform'],['off','Off platform'],['data','Data partnerships']].map(([k,l])=>`<button data-act="wk7" data-v="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div>`)+
    (w==='on'?A(96,376,600,`<div class="fmt7">${Object.entries(FMT7).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}">${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:28px;font-size:28px">${FMT7[S.fmt].s}</p>`)+
@@ -892,7 +926,37 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
  }
 };
 
-const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5,d6:D6,d7:D7};
+/* ---------- Direction 7b: Five tabs, Who We Are animated (Ben, Dec 9) ----------
+   Same five tabs as 7. Who We Are becomes a looping, full-bleed sequence:
+   monthly users, usage, results, then the sizzle reel. Tap the progress bar to jump; tap pause to hold. */
+const WA7=[
+ {k:'users',l:'Monthly users',dur:8000,img:'photo-skyline.jpg',ey:'Who we are',hd:'Every month, the world checks the weather with us.',
+  stats:[['360','Million','monthly users, global','TWC homepage'],['—','','monthly users, US','Number from TWC','pend']]},
+ {k:'usage',l:'Usage',dur:9000,img:'photo-storm-shelf.jpg',ey:'Usage',hd:'Built on more weather data than anyone can read.',
+  stats:[['25','Billion','forecasts a day','Proven Accuracy page'],['2.2','Billion','locations forecast','Proven Accuracy page'],['4','Billion','intent-based signals a month','TWC homepage'],['90','%','of TWC app users share location','TWC homepage']],m:true},
+ {k:'results',l:'Proven results',dur:9000,img:'photo-gold-mountains.jpg',ey:'Proven results',hd:'When ads follow the weather, they work harder.',
+  stats:[['10–20','%','higher ROI with Weather Targeting','Weather Targeting page'],['~20','%','higher ROI when creative matches the weather mindset','Neuro-Insight, Apr 2025'],['3.4','%','of US retail sales swing with the weather','NRF, via TWC homepage']],m:true},
+ {k:'reel',l:'Watch',dur:14000}
+];
+const W7={i:0,paused:false,t:null};
+function wa7(){const root=$('#wa7');if(!root)return;clearTimeout(W7.t);
+ const scs=[...root.querySelectorAll('.sc')],bs=[...document.querySelectorAll('.prog7 button')],pr=document.querySelector('.prog7');
+ scs.forEach((s,j)=>s.classList.toggle('on',j===W7.i));
+ bs.forEach((b,j)=>{b.classList.toggle('on',j===W7.i);b.classList.toggle('done',j<W7.i);b.style.setProperty('--dur',WA7[j].dur+'ms');const i=b.querySelector('i');i.replaceWith(i.cloneNode())});
+ pr.classList.toggle('paused',W7.paused);const pb=$('#pause7');if(pb)pb.textContent=W7.paused?'Play':'Pause';
+ if(!W7.paused&&!RM)W7.t=setTimeout(()=>{if(!root.isConnected)return;W7.i=(W7.i+1)%WA7.length;wa7()},WA7[W7.i].dur);
+}
+const D7B={...D7,id:'d7b',name:'Five tabs, animated Who We Are',label:'Prototype 7b: Five tabs, animated Who We Are',
+ screens:[['attract','1 Who We Are · animated',1],...D7.screens.slice(1)],
+ after:{attract(){W7.i=0;W7.paused=false;wa7()}},
+ r:{...D7.r,
+  attract:()=>`<div class="wa7" id="wa7">${WA7.map(s=>s.k==='reel'
+   ?`<div class="sc"><div class="reelbg" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif')"></div><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.2s"></div></div>`
+   :`<div class="sc"><div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${s.hd}</p><div class="row7">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.35}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span><i>${src}</i></div>`).join('')}</div></div></div>`).join('')}</div>`+
+   `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
+ }
+};
+const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5,d6:D6,d7:D7,d7b:D7B};
 const ALIAS7={what:'attract',why:'wired',signals:'wired',apply:'audience',agent:'audience',win:'success',more:'success',end:'attract'};
 const D=()=>DIRS[S.dir];
 const ALIAS={audience:'what',wired:'why',signals:'apply',success:'win',more:'win'};
@@ -914,7 +978,7 @@ function render(isNew){
  if(S.dir==='d6'){if(S.screen==='success')T6.caseSeen=true;if(S.screen==='attract'&&isNew)Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false})}
  if(S.screen==='end')countdown();
  if(S.dir==='d1'&&S.screen==='what')bindDrag();
- if(((S.dir==='d5'||S.dir==='d6')&&S.screen==='success')||(S.dir==='d7'&&S.screen==='story'))bindSwipe();
+ if(((S.dir==='d5'||S.dir==='d6')&&S.screen==='success')||(S.dir.startsWith('d7')&&S.screen==='story'))bindSwipe();
  if(!NOTES)stripNotes(stage);
  syncBar();
  const h='#'+S.dir+'-'+S.screen;if(location.hash!==h){try{history.replaceState(history.state,'',h)}catch(e){}}
@@ -977,6 +1041,8 @@ function act(a,v){
   case 'filt7':S.filt=v;return upd();
   case 'story7':S.caseId=v;S.noCase=false;return go('story');
   case 'play7':{const r=$('#reel7');if(!r)return;r.querySelector('.play').style.display='none';r.querySelector('.poster').style.backgroundImage=`url('${AS}proximity-slider-16x9-1920w.gif')`;return}
+  case 'wa7':W7.i=+v;return wa7();
+  case 'pause7':W7.paused=!W7.paused;return wa7();
   case 'reset6':Object.assign(S,DEF,{dir:'d6'});Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false});return go('attract');
  }
 }
@@ -1001,11 +1067,11 @@ function hideIdle(re){clearInterval(idleCd);const o=$('#idleov');if(o)o.remove()
 stage.addEventListener('pointerdown',poke,true);
 
 /* ---------- switcher bar ---------- */
-$('#dirs').innerHTML=Object.values(DIRS).map((d,i)=>`<option value="${d.id}">Prototype ${i+1}: ${d.name}</option>`).join('');
+$('#dirs').innerHTML=Object.values(DIRS).map((d,i)=>`<option value="${d.id}">${d.label||`Prototype ${i+1}: ${d.name}`}</option>`).join('');
 $('#dirs').addEventListener('change',e=>switchDir(e.target.value));
 function switchDir(id){
  if(id===S.dir)return;const cur=S.screen;S.dir=id;
- let t=has(cur)?cur:(id==='d5'?ALIAS5[cur]:id==='d6'?ALIAS6[cur]:id==='d7'?ALIAS7[cur]:ALIAS[cur]);go(t||'attract');
+ let t=has(cur)?cur:(id==='d5'?ALIAS5[cur]:id==='d6'?ALIAS6[cur]:id.startsWith('d7')?ALIAS7[cur]:ALIAS[cur]);go(t||'attract');
 }
 function syncBar(){
  $('#dirs').value=S.dir;
@@ -1029,7 +1095,7 @@ document.addEventListener('keydown',e=>{
 });
 function fit(){const vp=$('#vp'),W=vp.clientWidth,H=vp.clientHeight;SCALE=Math.min(W/1920,H/1080);stage.style.transform=`translate(${(W-1920*SCALE)/2}px,${(H-1080*SCALE)/2}px) scale(${SCALE})`}
 const ro=new ResizeObserver(fit);ro.observe($('#vp'));
-function fromHash(force){const m=/^#(d[1-7])-([a-z]+)$/.exec(location.hash);if(!m)return false;if(!force&&m[1]===S.dir&&m[2]===S.screen)return true;S.dir=m[1];go(m[2]);return true}
+function fromHash(force){const m=/^#(d[1-7]b?)-([a-z]+)$/.exec(location.hash);if(!m)return false;if(!force&&m[1]===S.dir&&m[2]===S.screen)return true;S.dir=m[1];go(m[2]);return true}
 addEventListener('hashchange',()=>fromHash(false));
 fit();if(!fromHash(true))go('attract');
 }
