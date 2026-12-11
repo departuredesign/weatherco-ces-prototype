@@ -491,6 +491,11 @@ button.ph{cursor:pointer}
 .d7c .twc-stat__value,.d7c .numeral-m,.d7c .numeral-l{font-family:var(--font-sans);font-weight:500;letter-spacing:-.03em;color:var(--navy)}
 .d7c .det7 [style*="font-mono"]{font-family:var(--font-sans)!important;letter-spacing:-.03em}
 .tl7c{position:absolute;left:0;top:0;width:900px;height:520px;pointer-events:none;background:radial-gradient(600px 360px at 0 0,rgba(247,250,255,.95),rgba(247,250,255,0))}
+.d7c .wa7 .s0 .bg{bottom:auto;height:520px;background-position:50% 62%;filter:brightness(1.05);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.d7c .wa7 .s0 .fade{display:none}
+.d7c .wa7 .s0 .tx{top:400px;width:1600px}.d7c .wa7 .s0 .hd{max-width:1500px}
+.d7c .wa7 .s0 .row7{margin-top:32px}.d7c .wa7 .s0 .bs b{font-size:140px}.d7c .wa7 .s0 .bs b u{font-size:64px}.d7c .wa7 .s0 .bs span{margin-top:10px}
+.d7c .bleed7c{-webkit-mask-image:none;mask-image:none}
 @media (prefers-reduced-motion: reduce){.wa7 .sc.on .ring7c .arc{animation:none}}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
@@ -1124,7 +1129,7 @@ const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tab
   attract:()=>`<div class="wa7" id="wa7" data-sc="0">
     ${WA7.map((s,i)=>s.k==='reel'
    ?`<div class="sc"><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.3s"></div></div>`
-   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="fade"></div>`:s.k==='usage'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div>${RING7C}`:`<div class="orb"></div>`}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
+   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="fade"></div>`:s.k==='usage'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
 };
