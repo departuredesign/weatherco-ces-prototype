@@ -367,6 +367,145 @@ button.ph{cursor:pointer}
 .off7 b{font:600 34px/1.1 var(--font-sans);color:#fff}.off7 span{font:400 24px/1.3 var(--font-sans);color:var(--ink-soft)}
 .wa7 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 64px;margin-top:48px}.wa7 .g3 .bs b{font-size:96px}.wa7 .g3 .bs b u{font-size:48px}.wa7 .g3 .bs span{font-size:30px}
 @media (prefers-reduced-motion: reduce){.wa7 .sc.on .bg,.wa7 .sc.on .in{animation:none;opacity:1;transform:none}}
+/* ---------- D7c round 2: airy glass (art director's plan-r2, Dec 11). Scoped to .d7c; Day tokens via data-theme on the stage ---------- */
+.d7c{--royal:#002D9C;--navy:#001141;--blue:#0F62FE;--ink-muted:#4A5157;--line:rgba(0,45,156,.10);--line-soft:rgba(0,45,156,.08);
+ --glass-tap:rgba(255,255,255,.90);--glass-info:rgba(255,255,255,.64);
+ --sh-tap:0 1px 2px rgba(0,17,65,.06),0 12px 32px rgba(15,98,254,.14);--sh-info:0 0 0 1px rgba(0,45,156,.08);
+ --r-card:28px;--r-panel:36px;--r-tile:20px;
+ background:radial-gradient(550px 550px at 1640px 120px,rgba(51,177,255,.32),transparent),radial-gradient(650px 650px at 200px 1080px,rgba(15,98,254,.12),transparent),linear-gradient(180deg,#F7FAFF 0%,#EAF2FF 100%);color:var(--navy)}
+.d7c .twc-eyebrow,.d7c .grp7{color:var(--royal)}
+.d7c .twc-eyebrow{display:inline-flex;align-items:center;gap:16px;height:48px;padding:0 20px;border-radius:999px;background:rgba(15,98,254,.08);font-size:22px;letter-spacing:.12em}
+.d7c .twc-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.d7c .twc-source{color:var(--ink-muted);font-weight:500}
+.d7c .twc-headline{color:var(--navy);font-weight:300;letter-spacing:-.015em}
+.d7c .twc-headline em{font-style:normal;font-weight:600;color:var(--royal)}
+.d7c .tb{color:var(--ink-muted)}
+.d7c .h3{color:var(--navy)}
+/* tab rail: one glass pill */
+.d7c .tabs7{gap:8px;padding:8px;border-radius:999px;background:var(--glass-tap);border:1.5px solid #fff;box-shadow:var(--sh-tap);backdrop-filter:blur(28px) saturate(140%)}
+.d7c .tab7{border:0;border-radius:44px;background:transparent;color:var(--royal);backdrop-filter:none;font-weight:600}
+.d7c .tab7[aria-current]{background:var(--blue);color:#fff}
+.d7c .tab7:active{background:rgba(15,98,254,.12)}
+/* information glass */
+.d7c .k7,.d7c .det7,.d7c .off7 div,.d7c .chan7 div,.d7c .pmp7,.d7c .aud7,.d7c .stagebox7,.d7c .agent7,.d7c .cr7{background:var(--glass-info);border:1.5px solid rgba(255,255,255,.9);box-shadow:var(--sh-info)}
+.d7c .k7,.d7c .det7,.d7c .off7 div,.d7c .chan7 div,.d7c .pmp7,.d7c .aud7{border-radius:var(--r-card)}
+.d7c .stagebox7,.d7c .agent7{border-radius:var(--r-panel)}
+.d7c .k7 b{font-family:var(--font-sans);font-weight:500;color:var(--navy);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.d7c .k7 b u{color:var(--blue);font-weight:300}
+.d7c .k7 span{color:var(--ink-muted)}.d7c .k7 i{color:var(--ink-muted);font-weight:500}
+.d7c [style*="rgba(0,17,65,.55)"]{background:var(--glass-info)!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:var(--r-card)!important;box-shadow:var(--sh-info)}
+/* tappable glass */
+.d7c .sidearrow{background:#fff;border:0;color:var(--royal);box-shadow:var(--sh-tap)}
+.d7c .cdots i{background:rgba(15,98,254,.2);width:12px;height:12px}.d7c .cdots i.on{background:var(--blue);width:32px;border-radius:6px}
+.d7c .adtag{background:#fff;color:var(--royal);box-shadow:var(--sh-tap)}
+.d7c .lplate{box-shadow:0 2px 8px rgba(0,17,65,.10)}
+.d7c .img::after{background:none}.d7c .img.desat{filter:none}.d7c .img{border-radius:var(--r-card)}
+.d7c .twc-chip{height:88px;padding:0 32px;border-radius:999px;background:var(--glass-tap);color:var(--royal);box-shadow:var(--sh-tap);border:1.5px solid #fff}
+.d7c .twc-chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* How to work with us */
+.d7c .sub7{display:inline-flex;gap:8px;padding:8px;border-radius:999px;background:rgba(15,98,254,.08)}
+.d7c .sub7 button{border:0;background:transparent;color:var(--royal)}
+.d7c .sub7 button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:var(--sh-tap)}
+.d7c .fmt7 button{background:var(--glass-tap);border:1.5px solid #fff;border-radius:var(--r-card);color:var(--navy);box-shadow:var(--sh-tap)}
+.d7c .fmt7 button[aria-pressed=true]{background:var(--blue);border:1.5px solid var(--blue);color:#fff}
+.d7c .fmt7 button small{color:var(--royal)}.d7c .fmt7 button[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.d7c .stagebox7{background:radial-gradient(420px 420px at 50% 45%,rgba(51,177,255,.35),transparent),var(--glass-info)}
+.d7c .phone7,.d7c .tv7,.d7c .bb7 .panel{box-shadow:0 30px 60px rgba(0,17,65,.20),inset 0 0 0 2px #3a4560}
+.d7c .aud7 b,.d7c .pmp7 span,.d7c .off7 b,.d7c .chan7 div{color:var(--navy)}
+.d7c .aud7 small,.d7c .pmp7 small,.d7c .off7 span,.d7c .chan7 div small{color:var(--ink-muted)}
+.d7c .pts7 li{color:var(--ink-muted)}.d7c .pts7 li b{color:var(--navy)}.d7c .pts7 li::before{background:var(--blue)}
+/* Wired for Weather */
+.d7c .mind7 button{background:#fff;border:0;border-radius:var(--r-card);box-shadow:var(--sh-tap);transition:transform .4s var(--ease-standard),box-shadow .4s}
+.d7c .mind7 button .ph7{filter:none}.d7c .mind7 button .ph7::after{display:none}
+.d7c .mind7 button .tx{left:12px;right:12px;bottom:12px;padding:18px 20px;gap:8px;border-radius:var(--r-tile);background:rgba(255,255,255,.86);backdrop-filter:blur(28px) saturate(140%)}
+.d7c .mind7 button .tx small{color:var(--ink-muted)}.d7c .mind7 button .tx b{color:var(--navy);font-weight:500;font-size:36px}
+.d7c .mind7 button[aria-pressed=false]{opacity:1}
+.d7c .mind7 button[aria-pressed=true]{border:0;transform:translateY(-8px);box-shadow:0 0 0 4px var(--mindset,var(--blue)),0 20px 40px rgba(15,98,254,.18)}
+.d7c .mind7 button[aria-pressed=true] .ph7{transform:none}
+.d7c .det7 span[style*="accent"]{color:var(--blue)!important}
+/* Identifying your audience */
+.d7c .uc7 button{background:var(--glass-tap);border:1.5px solid #fff;border-radius:var(--r-card);color:var(--navy);box-shadow:var(--sh-tap)}.d7c .uc7 button small{color:var(--ink-muted)}
+.d7c .uc7 button.on{background:var(--blue);border-color:var(--blue);color:#fff}.d7c .uc7 button.on small{color:rgba(255,255,255,.85)}
+.d7c .agent7{background:radial-gradient(500px 400px at 100% 0%,rgba(51,177,255,.16),transparent),rgba(255,255,255,.72)}
+.d7c .agent7 .hd{border-color:var(--line)}.d7c .agent7 .hd b{color:var(--navy)}.d7c .agent7 .hd span{color:var(--ink-muted)}
+.d7c .ask7{background:var(--blue)!important;color:#fff!important;border-radius:28px 28px 8px 28px!important}
+.d7c .steps7 li{color:var(--ink-muted)}.d7c .steps7 li::before{background:rgba(15,98,254,.1);color:var(--blue)}
+.d7c .mk7 div{color:var(--navy)}.d7c .mk7 div em{color:var(--navy)}.d7c .mk7 div i{background:rgba(15,98,254,.1)}.d7c .mk7 div i::after{background:linear-gradient(90deg,var(--blue),#33B1FF)}
+.d7c .facts7 div{background:rgba(15,98,254,.06);border-radius:var(--r-tile)}.d7c .facts7 small{color:var(--ink-muted)}.d7c .facts7 span{color:var(--navy)}
+.d7c .cr7{border-radius:var(--r-tile)}.d7c .cr7 p{background:transparent;color:var(--ink-muted);border-color:var(--line)}
+/* Success stories */
+.d7c .case7{background:var(--glass-tap);border:1.5px solid #fff;border-radius:var(--r-card);color:var(--navy);box-shadow:var(--sh-tap)}
+.d7c .case7 .ph7{filter:none}
+.d7c .case7 .bd small{color:var(--royal)}.d7c .case7 .bd small:first-child{color:var(--ink-muted)!important}
+.d7c .case7 .bd b{font-family:var(--font-sans);color:var(--navy);letter-spacing:-.03em}.d7c .case7 .bd b u{color:var(--blue);font-weight:300}.d7c .case7 .bd span{color:var(--ink-muted)}
+.d7c .case7.dim{opacity:.35;filter:grayscale(1)}
+.d7c .back7{background:var(--glass-tap);border:1.5px solid #fff;color:var(--navy);box-shadow:var(--sh-tap);backdrop-filter:blur(28px) saturate(140%)}
+.d7c .twc-stat__value small{color:var(--blue)}
+.d7c .bleed7c{left:0!important;top:0!important;width:880px!important;height:1080px!important;border-radius:0!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 160px),transparent)}
+/* Who We Are loop */
+.d7c .wa7 .bg::after{display:none}
+.d7c .wa7 .s0 .bg{background-position:60% 40%}
+.d7c .wa7 .s0 .fade{position:absolute;inset:0;background:linear-gradient(90deg,#F7FAFF 0 36%,rgba(247,250,255,0) 60%)}
+.d7c .wa7 .s1 .bg{bottom:auto;height:620px;filter:brightness(1.08);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.d7c .wa7 .tx{top:264px;right:auto;width:860px}
+.d7c .wa7 .s1 .tx{top:620px;width:900px}.d7c .wa7 .s2 .tx{width:1400px;top:232px}
+.d7c .wa7 .ey{display:inline-flex;align-items:center;gap:16px;height:48px;padding:0 20px;border-radius:999px;background:rgba(15,98,254,.08);color:var(--royal);font-size:22px;letter-spacing:.12em}
+.d7c .wa7 .ey::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.d7c .wa7 .hd{color:var(--navy);font-weight:300;font-size:80px;line-height:1.05;letter-spacing:-.015em}
+.d7c .wa7 .hd strong{font-weight:600;color:var(--royal)}
+.d7c .wa7 .bs b{font-family:var(--font-sans);color:var(--navy);font-size:180px;font-variant-numeric:tabular-nums}.d7c .wa7 .bs b u{color:var(--blue);font-weight:300;font-size:80px}
+.d7c .wa7 .bs span{color:var(--navy);font-size:32px;font-weight:400}
+.d7c .wa7 .bs i{color:var(--ink-muted);font-weight:500;font-size:20px}
+.d7c .wa7 .row7{gap:72px;margin-top:56px}
+.d7c .wa7 .s1 .row7{margin-top:40px}
+.d7c .wa7 .g3{gap:48px 56px;margin-top:56px}
+.d7c .wa7 .g3 .bs{position:relative;padding-top:32px}
+.d7c .wa7 .g3 .bs::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(15,98,254,.30)}
+.d7c .wa7 .g3 .bs::after{content:"";position:absolute;right:0;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.d7c .wa7 .g3 .bs b{font-size:96px}.d7c .wa7 .g3 .bs b u{font-size:44px}.d7c .wa7 .g3 .bs span{font-size:28px}
+.d7c .wa7 .orb{position:absolute;right:-300px;top:180px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,#0F62FE,rgba(51,177,255,.55) 55%,transparent);opacity:.55}
+.d7c .wa7 .reel{left:320px;top:216px;z-index:3;border-radius:var(--r-panel);border:1.5px solid #fff;box-shadow:0 24px 64px rgba(15,98,254,.20)}
+.ring7c{position:absolute;left:1176px;top:300px;width:560px;height:560px;z-index:2}
+.ring7c svg{position:absolute;inset:0;overflow:visible}
+.ring7c .glow{opacity:.95}
+.ring7c .seg{transition:none}
+.ring7c .glowg{opacity:.9}.wa7 .sc.on .ring7c .glowg{animation:ring7c 1.6s .6s var(--ease-expressive) both}
+@keyframes ring7c{from{opacity:0}to{opacity:.9}}
+.ring7c .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 150px/1 var(--font-sans);letter-spacing:-.03em;color:var(--navy)}
+.ring7c .num u{text-decoration:none;font:300 66px/1 var(--font-sans);color:var(--blue)}
+.d7c .wa7 .s1 .bs b{display:none}
+.d7c .prog7{z-index:3}
+.d7c .prog7 button{color:var(--ink-muted);font-size:22px;padding-top:24px;min-height:80px}
+.d7c .prog7 button.on{color:var(--navy)}
+.d7c .prog7 button i{height:4px;background:rgba(15,98,254,.18);overflow:visible}.d7c .prog7 button i::after{background:var(--blue)}
+.d7c .pause7{height:80px;bottom:40px;background:var(--glass-tap);border:1.5px solid #fff;border-radius:999px;color:var(--royal);box-shadow:var(--sh-tap);z-index:3}
+.d7c img[src*="assets/site/"][alt]:not([alt$="ad"]):not([src*="brand-2ink"]):not([src*="-t.png"]){filter:brightness(0);opacity:.7!important}
+.d7c .twc-mindset{border:0;border-radius:999px;background:#fff;box-shadow:var(--sh-info);padding:14px 24px 14px 20px}
+.d7c .wa7 .g3 .bs b u,.d7c .wa7 .row7 .bs b u{margin-left:8px}.d7c .k7 b u{margin-left:6px}.d7c .case7 .bd b u{margin-left:4px}
+.d7c .wa7 .s0 .bs b{font-size:160px}.d7c .wa7 .s0 .bs b u{font-size:72px}
+.d7c .wa7 .s0 .fade{background:linear-gradient(0deg,#F7FAFF 0 7%,rgba(247,250,255,0) 22%),linear-gradient(90deg,#F7FAFF 0 44%,rgba(247,250,255,.7) 56%,rgba(247,250,255,0) 72%)}
+.d7c .wa7 .s1 .bg{height:560px;filter:brightness(1.22) saturate(.9)}
+.d7c .wa7 .s1 .tx{top:540px;width:1060px}
+.d7c .wa7 .s1 .bs span{max-width:760px}
+.ring7c{top:250px!important}
+.d7c .wa7 .s2 .tx{top:216px}.d7c .wa7 .s2 .hd{white-space:nowrap}.d7c .wa7 .g3{gap:36px 56px;margin-top:44px}.d7c .wa7 .g3 .bs{padding-top:26px}.d7c .wa7 .g3 .bs span{margin-top:10px}.d7c .wa7 .g3 .bs i{margin-top:10px}
+.d7c .twc-stat__value,.d7c .numeral-m,.d7c .numeral-l{font-family:var(--font-sans);font-weight:500;letter-spacing:-.03em;color:var(--navy)}
+.d7c .det7 [style*="font-mono"]{font-family:var(--font-sans)!important;letter-spacing:-.03em}
+.tl7c{position:absolute;left:0;top:0;width:900px;height:520px;pointer-events:none;background:radial-gradient(600px 360px at 0 0,rgba(247,250,255,.95),rgba(247,250,255,0))}
+.d7c .wa7 .s0 .bg{bottom:auto;height:520px;background-position:50% 62%;filter:brightness(1.05);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.d7c .wa7 .s0 .fade{display:none}
+.d7c .wa7 .s0 .tx{top:400px;width:1600px}.d7c .wa7 .s0 .hd{max-width:1500px}
+.d7c .wa7 .s0 .row7{margin-top:32px}.d7c .wa7 .s0 .bs b{font-size:140px}.d7c .wa7 .s0 .bs b u{font-size:64px}.d7c .wa7 .s0 .bs span{margin-top:10px}
+.d7c .bleed7c{-webkit-mask-image:none;mask-image:none}
+.d7c .sidearrow{font-size:0;position:relative}
+.d7c .sidearrow::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;box-sizing:border-box;border-left:4px solid currentColor;border-bottom:4px solid currentColor;border-radius:2px;transform:translate(-35%,-50%) rotate(45deg)}
+.d7c .sidearrow[data-act^="next"]::before,.d7c .sidearrow[aria-label^="Next"]::before{transform:translate(-65%,-50%) rotate(-135deg)}
+.d7c .steps7 li::before{content:"";background:rgba(15,98,254,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 14.5l3.8 3.8 7.2-8' fill='none' stroke='%230F62FE' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/28px no-repeat}
+.d7c .wa7 .s0 .bg{height:640px;background-image:url('assets/site/sky-gen-cumulus.jpg')!important;background-position:50% 30%;filter:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.d7c .wa7 .s0 .bg{top:0;bottom:0;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 75%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 75%,rgba(0,0,0,0) 100%)}
+.d7c .wa7 .s0 .bg{background-position:50% 20%}
+.d7c .wa7 .s1 .sw{display:none}.d7c .wa7 .s0 .sw{position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,250,255,.55) 0%,rgba(247,250,255,.2) 55%,rgba(247,250,255,0) 75%)}
+.d7c .wa7 .bg .sky7c{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (prefers-reduced-motion: reduce){.wa7 .sc.on .ring7c .glowg{animation:none}}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
 </head>
@@ -874,7 +1013,7 @@ const D6={id:'d6',name:'The thread',grid:true,
    Built to Jeff's outline for side-by-side comparison: a persistent five-tab bar, each tab a
    self-contained section. Numbers are the sourced ones used elsewhere in the prototype; US
    uniques, hero claims, sizzle cut, IM creative and the agent outputs wait on TWC (review-log.md). */
-const TABS7=[['attract','Who We Are'],['work','How to work with us'],['wired','Wired for Weather'],['audience','Identifying your audience'],['success','Success Stories']];
+const TABS7=[['attract','Who We Are'],['work','How to work<br>with us'],['wired','Wired for Weather'],['audience','Identifying your audience'],['success','Success Stories']];
 const tabs7=cur=>`<nav class="tabs7" aria-label="Sections">${TABS7.map(([id,l])=>`<button class="tab7" data-go="${id}"${id===cur?' aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
 const k7=(v,u,l,s,cls='')=>`<div class="k7 ${cls}"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${s?`<i>${s}</i>`:''}</div>`;
 const grp=t=>`<p class="grp7">${t}</p>`;
@@ -922,7 +1061,7 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
    A(96,760,1728,grp('Proven results')+`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">${CLAIMS7.map(([v,u,l,src])=>k7(v,u,l,src,'s c')).join('')}</div>`),
   work:()=>{const w=S.wk;return A(96,216,1000,eb('How to work with us')+`<h2 class="twc-headline headline-2">${w==='on'?'Own weather moments.':w==='off'?'Beyond our platforms.':'Data partnerships.'}</h2>`)+
    R(96,232,`<div class="sub7">${[['on','On platform'],['off','Off platform'],['data','Data partnerships']].map(([k,l])=>`<button data-act="wk7" data-v="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div>`)+
-   (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:#fff">Premium Direct and PG solutions. Premium brand integrations that align your brand story with life’s most pivotal moments, on a trusted platform reaching <b>120M+</b> US monthly active users.</p><div class="fmt7 g2">${Object.entries(FMT7).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${k==='im'?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
+   (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:var(--ink)">Premium Direct and PG solutions. Premium brand integrations that align your brand story with life’s most pivotal moments, on a trusted platform reaching <b>120M+</b> US monthly active users.</p><div class="fmt7 g2">${Object.entries(FMT7).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${k==='im'?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
      A(760,376,1064,`<div class="stagebox7">${device7(S.fmt)}<span class="adtag">${S.fmt==='im'?'IM unit · creative showcase':FMT7[S.fmt].l}</span></div>`)
    :w==='off'?A(96,376,840,`<div class="off7">${[['Weather Targeting','Weather signals on the media you already buy. ZIP-level, with no cookies or personal identifiers.'],['DOOH','Screens outside that switch creative with the weather on the street.'],['Adaptors','Plug weather into the platforms and partners you already work with.'],['Offsite audiences','Weather-based audiences, activated beyond our own platforms.']].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`)+
      A(1000,376,824,grp('Runs on')+`<div class="chan7">${[['DOOH','Screens outside'],['CTV','Streaming TV'],['Display','Web and app'],['Search','Paid search'],['Social','Social feeds'],['Audio','Streaming audio']].map(([c,s])=>`<div><small>${s}</small>${c}</div>`).join('')}</div><div style="margin-top:24px">${k7('10–20','%','higher ROI with Weather Targeting','Weather Targeting page','big')}</div>`)
@@ -931,7 +1070,7 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
   wired:()=>{const m=S.mind7,v=SKIES[MIND2SKY[m]];return A(96,216,1000,eb('Wired for Weather · Neuro-Insight study')+hl('Humans are','wired for weather.'))+
    R(96,216,`<div style="display:grid;grid-template-columns:340px 340px;gap:16px;text-align:left">${k7('90','%','of decisions are made subconsciously','Neuro-Insight, Apr 2025','s')}${k7('~20','%','higher ROI when creative matches the mindset','Neuro-Insight, Apr 2025','s')}</div>`)+
    A(96,460,1728,grp('Tap into a mindset')+`<div class="mind7">${Object.keys(MIND7).map(k=>{const s=SKIES[MIND2SKY[k]];return `<button class="twc-mindset--${k}" data-act="mind7" data-v="${k}" aria-pressed="${m===k}"><span class="ph7" style="background-image:url('${AS}${SKYIMG6[MIND2SKY[k]]}')"></span><span class="tx"><small>${s.label}</small><b>${ML7[k]}</b></span></button>`}).join('')}</div>`)+
-   A(96,820,1728,`<div class="det7"><div>${mtag(m,ML7[m])}<p class="h3" style="margin:20px 0 0;font-size:36px">${v.head.join(' ')}</p></div><div>${v.val==null?`<p class="tb" style="margin:0">${v.stat}</p>`:`<div style="font:500 88px/1 var(--font-mono);color:#fff">${v.pre}${num(v.val,0,'m7')}<span style="color:var(--accent);font-size:56px">${v.unit}</span></div><p class="tb" style="margin:10px 0 0;font-size:26px">${v.stat}</p>`}</div><div>${grp('The opportunity')}<p class="tb" style="margin:0;font-size:28px;color:#fff">${MIND7[m].opp}</p></div></div>`)},
+   A(96,820,1728,`<div class="det7"><div>${mtag(m,ML7[m])}<p class="h3" style="margin:20px 0 0;font-size:36px">${v.head.join(' ')}</p></div><div>${v.val==null?`<p class="tb" style="margin:0">${v.stat}</p>`:`<div style="font:500 88px/1 var(--font-mono);color:var(--ink)">${v.pre}${num(v.val,0,'m7')}<span style="color:var(--accent);font-size:56px">${v.unit}</span></div><p class="tb" style="margin:10px 0 0;font-size:26px">${v.stat}</p>`}</div><div>${grp('The opportunity')}<p class="tb" style="margin:0;font-size:28px;color:var(--ink)">${MIND7[m].opp}</p></div></div>`)},
   audience:()=>{const u=UC7[S.uc];return A(96,216,760,eb('Identifying your audience')+hl('Ask the','Weather Agent.')+tb('Pick a brief. The agent finds the audience the weather is about to create.','margin-top:24px'))+
    A(96,560,760,`<div class="uc7">${Object.entries(UC7).map(([k,c])=>`<button class="${S.uc===k?'on':''}" data-act="uc7" data-v="${k}"><small>${c.k}</small>${c.l}</button>`).join('')}</div><div style="margin-top:28px">${src('Weather Agent: 0 to 100 indices or yes/no triggers, 15 days ahead, 40K+ US ZIPs.')}</div>`)+
    A(920,216,904,`<div class="agent7"><div class="hd"><b>Weather Agent</b><span>Sample brief · ${u.l}</span></div><div class="ask7">${u.ask}</div><ul class="steps7">${['Reading the 15-day forecast for 40K+ US ZIPs',`Scoring the ${u.idx}, 0 to 100`,'Matching the mindset and the channels'].map((t,i)=>`<li style="animation-delay:${.5+i*.45}s">${t}</li>`).join('')}</ul>
@@ -963,7 +1102,7 @@ const WA7=[
 const W7={i:0,paused:false,t:null};
 function wa7(){const root=$('#wa7');if(!root)return;clearTimeout(W7.t);
  const scs=[...root.querySelectorAll('.sc')],bs=[...document.querySelectorAll('.prog7 button')],pr=document.querySelector('.prog7');
- scs.forEach((s,j)=>s.classList.toggle('on',j===W7.i));
+ root.dataset.sc=W7.i;scs.forEach((s,j)=>s.classList.toggle('on',j===W7.i));
  bs.forEach((b,j)=>{b.classList.toggle('on',j===W7.i);b.classList.toggle('done',j<W7.i);b.style.setProperty('--dur',WA7[j].dur+'ms');const i=b.querySelector('i');i.replaceWith(i.cloneNode())});
  pr.classList.toggle('paused',W7.paused);const pb=$('#pause7');if(pb)pb.textContent=W7.paused?'Play':'Pause';
  if(!W7.paused&&!RM)W7.t=setTimeout(()=>{if(!root.isConnected)return;W7.i=(W7.i+1)%WA7.length;wa7()},WA7[W7.i].dur);
@@ -978,7 +1117,64 @@ const D7B={...D7,id:'d7b',name:'Five tabs, animated Who We Are',label:'Prototype
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
 };
-const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5,d6:D6,d7:D7,d7b:D7B};
+
+/* ---------- Direction 7c: Five tabs, light — round 2, airy glass (art director's plan-r2, Dec 11) ----------
+   Same content as 7b. Bright sky ground with two soft glows, white glass for anything tappable,
+   light headlines with one bold phrase, full-bleed photos that fade into white. No booth shapes. Styles are scoped to .d7c. */
+const HD7C={users:['Every month, the world checks','the weather with us.'],usage:['Not just a visit.','A daily habit.'],results:['The forecast','the world trusts.']};
+const RING7C=(()=>{const arc=(r,w,st,f)=>{const C=2*Math.PI*r;return `<circle cx="280" cy="280" r="${r}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C*.43} ${C}"${f?` filter="url(#${f})"`:''}/>`};
+ return `<div class="ring7c" aria-hidden="true"><svg viewBox="0 0 560 560"><defs>
+  <linearGradient id="rg7c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33B1FF"/><stop offset="1" stop-color="#0F62FE"/></linearGradient>
+  <radialGradient id="dk7c" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDF2FA"/></radialGradient>
+  <filter id="bl7c" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="bs7c" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="sh7c" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#001141" flood-opacity=".16"/></filter></defs>
+  <circle cx="280" cy="280" r="272" fill="rgba(255,255,255,.30)" stroke="rgba(255,255,255,.75)" stroke-width="1.5"/>
+  <g class="glowg" transform="rotate(-90 280 280)">${arc(214,46,'url(#rg7c)','bl7c')}${arc(205,8,'#33B1FF','bs7c')}${arc(203,3,'#BAE6FF')}</g>
+  <circle cx="280" cy="280" r="202" fill="url(#dk7c)" filter="url(#sh7c)"/>
+  <path d="M110,190 A202,202 0 0 1 450,190" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+  </svg><div class="num"><span>43<u>%</u></span></div></div>`})();
+const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tabs, light',grid:false,cls:'d7c',theme:'day',
+ after:{attract(){W7.i=0;W7.paused=false;wa7();sky7c()}},
+ screens:[['attract','1 Who We Are · animated',1],...D7.screens.slice(1)],
+ frame:(inner,sec)=>`${inner}${A(96,48,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:104px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer"><img src="${AS}brand-2ink.svg" alt="The Weather Company" style="height:88px;width:auto;display:block"></button>`,'z-index:2')}${tabs7(TABS7[sec-1][0])}`,
+ r:{...D7B.r,
+  story:()=>D7.r.story().replace('class="img a desat"','class="img a desat bleed7c"')+'<div class="tl7c" aria-hidden="true"></div>',
+  attract:()=>`<div class="wa7" id="wa7" data-sc="0">
+    ${WA7.map((s,i)=>s.k==='reel'
+   ?`<div class="sc"><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.3s"></div></div>`
+   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" data-sky="${AS}sky-gen-cumulus.jpg" data-fy=".2" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" data-sky="${AS}${s.img}" data-fy=".3" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
+   `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
+ }
+};
+/* 7c living sky: a WebGL pass over the Who We Are sky photos. Slow domain-warped drift and a soft light shimmer,
+   so the clouds breathe without looking like video. Falls back to the CSS background if WebGL or the image fails. */
+function sky7c(){if(RM)return;document.querySelectorAll('.d7c .wa7 .bg[data-sky]').forEach(el=>{if(el.querySelector('canvas'))return;
+ const cv=document.createElement('canvas');cv.className='sky7c';const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!gl)return;
+ const vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+ const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float tm;uniform vec2 sc;uniform vec2 of;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fb(vec2 p){float a=.5,r=0.;for(int k=0;k<4;k++){r+=a*n(p);p*=2.03;a*=.5;}return r;}
+ void main(){vec2 u=v;float T=tm*.05;
+  vec2 w=vec2(fb(u*2.2+vec2(T,T*.4)),fb(u*2.2+vec2(5.2-T*.7,1.3+T*.3)))-.5;
+  vec2 d=u+w*.022+vec2(T*.03,0.);
+  vec2 q=(d*.94+.03)*sc+of;
+  vec3 c=texture2D(t,q).rgb;float s=fb(u*3.+vec2(-T*.6,T*.2));c+= (s-.5)*.06*smoothstep(.35,1.,dot(c,vec3(.333)));
+  gl_FragColor=vec4(c,1.);}`;
+ const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const img=new Image();img.onload=()=>{const W=el.clientWidth||1920,H=el.clientHeight||1080,k=.6;cv.width=Math.round(W*k);cv.height=Math.round(H*k);gl.viewport(0,0,cv.width,cv.height);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+  const ia=img.width/img.height,ea=W/H,fy=+el.dataset.fy||.5;let sx=1,sy=1;if(ia>ea)sx=ea/ia;else sy=ia/ea;
+  gl.uniform2f(gl.getUniformLocation(pr,'sc'),sx,sy);gl.uniform2f(gl.getUniformLocation(pr,'of'),(1-sx)/2,(1-sy)*fy);
+  const ut=gl.getUniformLocation(pr,'tm'),t0=performance.now();el.appendChild(cv);el.classList.add('gl');
+  const f=()=>{if(!cv.isConnected)return;if(el.closest('.sc').classList.contains('on')){gl.uniform1f(ut,(performance.now()-t0)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}requestAnimationFrame(f)};f();};
+ img.src=el.dataset.sky;})}
+const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5,d6:D6,d7:D7,d7b:D7B,d7c:D7C};
 const ALIAS7={what:'attract',why:'wired',signals:'wired',apply:'audience',agent:'audience',win:'success',more:'success',end:'attract'};
 const D=()=>DIRS[S.dir];
 const ALIAS={audience:'what',wired:'why',signals:'apply',success:'win',more:'win'};
@@ -993,7 +1189,7 @@ function upd(){render(false)}
 function render(isNew){
  clearTimers();hideIdle();if(isNew)LAST={};
  const d=D(),scr=d.screens.find(s=>s[0]===S.screen),tap=(d.tap||{})[S.screen];
- stage.className='twc-stage'+(d.grid?' twc-stage--grid':'');
+ stage.className='twc-stage'+(d.grid?' twc-stage--grid':'')+(d.cls?' '+d.cls:'');if(d.theme)stage.dataset.theme=d.theme;else delete stage.dataset.theme;
  stage.innerHTML=d.frame(`<div class="scr${isNew?'':' still'}"${tap?` data-go="${tap}"`:''}>${d.r[S.screen]()}</div>`,scr[2]);
  animate();
  if(d.after&&d.after[S.screen])d.after[S.screen]();
@@ -1118,7 +1314,7 @@ document.addEventListener('keydown',e=>{
 });
 function fit(){const vp=$('#vp'),W=vp.clientWidth,H=vp.clientHeight;SCALE=Math.min(W/1920,H/1080);stage.style.transform=`translate(${(W-1920*SCALE)/2}px,${(H-1080*SCALE)/2}px) scale(${SCALE})`}
 const ro=new ResizeObserver(fit);ro.observe($('#vp'));
-function fromHash(force){const m=/^#(d[1-7]b?)-([a-z]+)$/.exec(location.hash);if(!m)return false;if(!force&&m[1]===S.dir&&m[2]===S.screen)return true;S.dir=m[1];go(m[2]);return true}
+function fromHash(force){const m=/^#(d[1-7][bc]?)-([a-z]+)$/.exec(location.hash);if(!m)return false;if(!force&&m[1]===S.dir&&m[2]===S.screen)return true;S.dir=m[1];go(m[2]);return true}
 addEventListener('hashchange',()=>fromHash(false));
 fit();if(!fromHash(true))go('attract');
 }

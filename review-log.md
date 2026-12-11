@@ -81,3 +81,18 @@ Numbers now come from TWC's own doc, so the old holds on audience size, "most ac
 - Data partnerships: should come from slide 14 of TWC's Weather Targeting GTM 2026 deck. The deck isn't shared with us, so the current screen is still our site-sourced copy.
 - Wired for Weather: should use the Wired for Weather client presentation and the sizzle on its slide 9. Not shared with us; screen unchanged.
 - Identifying your audience: the Weather Targeting sizzle and a Weather Agent link are listed in the doc. Not shared with us; the canned agent stays.
+
+## Prototype 7c, Five tabs light (added Dec 11, round 2 same day)
+Light restyle of 7b. Round 1 used the booth's drop and cloud shapes; Ben cut them (visitors are surrounded by those graphics in the booth). Round 2 follows the art director's plan-r2 (ces-content/7c-plan/plan-r2.md): airy sky ground with two soft glows, white glass surfaces, light headlines with one bold phrase, full-bleed photos fading into white. Content and numbers are identical to 7b.
+- Two-colour TWC logo (assets/site/brand-2ink.svg) is our recolour of the white logo. Needs cleared artwork from TWC brand.
+- Bold phrases on the three Who We Are headlines ("the weather with us.", "A daily habit.", "the world trusts.") are our picks. Needs sign-off.
+- Corner radii 20 / 28 / 36px go beyond twc-tokens.css (stops at 10px). Scoped to 7c for now; add as tokens if 7c is chosen.
+- The 43% glass ring is drawn from the Amplitude figure; no other data graphic is added.
+- Gold mountains photo dropped from 7c (its orange fights the blue system). Still used in 7b.
+- Partner logos on Data partnerships are shown as dark silhouettes (the site files are white). Dark versions from TWC would be better.
+- Panel brightness and finish: a light UI wants a matte, anti-glare panel around 300 to 350 nits. Question for the booth builder. Test the 300-weight headlines and glass over the storm photo at 10 ft.
+- Condensed italic font from round 1 removed.
+- Monthly users sky is AI-generated in FLORA (Gemini Nano Banana 3, Dec 11): assets/site/sky-gen-cumulus.jpg. Alternates sky-gen-clearing.jpg and sky-gen-shower.jpg are in the repo. Check TWC's policy on AI imagery before the show.
+- Arrow and check icons in 7c are drawn in CSS/SVG so they sit centred; 7 and 7b still use font glyphs.
+- Who We Are skies (Monthly users, Usage) run a WebGL pass: slow cloud drift and light shimmer, rendered at 60% resolution. Check frame rate on the booth Mac mini; it falls back to the still photo without WebGL or with reduced motion.
+- The 43% chart is a raised white dial with blue light glowing from under its edge (Ben's thermostat reference). The glow covers 43% of the dial.
