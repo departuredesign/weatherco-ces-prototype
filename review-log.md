@@ -71,3 +71,13 @@ Same tabs as 7. Who We Are loops on its own: Monthly users, Usage, Proven result
 - Photos behind the first three are Ben's picks (Dec 9): NYC skyline, storm shelf cloud, gold mountains (assets/site/photo-*.jpg). Confirm licences before production.
 - Headlines on each scene are ours ("Every month, the world checks the weather with us." etc.).
 - The video is the Proximity slider GIF until TWC sends the cut.
+
+## Jeff's "Touch Screen Needs" doc applied to P7 and P7b (Dec 11)
+Numbers now come from TWC's own doc, so the old holds on audience size, "most accurate" and 4x no longer apply in P7/P7b. P5 still shows 360M; switch it to 300M+ if P5 stays in play.
+- Who We Are: 120M+ US MAUs (Amplitude), 300M+ global MAUs (no source given in the doc), 43% of days engaged (Amplitude), and the six proven results (ForecastWatch 2021–2024 x2, Morning Consult, 40+ years science, 25+ years AI, NRF). The old site stats (25B forecasts, 2.2B locations, 4B signals, 90% opt-in, 10–20% ROI, ~20% ROI, 3.4% NRF) are off this tab.
+- Who We Are video: two slots, "Advertising portfolio" (GTM sizzle) and "Weather Targeting" (Sept 2026 sizzle). Need the video files from TWC; Play still shows the Proximity GIF.
+- How to work with us, On platform: Premium Direct and PG copy is TWC's. Added Audience targeting and PMP. The Audience targeting and PMP mocks, and all format one-liners, are our wording.
+- Off platform: Weather Targeting, DOOH, Adaptors, Offsite audiences per the doc. The one-line descriptions are ours. Confirm what "Adaptors" means for TWC.
+- Data partnerships: should come from slide 14 of TWC's Weather Targeting GTM 2026 deck. The deck isn't shared with us, so the current screen is still our site-sourced copy.
+- Wired for Weather: should use the Wired for Weather client presentation and the sizzle on its slide 9. Not shared with us; screen unchanged.
+- Identifying your audience: the Weather Targeting sizzle and a Weather Agent link are listed in the doc. Not shared with us; the canned agent stays.
