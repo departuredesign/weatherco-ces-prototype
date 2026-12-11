@@ -94,3 +94,5 @@ Light restyle of 7b. Round 1 used the booth's drop and cloud shapes; Ben cut the
 - Condensed italic font from round 1 removed.
 - Monthly users sky is AI-generated in FLORA (Gemini Nano Banana 3, Dec 11): assets/site/sky-gen-cumulus.jpg. Alternates sky-gen-clearing.jpg and sky-gen-shower.jpg are in the repo. Check TWC's policy on AI imagery before the show.
 - Arrow and check icons in 7c are drawn in CSS/SVG so they sit centred; 7 and 7b still use font glyphs.
+- Who We Are skies (Monthly users, Usage) run a WebGL pass: slow cloud drift and light shimmer, rendered at 60% resolution. Check frame rate on the booth Mac mini; it falls back to the still photo without WebGL or with reduced motion.
+- The 43% chart is a raised white dial with blue light glowing from under its edge (Ben's thermostat reference). The glow covers 43% of the dial.

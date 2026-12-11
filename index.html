@@ -468,8 +468,8 @@ button.ph{cursor:pointer}
 .ring7c svg{position:absolute;inset:0;overflow:visible}
 .ring7c .glow{opacity:.95}
 .ring7c .seg{transition:none}
-.wa7 .sc.on .ring7c .arc{animation:ring7c 1.6s .6s var(--ease-expressive) both}
-@keyframes ring7c{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.ring7c .glowg{opacity:.9}.wa7 .sc.on .ring7c .glowg{animation:ring7c 1.6s .6s var(--ease-expressive) both}
+@keyframes ring7c{from{opacity:0}to{opacity:.9}}
 .ring7c .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 150px/1 var(--font-sans);letter-spacing:-.03em;color:var(--navy)}
 .ring7c .num u{text-decoration:none;font:300 66px/1 var(--font-sans);color:var(--blue)}
 .d7c .wa7 .s1 .bs b{display:none}
@@ -504,7 +504,8 @@ button.ph{cursor:pointer}
 .d7c .wa7 .s0 .bg{top:0;bottom:0;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 75%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 75%,rgba(0,0,0,0) 100%)}
 .d7c .wa7 .s0 .bg{background-position:50% 20%}
 .d7c .wa7 .s1 .sw{display:none}.d7c .wa7 .s0 .sw{position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,250,255,.55) 0%,rgba(247,250,255,.2) 55%,rgba(247,250,255,0) 75%)}
-@media (prefers-reduced-motion: reduce){.wa7 .sc.on .ring7c .arc{animation:none}}
+.d7c .wa7 .bg .sky7c{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (prefers-reduced-motion: reduce){.wa7 .sc.on .ring7c .glowg{animation:none}}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
 </head>
@@ -1121,15 +1122,20 @@ const D7B={...D7,id:'d7b',name:'Five tabs, animated Who We Are',label:'Prototype
    Same content as 7b. Bright sky ground with two soft glows, white glass for anything tappable,
    light headlines with one bold phrase, full-bleed photos that fade into white. No booth shapes. Styles are scoped to .d7c. */
 const HD7C={users:['Every month, the world checks','the weather with us.'],usage:['Not just a visit.','A daily habit.'],results:['The forecast','the world trusts.']};
-const RING7C=(()=>{const r=230,C=2*Math.PI*r,a=C*.43,g=10;
- return `<div class="ring7c" aria-hidden="true"><svg viewBox="0 0 560 560"><defs><linearGradient id="rg7c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F62FE"/><stop offset="1" stop-color="#33B1FF"/></linearGradient><filter id="bl7c" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs>
-  <g transform="rotate(-90 280 280)" fill="none">
-   <circle class="arc glow" cx="280" cy="280" r="${r}" stroke="url(#rg7c)" stroke-width="120" stroke-dasharray="${a} ${C}" style="--len:${a}" filter="url(#bl7c)"/>
-   <circle cx="280" cy="280" r="${r}" stroke="rgba(255,255,255,.58)" stroke-width="76" stroke-dasharray="${a-g} ${g} ${C-a-g} ${g}"/>
-   <circle class="arc" cx="280" cy="280" r="${r}" stroke="url(#rg7c)" stroke-opacity=".5" stroke-width="76" stroke-dasharray="${a-g} ${C}" style="--len:${a}"/>
-   <circle cx="280" cy="280" r="${r+38}" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/><circle cx="280" cy="280" r="${r-38}" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/>
-  </g></svg><div class="num"><span>43<u>%</u></span></div></div>`})();
+const RING7C=(()=>{const arc=(r,w,st,f)=>{const C=2*Math.PI*r;return `<circle cx="280" cy="280" r="${r}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C*.43} ${C}"${f?` filter="url(#${f})"`:''}/>`};
+ return `<div class="ring7c" aria-hidden="true"><svg viewBox="0 0 560 560"><defs>
+  <linearGradient id="rg7c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33B1FF"/><stop offset="1" stop-color="#0F62FE"/></linearGradient>
+  <radialGradient id="dk7c" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDF2FA"/></radialGradient>
+  <filter id="bl7c" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="bs7c" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="sh7c" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#001141" flood-opacity=".16"/></filter></defs>
+  <circle cx="280" cy="280" r="272" fill="rgba(255,255,255,.30)" stroke="rgba(255,255,255,.75)" stroke-width="1.5"/>
+  <g class="glowg" transform="rotate(-90 280 280)">${arc(214,46,'url(#rg7c)','bl7c')}${arc(205,8,'#33B1FF','bs7c')}${arc(203,3,'#BAE6FF')}</g>
+  <circle cx="280" cy="280" r="202" fill="url(#dk7c)" filter="url(#sh7c)"/>
+  <path d="M110,190 A202,202 0 0 1 450,190" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+  </svg><div class="num"><span>43<u>%</u></span></div></div>`})();
 const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tabs, light',grid:false,cls:'d7c',theme:'day',
+ after:{attract(){W7.i=0;W7.paused=false;wa7();sky7c()}},
  screens:[['attract','1 Who We Are · animated',1],...D7.screens.slice(1)],
  frame:(inner,sec)=>`${inner}${A(96,48,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:104px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer"><img src="${AS}brand-2ink.svg" alt="The Weather Company" style="height:88px;width:auto;display:block"></button>`,'z-index:2')}${tabs7(TABS7[sec-1][0])}`,
  r:{...D7B.r,
@@ -1137,10 +1143,37 @@ const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tab
   attract:()=>`<div class="wa7" id="wa7" data-sc="0">
     ${WA7.map((s,i)=>s.k==='reel'
    ?`<div class="sc"><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.3s"></div></div>`
-   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
+   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" data-sky="${AS}sky-gen-cumulus.jpg" data-fy=".2" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" data-sky="${AS}${s.img}" data-fy=".3" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
 };
+/* 7c living sky: a WebGL pass over the Who We Are sky photos. Slow domain-warped drift and a soft light shimmer,
+   so the clouds breathe without looking like video. Falls back to the CSS background if WebGL or the image fails. */
+function sky7c(){if(RM)return;document.querySelectorAll('.d7c .wa7 .bg[data-sky]').forEach(el=>{if(el.querySelector('canvas'))return;
+ const cv=document.createElement('canvas');cv.className='sky7c';const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!gl)return;
+ const vs='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+ const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float tm;uniform vec2 sc;uniform vec2 of;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fb(vec2 p){float a=.5,r=0.;for(int k=0;k<4;k++){r+=a*n(p);p*=2.03;a*=.5;}return r;}
+ void main(){vec2 u=v;float T=tm*.05;
+  vec2 w=vec2(fb(u*2.2+vec2(T,T*.4)),fb(u*2.2+vec2(5.2-T*.7,1.3+T*.3)))-.5;
+  vec2 d=u+w*.022+vec2(T*.03,0.);
+  vec2 q=(d*.94+.03)*sc+of;
+  vec3 c=texture2D(t,q).rgb;float s=fb(u*3.+vec2(-T*.6,T*.2));c+= (s-.5)*.06*smoothstep(.35,1.,dot(c,vec3(.333)));
+  gl_FragColor=vec4(c,1.);}`;
+ const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const img=new Image();img.onload=()=>{const W=el.clientWidth||1920,H=el.clientHeight||1080,k=.6;cv.width=Math.round(W*k);cv.height=Math.round(H*k);gl.viewport(0,0,cv.width,cv.height);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+  const ia=img.width/img.height,ea=W/H,fy=+el.dataset.fy||.5;let sx=1,sy=1;if(ia>ea)sx=ea/ia;else sy=ia/ea;
+  gl.uniform2f(gl.getUniformLocation(pr,'sc'),sx,sy);gl.uniform2f(gl.getUniformLocation(pr,'of'),(1-sx)/2,(1-sy)*fy);
+  const ut=gl.getUniformLocation(pr,'tm'),t0=performance.now();el.appendChild(cv);el.classList.add('gl');
+  const f=()=>{if(!cv.isConnected)return;if(el.closest('.sc').classList.contains('on')){gl.uniform1f(ut,(performance.now()-t0)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}requestAnimationFrame(f)};f();};
+ img.src=el.dataset.sky;})}
 const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5,d6:D6,d7:D7,d7b:D7B,d7c:D7C};
 const ALIAS7={what:'attract',why:'wired',signals:'wired',apply:'audience',agent:'audience',win:'success',more:'success',end:'attract'};
 const D=()=>DIRS[S.dir];
