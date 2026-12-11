@@ -367,6 +367,101 @@ button.ph{cursor:pointer}
 .off7 b{font:600 34px/1.1 var(--font-sans);color:#fff}.off7 span{font:400 24px/1.3 var(--font-sans);color:var(--ink-soft)}
 .wa7 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 64px;margin-top:48px}.wa7 .g3 .bs b{font-size:96px}.wa7 .g3 .bs b u{font-size:48px}.wa7 .g3 .bs span{font-size:30px}
 @media (prefers-reduced-motion: reduce){.wa7 .sc.on .bg,.wa7 .sc.on .in{animation:none;opacity:1;transform:none}}
+/* ---------- D7c: light skin from TWC's booth (art director's plan, Dec 11). Scoped to .d7c; Day tokens via data-theme on the stage ---------- */
+.d7c{--royal:#002D9C;--line:rgba(0,45,156,.16);--line-soft:rgba(0,45,156,.12);--sky:#E5F6FF;--sky2:#BAE6FF;--units:#0072C3;--ink-muted:#4A5157;background:linear-gradient(180deg,#F7FBFF,#E5F6FF);color:var(--ink)}
+.d7c .twc-eyebrow,.d7c .grp7{color:var(--royal)}
+.d7c .twc-source{color:var(--ink-soft);font-weight:500}
+.d7c .twc-headline{color:var(--ink);font-weight:400}
+.d7c .twc-headline em{font-family:"IBM Plex Sans Condensed",var(--font-sans);font-weight:600;font-style:italic;color:var(--royal);letter-spacing:-.005em}
+.d7c .tb{color:var(--ink-soft)}
+.d7c .h3{color:var(--ink)}
+/* tab bar */
+.d7c .tab7{background:#fff;border-color:var(--line);color:var(--royal);backdrop-filter:none}
+.d7c .tab7[aria-current]{background:var(--royal);border-color:var(--royal);color:#fff}
+.d7c .tab7:active{background:#001141;color:#fff}
+/* shared pieces */
+.d7c .k7{background:#fff;border-color:var(--line)}
+.d7c .k7 b{color:var(--ink)}.d7c .k7 b u{color:var(--units);font-weight:400}
+.d7c .k7 span{color:var(--ink-soft)}.d7c .k7 i{color:var(--ink-soft);font-weight:500}
+.d7c .sidearrow{background:#fff;border:2px solid var(--royal);color:var(--royal)}
+.d7c .cdots i{background:rgba(0,45,156,.2)}.d7c .cdots i.on{background:var(--royal)}
+.d7c .adtag{background:#fff;color:var(--royal);box-shadow:0 2px 8px rgba(0,17,65,.12)}
+.d7c .lplate{box-shadow:0 2px 8px rgba(0,17,65,.12)}
+.d7c .img::after{background:none}.d7c .img.desat{filter:none}.d7c .img{border-radius:12px}
+.d7c .twc-chip{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.d7c .twc-chip[aria-pressed=true]{background:var(--action);color:#fff;box-shadow:none}
+/* How to work with us */
+.d7c .sub7 button{background:#fff;border-color:var(--line);color:var(--royal)}
+.d7c .sub7 button[aria-pressed=true]{background:var(--sky);border:3px solid var(--action);color:var(--ink)}
+.d7c .fmt7 button{background:#fff;border-color:var(--line);color:var(--ink)}
+.d7c .fmt7 button[aria-pressed=true]{background:var(--sky);border:3px solid var(--action)}
+.d7c .fmt7 button small{color:var(--royal)}
+.d7c .stagebox7{background:radial-gradient(at 50% 20%,#fff 0%,#E5F6FF 60%,#BAE6FF 100%);border-color:var(--line)}
+.d7c .phone7,.d7c .tv7,.d7c .bb7 .panel{box-shadow:0 30px 60px rgba(0,17,65,.22),inset 0 0 0 2px #3a4560}
+.d7c .aud7{background:#fff;border-color:var(--royal)}.d7c .aud7 b{color:var(--ink)}.d7c .aud7 small{color:var(--ink-soft)}
+.d7c .pmp7{background:#fff;border-color:var(--line)}.d7c .pmp7 span{color:var(--ink)}.d7c .pmp7 small{color:var(--ink-soft)}
+.d7c .off7 div,.d7c .chan7 div{background:#fff;border-color:var(--line)}
+.d7c .off7 b,.d7c .chan7 div{color:var(--ink)}.d7c .off7 span{color:var(--ink-soft)}.d7c .chan7 div small{color:var(--ink-soft)}
+.d7c .pts7 li{color:var(--ink-soft)}.d7c .pts7 li b{color:var(--ink)}.d7c .pts7 li::before{background:var(--royal)}
+.d7c [style*="rgba(0,17,65,.55)"]{background:#fff!important}
+/* Wired for Weather */
+.d7c .mind7 button{background:#fff;color:var(--ink);border-color:var(--line)}
+.d7c .mind7 button .ph7{bottom:104px;filter:none}.d7c .mind7 button .ph7::after{display:none}
+.d7c .mind7 button .tx{left:0;right:0;bottom:0;height:104px;justify-content:center;padding:0 24px;gap:8px;background:#fff}
+.d7c .mind7 button .tx small{color:var(--ink-soft)}.d7c .mind7 button .tx b{color:var(--ink);font-weight:500}
+.d7c .mind7 button[aria-pressed=false]{opacity:1}.d7c .mind7 button[aria-pressed=false] .ph7{filter:grayscale(.5)}.d7c .mind7 button[aria-pressed=false] .tx b{color:var(--ink-soft)}
+.d7c .mind7 button[aria-pressed=true] .ph7{transform:none}
+.d7c .det7{background:#fff;border-color:var(--line)}
+.d7c .det7 span[style*="accent"]{color:var(--units)!important}
+/* Identifying your audience */
+.d7c .uc7 button{background:#fff;border-color:var(--line);color:var(--ink)}.d7c .uc7 button small{color:var(--ink-soft)}
+.d7c .uc7 button.on{background:var(--action);border-color:var(--action);color:#fff}.d7c .uc7 button.on small{color:rgba(255,255,255,.85)}
+.d7c .agent7{background:#fff;border-color:var(--line);box-shadow:0 16px 48px rgba(0,17,65,.10)}
+.d7c .agent7 .hd{border-color:var(--line)}.d7c .agent7 .hd b{color:var(--ink)}.d7c .agent7 .hd span{color:var(--ink-soft)}
+.d7c .steps7 li{color:var(--ink-soft)}.d7c .steps7 li::before{background:var(--sky);color:var(--units)}
+.d7c .mk7 div{color:var(--ink)}.d7c .mk7 div em{color:var(--ink)}.d7c .mk7 div i{background:var(--sky)}.d7c .mk7 div i::after{background:var(--units)}
+.d7c .facts7 div{background:var(--sky)}.d7c .facts7 small{color:var(--ink-soft)}.d7c .facts7 span{color:var(--ink)}
+.d7c .cr7{border-color:var(--line);background:#fff}.d7c .cr7 p{background:#fff;color:var(--ink-soft);border-color:var(--line)}
+/* Success Stories */
+.d7c .case7{background:#fff;border-color:var(--line);color:var(--ink)}
+.d7c .case7 .ph7{filter:none}
+.d7c .case7 .bd small{color:var(--royal)}.d7c .case7 .bd small:first-child{color:var(--ink-soft)!important}
+.d7c .case7 .bd b{color:var(--ink)}.d7c .case7 .bd b u{color:var(--units)}.d7c .case7 .bd span{color:var(--ink-soft)}
+.d7c .case7.dim{opacity:.35;filter:grayscale(1)}
+.d7c .back7{background:#fff;border-color:var(--royal);color:var(--ink)}
+.d7c .twc-stat__value small{color:var(--units)}
+/* Who We Are: flat ground, drop window, cloud band */
+.d7c .wa7{background:#F7FBFF}
+.d7c .wa7 .sc{z-index:2}
+.d7c .wa7 .tx{top:232px;right:auto;width:1040px}
+.d7c .wa7 .s1 .tx{width:940px}.d7c .wa7 .s2 .tx{width:1264px}
+.d7c .wa7 .ey{color:var(--royal)}
+.d7c .wa7 .hd{color:var(--ink);font-weight:400}
+.d7c .wa7 .bs b{color:var(--ink);font-size:180px}.d7c .wa7 .bs b u{color:var(--units);font-weight:400;font-size:80px}
+.d7c .wa7 .s1 .bs b{font-size:200px}.d7c .wa7 .s1 .bs b u{font-size:88px}
+.d7c .wa7 .bs span{color:var(--ink);font-size:36px}
+.d7c .wa7 .bs i{color:var(--ink-soft);font-weight:500;font-size:20px}
+.d7c .wa7 .g3{gap:32px 48px;margin-top:40px}.d7c .wa7 .g3 .bs b{font-size:96px}.d7c .wa7 .g3 .bs b u{font-size:48px}.d7c .wa7 .g3 .bs span{font-size:28px}
+.d7c .wa7 .row7{gap:72px}
+.drop7c{position:absolute;z-index:1;left:1184px;top:216px;width:640px;height:800px;transition:left .7s var(--ease-expressive),top .7s var(--ease-expressive),width .7s var(--ease-expressive),height .7s var(--ease-expressive),opacity .4s,transform .4s;transform-origin:93% 2%}
+.drop7c .rim,.drop7c .win{position:absolute;inset:0;clip-path:url(#drop7c)}
+.drop7c .rim{transform:translate(-18px,18px);background:linear-gradient(160deg,#33B1FF,#6FD7E8)}
+.drop7c .win{overflow:hidden;background:#BAE6FF}
+.drop7c .ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s var(--ease-standard);transform:scale(1.08)}
+.wa7[data-sc="0"] .ph0,.wa7[data-sc="1"] .ph1,.wa7[data-sc="2"] .ph2{opacity:1;animation:kb7 14s linear both}
+.wa7[data-sc="0"] .ph0{background-position:38% 30%}
+.wa7[data-sc="1"] .drop7c{left:1080px;top:196px;width:760px;height:950px}
+.wa7[data-sc="2"] .drop7c{left:1404px;top:420px;width:420px;height:525px}
+.wa7[data-sc="3"] .drop7c{opacity:0;transform:scale(0)}
+.cloud7c{position:absolute;left:0;top:840px;z-index:1;display:block}
+.d7c .wa7 .reel{left:320px;top:200px;z-index:3;border:2px solid #fff;box-shadow:0 24px 64px rgba(0,17,65,.18)}
+.d7c .prog7{z-index:3}
+.d7c .prog7 button{color:var(--ink-soft);font-size:22px;padding-top:24px;min-height:80px}
+.d7c .prog7 button.on{color:var(--ink)}
+.d7c .prog7 button i{background:rgba(0,45,156,.16)}.d7c .prog7 button i::after{background:var(--royal)}
+.d7c .pause7{height:80px;bottom:40px;background:#fff;border-color:var(--royal);color:var(--royal);z-index:3}
+.d7c img[src*="assets/site/"][alt]:not([alt$="ad"]):not([src*="brand-2ink"]):not([src*="-t.png"]){filter:brightness(0);opacity:.7!important}
+@media (prefers-reduced-motion: reduce){.drop7c{transition:none}.wa7 .ph{animation:none!important}}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
 </head>
@@ -922,7 +1017,7 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
    A(96,760,1728,grp('Proven results')+`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">${CLAIMS7.map(([v,u,l,src])=>k7(v,u,l,src,'s c')).join('')}</div>`),
   work:()=>{const w=S.wk;return A(96,216,1000,eb('How to work with us')+`<h2 class="twc-headline headline-2">${w==='on'?'Own weather moments.':w==='off'?'Beyond our platforms.':'Data partnerships.'}</h2>`)+
    R(96,232,`<div class="sub7">${[['on','On platform'],['off','Off platform'],['data','Data partnerships']].map(([k,l])=>`<button data-act="wk7" data-v="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div>`)+
-   (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:#fff">Premium Direct and PG solutions. Premium brand integrations that align your brand story with life’s most pivotal moments, on a trusted platform reaching <b>120M+</b> US monthly active users.</p><div class="fmt7 g2">${Object.entries(FMT7).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${k==='im'?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
+   (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:var(--ink)">Premium Direct and PG solutions. Premium brand integrations that align your brand story with life’s most pivotal moments, on a trusted platform reaching <b>120M+</b> US monthly active users.</p><div class="fmt7 g2">${Object.entries(FMT7).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${k==='im'?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
      A(760,376,1064,`<div class="stagebox7">${device7(S.fmt)}<span class="adtag">${S.fmt==='im'?'IM unit · creative showcase':FMT7[S.fmt].l}</span></div>`)
    :w==='off'?A(96,376,840,`<div class="off7">${[['Weather Targeting','Weather signals on the media you already buy. ZIP-level, with no cookies or personal identifiers.'],['DOOH','Screens outside that switch creative with the weather on the street.'],['Adaptors','Plug weather into the platforms and partners you already work with.'],['Offsite audiences','Weather-based audiences, activated beyond our own platforms.']].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`)+
      A(1000,376,824,grp('Runs on')+`<div class="chan7">${[['DOOH','Screens outside'],['CTV','Streaming TV'],['Display','Web and app'],['Search','Paid search'],['Social','Social feeds'],['Audio','Streaming audio']].map(([c,s])=>`<div><small>${s}</small>${c}</div>`).join('')}</div><div style="margin-top:24px">${k7('10–20','%','higher ROI with Weather Targeting','Weather Targeting page','big')}</div>`)
@@ -931,7 +1026,7 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
   wired:()=>{const m=S.mind7,v=SKIES[MIND2SKY[m]];return A(96,216,1000,eb('Wired for Weather · Neuro-Insight study')+hl('Humans are','wired for weather.'))+
    R(96,216,`<div style="display:grid;grid-template-columns:340px 340px;gap:16px;text-align:left">${k7('90','%','of decisions are made subconsciously','Neuro-Insight, Apr 2025','s')}${k7('~20','%','higher ROI when creative matches the mindset','Neuro-Insight, Apr 2025','s')}</div>`)+
    A(96,460,1728,grp('Tap into a mindset')+`<div class="mind7">${Object.keys(MIND7).map(k=>{const s=SKIES[MIND2SKY[k]];return `<button class="twc-mindset--${k}" data-act="mind7" data-v="${k}" aria-pressed="${m===k}"><span class="ph7" style="background-image:url('${AS}${SKYIMG6[MIND2SKY[k]]}')"></span><span class="tx"><small>${s.label}</small><b>${ML7[k]}</b></span></button>`}).join('')}</div>`)+
-   A(96,820,1728,`<div class="det7"><div>${mtag(m,ML7[m])}<p class="h3" style="margin:20px 0 0;font-size:36px">${v.head.join(' ')}</p></div><div>${v.val==null?`<p class="tb" style="margin:0">${v.stat}</p>`:`<div style="font:500 88px/1 var(--font-mono);color:#fff">${v.pre}${num(v.val,0,'m7')}<span style="color:var(--accent);font-size:56px">${v.unit}</span></div><p class="tb" style="margin:10px 0 0;font-size:26px">${v.stat}</p>`}</div><div>${grp('The opportunity')}<p class="tb" style="margin:0;font-size:28px;color:#fff">${MIND7[m].opp}</p></div></div>`)},
+   A(96,820,1728,`<div class="det7"><div>${mtag(m,ML7[m])}<p class="h3" style="margin:20px 0 0;font-size:36px">${v.head.join(' ')}</p></div><div>${v.val==null?`<p class="tb" style="margin:0">${v.stat}</p>`:`<div style="font:500 88px/1 var(--font-mono);color:var(--ink)">${v.pre}${num(v.val,0,'m7')}<span style="color:var(--accent);font-size:56px">${v.unit}</span></div><p class="tb" style="margin:10px 0 0;font-size:26px">${v.stat}</p>`}</div><div>${grp('The opportunity')}<p class="tb" style="margin:0;font-size:28px;color:var(--ink)">${MIND7[m].opp}</p></div></div>`)},
   audience:()=>{const u=UC7[S.uc];return A(96,216,760,eb('Identifying your audience')+hl('Ask the','Weather Agent.')+tb('Pick a brief. The agent finds the audience the weather is about to create.','margin-top:24px'))+
    A(96,560,760,`<div class="uc7">${Object.entries(UC7).map(([k,c])=>`<button class="${S.uc===k?'on':''}" data-act="uc7" data-v="${k}"><small>${c.k}</small>${c.l}</button>`).join('')}</div><div style="margin-top:28px">${src('Weather Agent: 0 to 100 indices or yes/no triggers, 15 days ahead, 40K+ US ZIPs.')}</div>`)+
    A(920,216,904,`<div class="agent7"><div class="hd"><b>Weather Agent</b><span>Sample brief · ${u.l}</span></div><div class="ask7">${u.ask}</div><ul class="steps7">${['Reading the 15-day forecast for 40K+ US ZIPs',`Scoring the ${u.idx}, 0 to 100`,'Matching the mindset and the channels'].map((t,i)=>`<li style="animation-delay:${.5+i*.45}s">${t}</li>`).join('')}</ul>
@@ -963,7 +1058,7 @@ const WA7=[
 const W7={i:0,paused:false,t:null};
 function wa7(){const root=$('#wa7');if(!root)return;clearTimeout(W7.t);
  const scs=[...root.querySelectorAll('.sc')],bs=[...document.querySelectorAll('.prog7 button')],pr=document.querySelector('.prog7');
- scs.forEach((s,j)=>s.classList.toggle('on',j===W7.i));
+ root.dataset.sc=W7.i;scs.forEach((s,j)=>s.classList.toggle('on',j===W7.i));
  bs.forEach((b,j)=>{b.classList.toggle('on',j===W7.i);b.classList.toggle('done',j<W7.i);b.style.setProperty('--dur',WA7[j].dur+'ms');const i=b.querySelector('i');i.replaceWith(i.cloneNode())});
  pr.classList.toggle('paused',W7.paused);const pb=$('#pause7');if(pb)pb.textContent=W7.paused?'Play':'Pause';
  if(!W7.paused&&!RM)W7.t=setTimeout(()=>{if(!root.isConnected)return;W7.i=(W7.i+1)%WA7.length;wa7()},WA7[W7.i].dur);
@@ -978,7 +1073,27 @@ const D7B={...D7,id:'d7b',name:'Five tabs, animated Who We Are',label:'Prototype
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
 };
-const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5,d6:D6,d7:D7,d7b:D7B};
+
+/* ---------- Direction 7c: Five tabs, light (booth) — art director's plan, Dec 11 ----------
+   Same content as 7b. Light skin from TWC's booth: white-to-sky ground, royal and navy ink,
+   one drop-shaped photo window and a cloud band on Who We Are. Styles are scoped to .d7c. */
+const DROP7='M0.93,0.02 C0.83,0.16 0.97,0.40 0.88,0.62 C0.80,0.86 0.58,0.99 0.40,0.99 C0.17,0.99 0.01,0.82 0.02,0.60 C0.03,0.37 0.20,0.24 0.44,0.18 C0.65,0.13 0.84,0.10 0.93,0.02 Z';
+const CLOUD7='M0,178 A470,320 0 0 1 640,140 A400,300 0 0 1 1190,136 A560,420 0 0 1 1920,92 L1920,240 L0,240 Z';
+const D7C={...D7B,id:'d7c',name:'Five tabs, light (booth)',label:'Prototype 7c: Five tabs, light (booth)',grid:false,cls:'d7c',theme:'day',
+ screens:[['attract','1 Who We Are · animated',1],...D7.screens.slice(1)],
+ frame:(inner,sec)=>`${inner}${A(96,48,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:104px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer"><img src="${AS}brand-2ink.svg" alt="The Weather Company" style="height:88px;width:auto;display:block"></button>`,'z-index:2')}${tabs7(TABS7[sec-1][0])}`,
+ r:{...D7B.r,
+  attract:()=>`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="drop7c" clipPathUnits="objectBoundingBox"><path d="${DROP7}"/></clipPath><linearGradient id="cl7g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5F6FF"/><stop offset="1" stop-color="#BAE6FF"/></linearGradient></defs></svg>
+   <div class="wa7" id="wa7" data-sc="0">
+    <div class="drop7c" aria-hidden="true"><div class="rim"></div><div class="win">${WA7.filter(s=>s.img).map((s,j)=>`<div class="ph ph${j}" style="background-image:url('${AS}${s.img}')"></div>`).join('')}</div></div>
+    <svg class="cloud7c" width="1920" height="240" viewBox="0 0 1920 240" aria-hidden="true"><path d="${CLOUD7}" fill="url(#cl7g)"/><path d="${CLOUD7.replace(' L1920,240 L0,240 Z','')}" fill="none" stroke="rgba(51,177,255,.35)" stroke-width="2"/></svg>
+    ${WA7.map((s,i)=>s.k==='reel'
+   ?`<div class="sc"><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.3s"></div></div>`
+   :`<div class="sc s${i}"><div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${s.hd}</p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
+   `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
+ }
+};
+const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5,d6:D6,d7:D7,d7b:D7B,d7c:D7C};
 const ALIAS7={what:'attract',why:'wired',signals:'wired',apply:'audience',agent:'audience',win:'success',more:'success',end:'attract'};
 const D=()=>DIRS[S.dir];
 const ALIAS={audience:'what',wired:'why',signals:'apply',success:'win',more:'win'};
@@ -993,7 +1108,7 @@ function upd(){render(false)}
 function render(isNew){
  clearTimers();hideIdle();if(isNew)LAST={};
  const d=D(),scr=d.screens.find(s=>s[0]===S.screen),tap=(d.tap||{})[S.screen];
- stage.className='twc-stage'+(d.grid?' twc-stage--grid':'');
+ stage.className='twc-stage'+(d.grid?' twc-stage--grid':'')+(d.cls?' '+d.cls:'');if(d.theme)stage.dataset.theme=d.theme;else delete stage.dataset.theme;
  stage.innerHTML=d.frame(`<div class="scr${isNew?'':' still'}"${tap?` data-go="${tap}"`:''}>${d.r[S.screen]()}</div>`,scr[2]);
  animate();
  if(d.after&&d.after[S.screen])d.after[S.screen]();
@@ -1118,7 +1233,7 @@ document.addEventListener('keydown',e=>{
 });
 function fit(){const vp=$('#vp'),W=vp.clientWidth,H=vp.clientHeight;SCALE=Math.min(W/1920,H/1080);stage.style.transform=`translate(${(W-1920*SCALE)/2}px,${(H-1080*SCALE)/2}px) scale(${SCALE})`}
 const ro=new ResizeObserver(fit);ro.observe($('#vp'));
-function fromHash(force){const m=/^#(d[1-7]b?)-([a-z]+)$/.exec(location.hash);if(!m)return false;if(!force&&m[1]===S.dir&&m[2]===S.screen)return true;S.dir=m[1];go(m[2]);return true}
+function fromHash(force){const m=/^#(d[1-7][bc]?)-([a-z]+)$/.exec(location.hash);if(!m)return false;if(!force&&m[1]===S.dir&&m[2]===S.screen)return true;S.dir=m[1];go(m[2]);return true}
 addEventListener('hashchange',()=>fromHash(false));
 fit();if(!fromHash(true))go('attract');
 }

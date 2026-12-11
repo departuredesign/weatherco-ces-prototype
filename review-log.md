@@ -81,3 +81,13 @@ Numbers now come from TWC's own doc, so the old holds on audience size, "most ac
 - Data partnerships: should come from slide 14 of TWC's Weather Targeting GTM 2026 deck. The deck isn't shared with us, so the current screen is still our site-sourced copy.
 - Wired for Weather: should use the Wired for Weather client presentation and the sizzle on its slide 9. Not shared with us; screen unchanged.
 - Identifying your audience: the Weather Targeting sizzle and a Weather Agent link are listed in the doc. Not shared with us; the canned agent stays.
+
+## Prototype 7c, Five tabs light (booth) (added Dec 11)
+Light restyle of 7b from TWC's booth render, built to the art director's plan (ces-content/7c-plan/plan.md). Content and numbers are identical to 7b.
+- Two-colour TWC logo (assets/site/brand-2ink.svg) is our recolour of the white logo. Needs cleared artwork from TWC brand.
+- The drop window is a teardrop drawn to the same gesture as the logo drop, not traced. Swap for TWC's vector if they supply it.
+- Aqua #6FD7E8 on the drop rim is sampled from the booth render. Needs a brand value.
+- Royal is brand-blue #002D9C; the booth cabinets sample at #0517A1. Confirm whether TWC wants an exact match.
+- New font: IBM Plex Sans Condensed SemiBold Italic (SIL OFL), latin subset, for the second phrase of each headline.
+- Partner logos on Data partnerships are shown as dark silhouettes (the site files are white). Dark versions from TWC would be better.
+- Panel brightness and finish: a light UI wants a matte, anti-glare panel around 300 to 350 nits. Question for the booth builder.
