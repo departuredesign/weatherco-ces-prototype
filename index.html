@@ -501,6 +501,9 @@ button.ph{cursor:pointer}
 .d7c .sidearrow[data-act^="next"]::before,.d7c .sidearrow[aria-label^="Next"]::before{transform:translate(-65%,-50%) rotate(-135deg)}
 .d7c .steps7 li::before{content:"";background:rgba(15,98,254,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 14.5l3.8 3.8 7.2-8' fill='none' stroke='%230F62FE' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/28px no-repeat}
 .d7c .wa7 .s0 .bg{height:640px;background-image:url('assets/site/sky-gen-cumulus.jpg')!important;background-position:50% 30%;filter:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.d7c .wa7 .s0 .bg{top:0;bottom:0;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 75%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,.35) 75%,rgba(0,0,0,0) 100%)}
+.d7c .wa7 .s0 .bg{background-position:50% 20%}
+.d7c .wa7 .s1 .sw{display:none}.d7c .wa7 .s0 .sw{position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,250,255,.55) 0%,rgba(247,250,255,.2) 55%,rgba(247,250,255,0) 75%)}
 @media (prefers-reduced-motion: reduce){.wa7 .sc.on .ring7c .arc{animation:none}}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
@@ -1134,7 +1137,7 @@ const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tab
   attract:()=>`<div class="wa7" id="wa7" data-sc="0">
     ${WA7.map((s,i)=>s.k==='reel'
    ?`<div class="sc"><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.3s"></div></div>`
-   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="fade"></div>`:s.k==='usage'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
+   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
 };
