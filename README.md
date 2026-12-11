@@ -10,4 +10,4 @@ Static site: no build step. Vercel framework preset: Other.
 - Prototype 6, The thread (Dec 5): a sixth direction from the art director and strategist review. Numbered step strip at the bottom; only the next step is blue.
 - Prototype 7, Five tabs (TWC) (Dec 9): Jeff's proposed structure, built for side-by-side comparison. Persistent tab bar: Who We Are, How to work with us, Wired for Weather, Identifying your audience, Success Stories.
 - Prototype 7b (Dec 9): same five tabs, but Who We Are is an animated full-bleed loop (monthly users, usage, proven results, video).
-- Prototype 7c (Dec 11): light version of 7b styled from TWC booth render (white-to-sky ground, royal and navy ink, drop-shaped photo window and cloud band on Who We Are).
+- Prototype 7c (Dec 11): light version of 7b. Airy sky ground, white glass surfaces, light headlines with one bold phrase, full-bleed photos fading into white, glass ring for 43%.
