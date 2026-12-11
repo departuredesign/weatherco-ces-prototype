@@ -496,6 +496,10 @@ button.ph{cursor:pointer}
 .d7c .wa7 .s0 .tx{top:400px;width:1600px}.d7c .wa7 .s0 .hd{max-width:1500px}
 .d7c .wa7 .s0 .row7{margin-top:32px}.d7c .wa7 .s0 .bs b{font-size:140px}.d7c .wa7 .s0 .bs b u{font-size:64px}.d7c .wa7 .s0 .bs span{margin-top:10px}
 .d7c .bleed7c{-webkit-mask-image:none;mask-image:none}
+.d7c .sidearrow{font-size:0;position:relative}
+.d7c .sidearrow::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;box-sizing:border-box;border-left:4px solid currentColor;border-bottom:4px solid currentColor;border-radius:2px;transform:translate(-35%,-50%) rotate(45deg)}
+.d7c .sidearrow[data-act^="next"]::before,.d7c .sidearrow[aria-label^="Next"]::before{transform:translate(-65%,-50%) rotate(-135deg)}
+.d7c .steps7 li::before{content:"";background:rgba(15,98,254,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 14.5l3.8 3.8 7.2-8' fill='none' stroke='%230F62FE' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/28px no-repeat}
 @media (prefers-reduced-motion: reduce){.wa7 .sc.on .ring7c .arc{animation:none}}
 @media (prefers-reduced-motion: reduce){.zoom6,.t6.next::after,.t6.next .ring6,.reveal6 span{animation:none}.scr,.is-next::before,.blip{animation:none}.dotmap,.sky{transition:none}}
 </style>
@@ -1004,7 +1008,7 @@ const D6={id:'d6',name:'The thread',grid:true,
    Built to Jeff's outline for side-by-side comparison: a persistent five-tab bar, each tab a
    self-contained section. Numbers are the sourced ones used elsewhere in the prototype; US
    uniques, hero claims, sizzle cut, IM creative and the agent outputs wait on TWC (review-log.md). */
-const TABS7=[['attract','Who We Are'],['work','How to work with us'],['wired','Wired for Weather'],['audience','Identifying your audience'],['success','Success Stories']];
+const TABS7=[['attract','Who We Are'],['work','How to work<br>with us'],['wired','Wired for Weather'],['audience','Identifying your audience'],['success','Success Stories']];
 const tabs7=cur=>`<nav class="tabs7" aria-label="Sections">${TABS7.map(([id,l])=>`<button class="tab7" data-go="${id}"${id===cur?' aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
 const k7=(v,u,l,s,cls='')=>`<div class="k7 ${cls}"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${s?`<i>${s}</i>`:''}</div>`;
 const grp=t=>`<p class="grp7">${t}</p>`;
