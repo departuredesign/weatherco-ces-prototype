@@ -96,3 +96,4 @@ Light restyle of 7b. Round 1 used the booth's drop and cloud shapes; Ben cut the
 - Arrow and check icons in 7c are drawn in CSS/SVG so they sit centred; 7 and 7b still use font glyphs.
 - Who We Are skies (Monthly users, Usage) run a WebGL pass: slow cloud drift and light shimmer, rendered at 60% resolution. Check frame rate on the booth Mac mini; it falls back to the still photo without WebGL or with reduced motion.
 - The 43% chart is a raised white dial with blue light glowing from under its edge (Ben's thermostat reference). The glow covers 43% of the dial.
+- [CONFIRM] 43% body line reworded for 7c: "Our active app audience engages with us directly on 43% of days each month." Same claim, new word order; Jeff to OK. Dial subhead "of days each month". Pill eyebrows removed from 7c (Ben: common AI style).
