@@ -374,8 +374,7 @@ button.ph{cursor:pointer}
  --r-card:28px;--r-panel:36px;--r-tile:20px;
  background:radial-gradient(550px 550px at 1640px 120px,rgba(51,177,255,.32),transparent),radial-gradient(650px 650px at 200px 1080px,rgba(15,98,254,.12),transparent),linear-gradient(180deg,#F7FAFF 0%,#EAF2FF 100%);color:var(--navy)}
 .d7c .twc-eyebrow,.d7c .grp7{color:var(--royal)}
-.d7c .twc-eyebrow{display:inline-flex;align-items:center;gap:16px;height:48px;padding:0 20px;border-radius:999px;background:rgba(15,98,254,.08);font-size:22px;letter-spacing:.12em}
-.d7c .twc-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.d7c .twc-eyebrow{display:none!important} /* Ben 12/11: no eyebrow chips in 7c */
 .d7c .twc-source{color:var(--ink-muted);font-weight:500}
 .d7c .twc-headline{color:var(--navy);font-weight:300;letter-spacing:-.015em}
 .d7c .twc-headline em{font-style:normal;font-weight:600;color:var(--royal)}
@@ -448,8 +447,7 @@ button.ph{cursor:pointer}
 .d7c .wa7 .s1 .bg{bottom:auto;height:620px;filter:brightness(1.08);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent);mask-image:linear-gradient(180deg,#000 40%,transparent)}
 .d7c .wa7 .tx{top:264px;right:auto;width:860px}
 .d7c .wa7 .s1 .tx{top:620px;width:900px}.d7c .wa7 .s2 .tx{width:1400px;top:232px}
-.d7c .wa7 .ey{display:inline-flex;align-items:center;gap:16px;height:48px;padding:0 20px;border-radius:999px;background:rgba(15,98,254,.08);color:var(--royal);font-size:22px;letter-spacing:.12em}
-.d7c .wa7 .ey::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.d7c .wa7 .ey{display:none!important}
 .d7c .wa7 .hd{color:var(--navy);font-weight:300;font-size:80px;line-height:1.05;letter-spacing:-.015em}
 .d7c .wa7 .hd strong{font-weight:600;color:var(--royal)}
 .d7c .wa7 .bs b{font-family:var(--font-sans);color:var(--navy);font-size:180px;font-variant-numeric:tabular-nums}.d7c .wa7 .bs b u{color:var(--blue);font-weight:300;font-size:80px}
@@ -472,6 +470,7 @@ button.ph{cursor:pointer}
 @keyframes ring7c{from{opacity:0}to{opacity:.9}}
 .ring7c .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 150px/1 var(--font-sans);letter-spacing:-.03em;color:var(--navy)}
 .ring7c .num u{text-decoration:none;font:300 66px/1 var(--font-sans);color:var(--blue)}
+.ring7c .num em{font:400 26px/1.2 var(--font-sans);font-style:normal;letter-spacing:0;color:var(--navy);opacity:.72;margin-top:14px}
 .d7c .wa7 .s1 .bs b{display:none}
 .d7c .prog7{z-index:3}
 .d7c .prog7 button{color:var(--ink-muted);font-size:22px;padding-top:24px;min-height:80px}
@@ -1133,7 +1132,7 @@ const RING7C=(()=>{const arc=(r,w,st,f)=>{const C=2*Math.PI*r;return `<circle cx
   <g class="glowg" transform="rotate(-90 280 280)">${arc(214,46,'url(#rg7c)','bl7c')}${arc(205,8,'#33B1FF','bs7c')}${arc(203,3,'#BAE6FF')}</g>
   <circle cx="280" cy="280" r="202" fill="url(#dk7c)" filter="url(#sh7c)"/>
   <path d="M110,190 A202,202 0 0 1 450,190" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
-  </svg><div class="num"><span>43<u>%</u></span></div></div>`})();
+  </svg><div class="num"><span>43<u>%</u></span><em>of days each month</em></div></div>`})();
 const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tabs, light',grid:false,cls:'d7c',theme:'day',
  after:{attract(){W7.i=0;W7.paused=false;wa7();sky7c()}},
  screens:[['attract','1 Who We Are · animated',1],...D7.screens.slice(1)],
@@ -1143,7 +1142,7 @@ const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tab
   attract:()=>`<div class="wa7" id="wa7" data-sc="0">
     ${WA7.map((s,i)=>s.k==='reel'
    ?`<div class="sc"><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.3s"></div></div>`
-   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" data-sky="${AS}sky-gen-cumulus.jpg" data-fy=".2" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" data-sky="${AS}${s.img}" data-fy=".3" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
+   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" data-sky="${AS}sky-gen-cumulus.jpg" data-fy=".2" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" data-sky="${AS}${s.img}" data-fy=".3" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${s.k==='usage'?'Our active app audience engages with us directly<br>on 43% of days each month.':l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
 };
