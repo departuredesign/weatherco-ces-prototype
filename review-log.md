@@ -97,3 +97,5 @@ Light restyle of 7b. Round 1 used the booth's drop and cloud shapes; Ben cut the
 - Who We Are skies (Monthly users, Usage) run a WebGL pass: slow cloud drift and light shimmer, rendered at 60% resolution. Check frame rate on the booth Mac mini; it falls back to the still photo without WebGL or with reduced motion.
 - The 43% chart is a raised white dial with blue light glowing from under its edge (Ben's thermostat reference). The glow covers 43% of the dial.
 - [CONFIRM] 43% body line reworded for 7c: "Our active app audience engages with us directly on 43% of days each month." Same claim, new word order; Jeff to OK. Dial subhead "of days each month". Pill eyebrows removed from 7c (Ben: common AI style).
+
+- Dec 13: Who We Are / Watch now plays TWC's GTM sizzle (TWCo_GTM Sizzle_FINAL_083126.mp4, 95.8s) in 7, 7b and 7c, replacing the Proximity slider stand-in. Re-encoded for the web to 1080p H.264 at about 3.7 Mbps (44.5 MB), assets/site/twc-gtm-sizzle.mp4. Plays muted in the 7b/7c loop and moves on when it ends; in 7 it plays muted after a tap (Ben, Dec 13: keep it muted for now). The Weather Targeting video in 7 is still a stand-in.
