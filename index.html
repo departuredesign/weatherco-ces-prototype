@@ -1262,7 +1262,7 @@ function act(a,v){
   case 'filt7':S.filt=v;return upd();
   case 'story7':S.caseId=v;S.noCase=false;return go('story');
   case 'vid7':S.vid=+v;return upd();
-  case 'play7':{const r=$('#reel7');if(!r)return;r.querySelector('.play').style.display='none';const sv=VID7[S.vid].src;if(sv){const vd=document.createElement('video');vd.src=AS+sv;vd.controls=true;vd.playsInline=true;vd.autoplay=true;r.querySelector('.poster').replaceWith(vd);vd.play().catch(()=>{})}else r.querySelector('.poster').style.backgroundImage=`url('${AS}proximity-slider-16x9-1920w.gif')`;return}
+  case 'play7':{const r=$('#reel7');if(!r)return;r.querySelector('.play').style.display='none';const sv=VID7[S.vid].src;if(sv){const vd=document.createElement('video');vd.src=AS+sv;vd.controls=true;vd.muted=true;vd.playsInline=true;vd.autoplay=true;r.querySelector('.poster').replaceWith(vd);vd.play().catch(()=>{})}else r.querySelector('.poster').style.backgroundImage=`url('${AS}proximity-slider-16x9-1920w.gif')`;return}
   case 'wa7':W7.i=+v;return wa7();
   case 'pause7':W7.paused=!W7.paused;return wa7();
   case 'reset6':Object.assign(S,DEF,{dir:'d6'});Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false});return go('attract');
