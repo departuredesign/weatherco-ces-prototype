@@ -339,6 +339,8 @@ button.ph{cursor:pointer}
 .wa7 .bs.pend b{color:rgba(255,255,255,.45)}
 .wa7 .reelbg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.35) saturate(.8)}
 .wa7 .reel{position:absolute;left:320px;top:216px;width:1280px;height:720px;background-size:cover;background-position:center;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+.wa7 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.reel7 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .wa7 .reel .ey{position:absolute;left:24px;top:24px;margin:0;padding:12px 16px;border-radius:6px;background:rgba(0,17,65,.88)}
 .prog7{position:absolute;left:96px;right:280px;bottom:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;z-index:2}
 .prog7 button{display:flex;flex-direction:column;gap:14px;padding:16px 0 0;border:0;background:none;cursor:pointer;text-align:left;color:rgba(255,255,255,.6);font:500 20px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
@@ -1026,7 +1028,8 @@ const FMT7={
  dooh:{l:'DOOH',tag:'',s:'Screens outside that change creative with the weather on the street.'}
 };
 const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 2021–2024'],['4','x','nearly 4x more accurate than our next closest competitor','ForecastWatch, 2021–2024'],['#6','','most trusted brand in America','Morning Consult'],['40','+','years of scientific progress',''],['25','+','years of AI innovation',''],['#1','','Weather is the largest factor influencing consumer demand','NRF']];
-const VID7=[{l:'Advertising portfolio',poster:'hero-lightning-city-weather-shutterstock_326137739.jpg'},{l:'Weather Targeting',poster:'hero-storm-powerlines-utilities-shutterstock_1161956662.jpg'}];
+const SZ7=AS+'twc-gtm-sizzle.mp4',SZP7=AS+'twc-gtm-sizzle-poster.jpg';
+const VID7=[{l:'Advertising portfolio',poster:'twc-gtm-sizzle-poster.jpg',src:'twc-gtm-sizzle.mp4'},{l:'Weather Targeting',poster:'hero-storm-powerlines-utilities-shutterstock_1161956662.jpg'}];
 const IMADS=[['ad-grillmates.jpg','McCormick Grill Mates'],['ad-elf-sunscreen.jpg','e.l.f. SKIN'],['ad-ecoflow.jpg','EcoFlow'],['ad-chloraseptic.jpg','Chloraseptic']];
 const slot7=(ad,alt,st='')=>`<div class="adslot7" style="${st}"><span class="bl" style="background-image:url('assets/ads/${ad}')"></span><img src="assets/ads/${ad}" alt="${alt}"></div>`;
 const appTop=(t,c)=>`<div class="app7"><div class="c" style="opacity:.7;margin:0 0 8px">Tampa, FL</div><div class="t">${t}</div><div class="c">${c}</div>`;
@@ -1096,7 +1099,7 @@ const WA7=[
   stats:[['43','%','of days each month, our active app audience engages with us directly','Amplitude']]},
  {k:'results',l:'Proven results',dur:13000,img:'photo-gold-mountains.jpg',ey:'Proven results',hd:'The forecast the world trusts.',grid:true,
   stats:CLAIMS7},
- {k:'reel',l:'Watch',dur:14000}
+ {k:'reel',l:'Watch',dur:95800}
 ];
 const W7={i:0,paused:false,t:null};
 function wa7(){const root=$('#wa7');if(!root)return;clearTimeout(W7.t);
@@ -1104,14 +1107,15 @@ function wa7(){const root=$('#wa7');if(!root)return;clearTimeout(W7.t);
  root.dataset.sc=W7.i;scs.forEach((s,j)=>s.classList.toggle('on',j===W7.i));
  bs.forEach((b,j)=>{b.classList.toggle('on',j===W7.i);b.classList.toggle('done',j<W7.i);b.style.setProperty('--dur',WA7[j].dur+'ms');const i=b.querySelector('i');i.replaceWith(i.cloneNode())});
  pr.classList.toggle('paused',W7.paused);const pb=$('#pause7');if(pb)pb.textContent=W7.paused?'Play':'Pause';
- if(!W7.paused&&!RM)W7.t=setTimeout(()=>{if(!root.isConnected)return;W7.i=(W7.i+1)%WA7.length;wa7()},WA7[W7.i].dur);
+ scs.forEach((sc,j)=>{const v=sc.querySelector('video.szv');if(!v)return;if(j===W7.i&&!W7.paused){if(!sc.dataset.cur){v.currentTime=0;sc.dataset.cur=1}v.play().catch(()=>{})}else{v.pause();if(j!==W7.i)delete sc.dataset.cur}});
+ if(!W7.paused&&!RM)W7.t=setTimeout(()=>{if(!root.isConnected)return;W7.i=(W7.i+1)%WA7.length;wa7()},(()=>{const v=scs[W7.i]&&scs[W7.i].querySelector('video.szv');return v&&v.duration?Math.max(500,(v.duration-v.currentTime)*1000+300):WA7[W7.i].dur})());
 }
 const D7B={...D7,id:'d7b',name:'Five tabs, animated Who We Are',label:'Prototype 7b: Five tabs, animated Who We Are',
  screens:[['attract','1 Who We Are · animated',1],...D7.screens.slice(1)],
  after:{attract(){W7.i=0;W7.paused=false;wa7()}},
  r:{...D7.r,
   attract:()=>`<div class="wa7" id="wa7">${WA7.map(s=>s.k==='reel'
-   ?`<div class="sc"><div class="reelbg" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif')"></div><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.2s"></div></div>`
+   ?`<div class="sc"><div class="reelbg" style="background-image:url('${SZP7}')"></div><div class="reel in" style="animation-delay:.2s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`
    :`<div class="sc"><div class="bg" style="background-image:url('${AS}${s.img}')"></div><div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${s.hd}</p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.35}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span><i>${src}</i></div>`).join('')}</div></div></div>`).join('')}</div>`+
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
@@ -1141,7 +1145,7 @@ const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tab
   story:()=>D7.r.story().replace('class="img a desat"','class="img a desat bleed7c"')+'<div class="tl7c" aria-hidden="true"></div>',
   attract:()=>`<div class="wa7" id="wa7" data-sc="0">
     ${WA7.map((s,i)=>s.k==='reel'
-   ?`<div class="sc"><div class="reel in" style="background-image:url('${AS}proximity-slider-16x9-1920w.gif');animation-delay:.3s"></div></div>`
+   ?`<div class="sc"><div class="reel in" style="animation-delay:.3s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`
    :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" data-sky="${AS}sky-gen-cumulus.jpg" data-fy=".2" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" data-sky="${AS}${s.img}" data-fy=".3" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${s.k==='usage'?'Our active app audience engages with us directly<br>on 43% of days each month.':l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
@@ -1258,7 +1262,7 @@ function act(a,v){
   case 'filt7':S.filt=v;return upd();
   case 'story7':S.caseId=v;S.noCase=false;return go('story');
   case 'vid7':S.vid=+v;return upd();
-  case 'play7':{const r=$('#reel7');if(!r)return;r.querySelector('.play').style.display='none';r.querySelector('.poster').style.backgroundImage=`url('${AS}proximity-slider-16x9-1920w.gif')`;return}
+  case 'play7':{const r=$('#reel7');if(!r)return;r.querySelector('.play').style.display='none';const sv=VID7[S.vid].src;if(sv){const vd=document.createElement('video');vd.src=AS+sv;vd.controls=true;vd.playsInline=true;vd.autoplay=true;r.querySelector('.poster').replaceWith(vd);vd.play().catch(()=>{})}else r.querySelector('.poster').style.backgroundImage=`url('${AS}proximity-slider-16x9-1920w.gif')`;return}
   case 'wa7':W7.i=+v;return wa7();
   case 'pause7':W7.paused=!W7.paused;return wa7();
   case 'reset6':Object.assign(S,DEF,{dir:'d6'});Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false});return go('attract');
