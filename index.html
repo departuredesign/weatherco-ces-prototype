@@ -342,7 +342,7 @@ button.ph{cursor:pointer}
 .wa7 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .reel7 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .wa7 .reel .ey{position:absolute;left:24px;top:24px;margin:0;padding:12px 16px;border-radius:6px;background:rgba(0,17,65,.88)}
-.prog7{position:absolute;left:96px;right:280px;bottom:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;z-index:2}
+.prog7{position:absolute;left:96px;right:280px;bottom:56px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;z-index:2}
 .prog7 button{display:flex;flex-direction:column;gap:14px;padding:16px 0 0;border:0;background:none;cursor:pointer;text-align:left;color:rgba(255,255,255,.6);font:500 20px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
 .prog7 button i{position:relative;display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
 .prog7 button i::after{content:"";position:absolute;inset:0;width:0;background:var(--accent)}
@@ -1019,14 +1019,18 @@ const tabs7=cur=>`<nav class="tabs7" aria-label="Sections">${TABS7.map(([id,l])=
 const k7=(v,u,l,s,cls='')=>`<div class="k7 ${cls}"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${s?`<i>${s}</i>`:''}</div>`;
 const grp=t=>`<p class="grp7">${t}</p>`;
 const FMT7={
- im:{l:'IM unit',tag:'Showcase',s:'The Integrated Marquee: a full-screen, premium takeover inside The Weather Channel app.'},
+ im:{l:'IM unit',tag:'Showcase',wide:true,s:'The Integrated Marquee: a full-screen, premium takeover inside The Weather Channel app.'},
  display:{l:'Display',tag:'',s:'Banner and native units across The Weather Channel app and weather.com.'},
  spons:{l:'Sponsorships',tag:'',s:'Own a weather moment: a branded forecast, a season or a severe-weather feature.'},
- aud:{l:'Audience targeting',tag:'',s:'Reach the right people on our platforms, using weather and first-party audiences.'},
- pmp:{l:'PMP',tag:'',s:'Premium inventory through private marketplace and programmatic guaranteed deals.'},
- ctv:{l:'CTV',tag:'',s:'Weather-triggered spots on the big screen, switched on by the local forecast.'},
- dooh:{l:'DOOH',tag:'',s:'Screens outside that change creative with the weather on the street.'}
+ aud:{l:'Audience targeting',tag:'',wide:true,s:'Reach the right people on our platforms, using weather and first-party audiences.'},
+ /* PMP, CTV and DOOH hidden per Jeff (Dec 13). Set hide:false to bring a button back. */
+ pmp:{l:'PMP',tag:'',hide:true,s:'Premium inventory through private marketplace and programmatic guaranteed deals.'},
+ ctv:{l:'CTV',tag:'',hide:true,s:'Weather-triggered spots on the big screen, switched on by the local forecast.'},
+ dooh:{l:'DOOH',tag:'',hide:true,s:'Screens outside that change creative with the weather on the street.'}
 };
+/* Proven results pulled from Who We Are per Jeff (Dec 13): too distracting for his leadership meeting; new data may follow.
+   Set SHOW_RESULTS7=true to restore it in 7 (tab) and 7b/7c (loop). */
+const SHOW_RESULTS7=false;
 const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 2021–2024'],['4','x','nearly 4x more accurate than our next closest competitor','ForecastWatch, 2021–2024'],['#6','','most trusted brand in America','Morning Consult'],['40','+','years of scientific progress',''],['25','+','years of AI innovation',''],['#1','','Weather is the largest factor influencing consumer demand','NRF']];
 const SZ7=AS+'twc-gtm-sizzle.mp4',SZP7=AS+'twc-gtm-sizzle-poster.jpg';
 const VID7=[{l:'Advertising portfolio',poster:'twc-gtm-sizzle-poster.jpg',src:'twc-gtm-sizzle.mp4'},{l:'Weather Targeting',poster:'hero-storm-powerlines-utilities-shutterstock_1161956662.jpg'}];
@@ -1057,13 +1061,13 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
  secs:{1:'attract',2:'work',3:'wired',4:'audience',5:'success'},
  frame:(inner,sec)=>`${inner}${A(96,48,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:104px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer">${wlogo('brand-white.svg',88)}</button>`,'z-index:2')}${tabs7(TABS7[sec-1][0])}`,
  r:{
-  attract:()=>A(96,232,864,grp('Monthly active users')+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${k7('120','M+','monthly active users, US','Amplitude','big')}${k7('300','M+','monthly active users, global','The Weather Company','big')}</div>`)+
-   A(96,548,864,grp('Usage')+`<div class="k7 hz"><b>43<u>%</u></b><span>of days each month, our active app audience engages with us directly.<i style="display:block;margin-top:10px">Amplitude</i></span></div>`)+
-   A(1008,232,816,grp('Watch')+`<div class="reel7" id="reel7"><div class="poster" style="background-image:url('${AS}${VID7[S.vid].poster}')"></div><button class="play" data-act="play7" aria-label="Play the video"><span><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="vsel7">${VID7.map((v,k)=>`<button data-act="vid7" data-v="${k}" aria-pressed="${S.vid===k}">${v.l}</button>`).join('')}</div></div>`)+
-   A(96,760,1728,grp('Proven results')+`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">${CLAIMS7.map(([v,u,l,src])=>k7(v,u,l,src,'s c')).join('')}</div>`),
+  attract:()=>{const y=SHOW_RESULTS7?0:110;/* without the results row, drop the block toward the middle */return A(96,232+y,864,grp('Monthly active users')+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${k7('120','M+','monthly active users, US','Amplitude','big')}${k7('300','M+','monthly active users, global','The Weather Company','big')}</div>`)+
+   A(96,548+y,864,grp('Usage')+`<div class="k7 hz"><b>43<u>%</u></b><span>of days each month, our active app audience engages with us directly.<i style="display:block;margin-top:10px">Amplitude</i></span></div>`)+
+   A(1008,232+y,816,grp('Watch')+`<div class="reel7" id="reel7"><div class="poster" style="background-image:url('${AS}${VID7[S.vid].poster}')"></div><button class="play" data-act="play7" aria-label="Play the video"><span><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="vsel7">${VID7.map((v,k)=>`<button data-act="vid7" data-v="${k}" aria-pressed="${S.vid===k}">${v.l}</button>`).join('')}</div></div>`)+
+   (SHOW_RESULTS7?A(96,760,1728,grp('Proven results')+`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">${CLAIMS7.map(([v,u,l,src])=>k7(v,u,l,src,'s c')).join('')}</div>`):'')},
   work:()=>{const w=S.wk;return A(96,216,1000,eb('How to work with us')+`<h2 class="twc-headline headline-2">${w==='on'?'Own weather moments.':w==='off'?'Beyond our platforms.':'Data partnerships.'}</h2>`)+
    R(96,232,`<div class="sub7">${[['on','On platform'],['off','Off platform'],['data','Data partnerships']].map(([k,l])=>`<button data-act="wk7" data-v="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div>`)+
-   (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:var(--ink)">Premium Direct and PG solutions. Premium brand integrations that align your brand story with life’s most pivotal moments, on a trusted platform reaching <b>120M+</b> US monthly active users.</p><div class="fmt7 g2">${Object.entries(FMT7).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${k==='im'?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
+   (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:var(--ink)">Premium Direct and PG solutions. Premium brand integrations that align your brand story with life’s most pivotal moments, on a trusted platform reaching <b>120M+</b> US monthly active users.</p><div class="fmt7 g2">${Object.entries(FMT7).filter(([,f])=>!f.hide).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${f.wide?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
      A(760,376,1064,`<div class="stagebox7">${device7(S.fmt)}<span class="adtag">${S.fmt==='im'?'IM unit · creative showcase':FMT7[S.fmt].l}</span></div>`)
    :w==='off'?A(96,376,840,`<div class="off7">${[['Weather Targeting','Weather signals on the media you already buy. ZIP-level, with no cookies or personal identifiers.'],['DOOH','Screens outside that switch creative with the weather on the street.'],['Adaptors','Plug weather into the platforms and partners you already work with.'],['Offsite audiences','Weather-based audiences, activated beyond our own platforms.']].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`)+
      A(1000,376,824,grp('Runs on')+`<div class="chan7">${[['DOOH','Screens outside'],['CTV','Streaming TV'],['Display','Web and app'],['Search','Paid search'],['Social','Social feeds'],['Audio','Streaming audio']].map(([c,s])=>`<div><small>${s}</small>${c}</div>`).join('')}</div><div style="margin-top:24px">${k7('10–20','%','higher ROI with Weather Targeting','Weather Targeting page','big')}</div>`)
@@ -1100,7 +1104,7 @@ const WA7=[
  {k:'results',l:'Proven results',dur:13000,img:'photo-gold-mountains.jpg',ey:'Proven results',hd:'The forecast the world trusts.',grid:true,
   stats:CLAIMS7},
  {k:'reel',l:'Watch',dur:95800}
-];
+].filter(s=>s.k!=='results'||SHOW_RESULTS7);
 const W7={i:0,paused:false,t:null};
 function wa7(){const root=$('#wa7');if(!root)return;clearTimeout(W7.t);
  const scs=[...root.querySelectorAll('.sc')],bs=[...document.querySelectorAll('.prog7 button')],pr=document.querySelector('.prog7');
