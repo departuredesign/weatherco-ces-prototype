@@ -13,3 +13,4 @@ Static site. Vercel framework preset: Other. The build step (`npm run build`) on
 - Prototype 7c (Dec 11): light version of 7b. Airy sky ground, white glass surfaces, light headlines with one bold phrase, full-bleed photos fading into white, glass ring for 43%.
 - Dec 18: TWC feedback round applied to 7/7b/7c (see review-log.md).
 - Dec 18: Prototype 7/7b/7c copy, stats and images now come from Sanity at build time (Studio: https://twc-ces-touchscreen.sanity.studio/). See docs/cms.md.
+- Dec 18: Only Prototype 7c is shown. Old links to other prototypes open the matching 7c screen. Add `?all` to the URL to see every prototype again.
