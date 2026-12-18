@@ -1,0 +1,10 @@
+{
+  "name": "weatherco-ces-prototype",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build-content.mjs",
+    "content:reset": "node scripts/build-content.mjs --reset"
+  }
+}

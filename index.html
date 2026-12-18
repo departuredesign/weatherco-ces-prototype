@@ -571,11 +571,14 @@ button.ph{cursor:pointer}
 <button id="peek">Show bar (H)</button>
 <main id="vp"><div id="stage" class="twc-stage"></div></main>
 
+<script src="content.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const stage=$('#stage');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Content from Sanity (content.js, written at build time by scripts/build-content.mjs). Null means use the built-in copy below. */
+const CMS=window.TWC_CONTENT||null;
 let SCALE=1, LAST={}, TIMERS=[];
 
 /* ---------- content (from copy.md and the Figma R1 test pages) ---------- */
@@ -1074,7 +1077,7 @@ const FMT7={
 };
 /* Proven results pulled from Who We Are per Jeff (Dec 13): too distracting for his leadership meeting; new data may follow.
    Set SHOW_RESULTS7=true to restore it in 7 (tab) and 7b/7c (loop). */
-const SHOW_RESULTS7=true; /* Dec 18: back on as Proof points (TWC feedback doc). Demographics from Audience Key Demographics still to add. */
+const SHOW_RESULTS7=CMS?CMS.who.showResults:true; /* Dec 18: back on as Proof points (TWC feedback doc). Demographics from Audience Key Demographics still to add. */
 const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 2021–2024'],['4','x','nearly 4x more accurate than our next closest competitor','ForecastWatch, 2021–2024'],['#6','','most trusted brand in America','Morning Consult'],['40','+','years of scientific progress',''],['25','+','years of AI innovation',''],['#1','','Weather is the largest factor influencing consumer demand','NRF']];
 const SZ7=AS+'twc-gtm-sizzle.mp4',SZP7=AS+'twc-gtm-sizzle-poster.jpg';
 const VID7=[{l:'Advertising portfolio',poster:'twc-gtm-sizzle-poster.jpg',src:'twc-gtm-sizzle.mp4'}];
@@ -1113,40 +1116,78 @@ const UC7={
 const ML7={creating:'Creating',relishing:'Relishing',enduring:'Enduring',cocooning:'Cocooning'};
 const CIND7={mccormick:'Food',elf:'Beauty',ecoflow:'Energy',chloraseptic:'Health'};
 const CSTAT7={ecoflow:['8.1','x','average ROI, hurricane season 2023'],mccormick:['+15.7','%','unaided awareness, 4.8x the CPG benchmark'],elf:['17.3','%','more purchase intent on sunny-day creative'],chloraseptic:['+51','%','conversion rate']};
+/* ---------- Prototype 7 content: built-in copy, replaced by Sanity content when content.js has it ---------- */
+const T7={
+ work:{ey:'How to work with us',
+  on:{btn:'On platform',hd:'Own weather moments.',intro:'Premium Direct and PG solutions. Premium brand integrations that align your brand story with life’s most pivotal moments, on a trusted platform reaching <b>120M+</b> US monthly active users.'},
+  off:{btn:'Off platform',hd:'Beyond our platforms.',film:'Weather Targeting, in 72 seconds',items:[['Weather Targeting','Weather signals on the media you already buy. ZIP-level, with no cookies or personal identifiers.'],['DOOH','Screens outside that switch creative with the weather on the street.'],['Adaptors','Plug weather into the platforms and partners you already work with.'],['Offsite audiences','Weather-based audiences, activated beyond our own platforms.']]},
+  data:{btn:'Data partnerships',hd:'Data partnerships.',lead:'Our weather data, in your stack.',points:['<b>Indices and triggers</b> from the Weather Agent, 15 days ahead, for 40K+ US ZIPs.','<b>Health signals</b> built with CDC, IQVIA and Merative data.','<b>40+ years</b> of historical weather for your models.','<b>6 trillion</b> API calls a month, at a 99.95% SLA.']}},
+ wired:{ey:'Wired for Weather · Neuro-Insight study',hd:['Humans are','wired for weather.'],mindLabel:'Tap into a mindset',stats:[['90','%','of decisions are made subconsciously','Neuro-Insight, Apr 2025'],['~20','%','higher ROI when creative matches the mindset','Neuro-Insight, Apr 2025']]},
+ act:{ey:'Weather in action',hd:['Your audience,','timed to the weather.'],intro:'Pick a brief. The agent shows when and where your audience acts, and where to hold spend.',foot:'Weather Agent: 0 to 100 indices or yes/no triggers, 15 days ahead, 40K+ US ZIPs.'},
+ succ:{ey:'Success stories',hd:['Brands winning','with weather.']}
+};
+const WHO7={
+ users:{l:'Monthly users',ey:'Who we are',hd:['Every month, the world checks','the weather with us.'],stats:[['120','M+','monthly active users, US','Amplitude'],['300','M+','monthly active users, global','The Weather Company']]},
+ usage:{l:'Usage',ey:'Usage',hd:['Not just a visit.','A daily habit.'],stats:[['43','%','of days each month, our active app audience engages with us directly','Amplitude'],['3','x','visits a day, on average','The Weather Company']]},
+ results:{l:'Proof points',ey:'Proof points',hd:['The forecast','the world trusts.'],stats:CLAIMS7}
+};
+const CASE_ROT7=[...CASE_ROT];
+const CSTORY7={ecoflow:{val:8.1,dec:1,pre:'',unit:'x',label:'average ROI, hurricane season 2023',src:'EcoFlow case, 2023',note:null}};
+const swap=(arr,next)=>{arr.splice(0,arr.length,...next)};
+if(CMS){
+ CMS.tabs.forEach((l,i)=>{if(l&&TABS7[i]&&l!==TABS7[i][1].replace('<br>',' '))TABS7[i][1]=l});
+ const w=CMS.who;['users','usage','results'].forEach(k=>{const c=w[k];if(!c)return;const d=WHO7[k];d.l=c.l||d.l;d.ey=c.ey||d.ey;if(c.hd[0]||c.hd[1])d.hd=c.hd;if(c.stats.length)swap(d.stats,c.stats)});
+ if(w.vid)VID7[0].l=w.vid;
+ const wk=CMS.work;T7.work.ey=wk.ey||T7.work.ey;
+ ['on','off','data'].forEach(k=>Object.entries(wk[k]).forEach(([f,v])=>{if(Array.isArray(v)?v.length:v)T7.work[k][f]=v}));
+ const fm=Object.entries(wk.fmt).filter(([k])=>FMT7[k]);if(fm.length){const old={...FMT7};Object.keys(FMT7).forEach(k=>delete FMT7[k]);fm.forEach(([k,f])=>FMT7[k]={...old[k],...f});Object.keys(old).forEach(k=>{if(!FMT7[k])FMT7[k]={...old[k],hide:true}})}
+ if(wk.partners.length)swap(PARTNERS7,wk.partners.map(p=>p[0]));
+ const wd=CMS.wired;T7.wired.ey=wd.ey||T7.wired.ey;if(wd.hd[0]||wd.hd[1])T7.wired.hd=wd.hd;if(wd.stats.length)T7.wired.stats=wd.stats;T7.wired.mindLabel=wd.mindLabel||T7.wired.mindLabel;
+ Object.entries(wd.minds).forEach(([k,m])=>{if(!MIND7[k])return;const sk=SKIES[MIND2SKY[k]];
+  Object.assign(sk,{label:m.label||sk.label,mindLabel:m.name||sk.mindLabel,head:m.head&&m.head!==sk.head.join(' ')?[m.head,'']:sk.head,val:m.val,pre:m.pre,unit:m.unit,stat:m.stat||sk.stat});
+  ML7[k]=m.name||ML7[k];if(m.opp)MIND7[k].opp=m.opp;if(m.img)MINDIMG7[k]=m.img});
+ const ac=CMS.act;['ey','intro','foot'].forEach(k=>{if(ac[k])T7.act[k]=ac[k]});if(ac.hd[0]||ac.hd[1])T7.act.hd=ac.hd;
+ if(Object.keys(ac.uc).length){Object.keys(UC7).forEach(k=>delete UC7[k]);Object.assign(UC7,ac.uc)}
+ const sc=CMS.succ;T7.succ.ey=sc.ey||T7.succ.ey;if(sc.hd[0]||sc.hd[1])T7.succ.hd=sc.hd;
+ const ks=Object.keys(sc.cases);if(ks.length){swap(CASE_ROT7,ks);ks.forEach(k=>{const c=sc.cases[k];
+  CASES[k]={...(CASES[k]||{}),brand:c.brand,head:c.head,support:c.support};CIND7[k]=c.ind;CSTAT7[k]=c.card;CSTORY7[k]=c.story;
+  CASEIMG[k]=[c.photo||(CASEIMG[k]||[])[0],c.logo||(CASEIMG[k]||[])[1]]})}
+}
+if(!UC7[DEF.uc]){DEF.uc=Object.keys(UC7)[0];S.uc=DEF.uc}
 const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
  screens:[['attract','1 Who we are',1],['work','2 How to work with us',2],['wired','3 Wired for Weather',3],['audience','4 Weather in action',4],['success','5 Success stories',5],['story','5b Success story',5]],
  secs:{1:'attract',2:'work',3:'wired',4:'audience',5:'success'},
  frame:(inner,sec)=>`${inner}${A(96,48,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:104px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer">${wlogo('brand-white.svg',88)}</button>`,'z-index:2')}${tabs7(TABS7[sec-1][0])}`,
  r:{
-  attract:()=>{const y=SHOW_RESULTS7?-36:110,y2=SHOW_RESULTS7?-70:110;/* without the results row, drop the block toward the middle */return A(96,232+y,864,grp('Monthly active users')+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${k7('120','M+','monthly active users, US','Amplitude','big')}${k7('300','M+','monthly active users, global','The Weather Company','big')}</div>`)+
-   A(96,548+y2,864,grp('Usage')+`<div style="display:grid;grid-template-columns:1fr 268px;gap:16px"><div class="k7 hz"><b>43<u>%</u></b><span>of days each month, our active app audience engages with us directly.<i style="display:block;margin-top:10px">Amplitude</i></span></div>${k7('3','x','visits a day, on average','The Weather Company')}</div>`)+
+  attract:()=>{const y=SHOW_RESULTS7?-36:110,y2=SHOW_RESULTS7?-70:110;/* without the results row, drop the block toward the middle */return A(96,232+y,864,grp('Monthly active users')+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${WHO7.users.stats.slice(0,2).map(([v,u,l,src])=>k7(v,u,l,src,'big')).join('')}</div>`)+
+   A(96,548+y2,864,grp('Usage')+(([a,b])=>`<div style="display:grid;grid-template-columns:1fr 268px;gap:16px"><div class="k7 hz"><b>${a[0]}<u>${a[1]}</u></b><span>${a[2]}.<i style="display:block;margin-top:10px">${a[3]}</i></span></div>${b?k7(b[0],b[1],b[2],b[3]):''}</div>`)(WHO7.usage.stats))+
    A(1008,232+y,816,grp('Watch')+`<div class="reel7" id="reel7"><div class="poster" style="background-image:url('${AS}${VID7[S.vid].poster}')"></div><button class="play" data-act="play7" aria-label="Play the video"><span><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>${VID7.length>1?`<div class="vsel7">${VID7.map((v,k)=>`<button data-act="vid7" data-v="${k}" aria-pressed="${S.vid===k}">${v.l}</button>`).join('')}</div>`:''}</div>`)+
-   (SHOW_RESULTS7?A(96,792,1728,grp('Proof points')+`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">${CLAIMS7.map(([v,u,l,src])=>k7(v,u,l,src,'s c')).join('')}</div>`):'')},
-  work:()=>{const w=S.wk;return A(96,216,1000,eb('How to work with us')+`<h2 class="twc-headline headline-2">${w==='on'?'Own weather moments.':w==='off'?'Beyond our platforms.':'Data partnerships.'}</h2>`)+
-   R(96,232,`<div class="sub7">${[['on','On platform'],['off','Off platform'],['data','Data partnerships']].map(([k,l])=>`<button data-act="wk7" data-v="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div>`)+
-   (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:var(--ink)">Premium Direct and PG solutions. Premium brand integrations that align your brand story with life’s most pivotal moments, on a trusted platform reaching <b>120M+</b> US monthly active users.</p><div class="fmt7 g2">${Object.entries(FMT7).filter(([,f])=>!f.hide).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${f.wide?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
+   (SHOW_RESULTS7?A(96,792,1728,grp(WHO7.results.l)+`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">${CLAIMS7.map(([v,u,l,src])=>k7(v,u,l,src,'s c')).join('')}</div>`):'')},
+  work:()=>{const w=S.wk;return A(96,216,1000,eb(T7.work.ey)+`<h2 class="twc-headline headline-2">${T7.work[w].hd}</h2>`)+
+   R(96,232,`<div class="sub7">${['on','off','data'].map(k=>[k,T7.work[k].btn]).map(([k,l])=>`<button data-act="wk7" data-v="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div>`)+
+   (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:var(--ink)">${T7.work.on.intro}</p><div class="fmt7 g2">${Object.entries(FMT7).filter(([,f])=>!f.hide).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${f.wide?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
      A(760,376,1064,`<div class="stagebox7">${device7(S.fmt)}<span class="adtag">${S.fmt==='im'?'IM unit · creative showcase':FMT7[S.fmt].l}</span></div>`)
-   :w==='off'?A(96,376,840,`<div class="off7">${[['Weather Targeting','Weather signals on the media you already buy. ZIP-level, with no cookies or personal identifiers.'],['DOOH','Screens outside that switch creative with the weather on the street.'],['Adaptors','Plug weather into the platforms and partners you already work with.'],['Offsite audiences','Weather-based audiences, activated beyond our own platforms.']].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`)+
+   :w==='off'?A(96,376,840,`<div class="off7">${T7.work.off.items.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`)+
      A(1000,376,824,grp('Runs on')+`<div class="chan7 v">${CHAN7.map(([c,s,v])=>`<div><span class="vis">${v}</span><span class="lb"><small>${s}</small>${c}</span></div>`).join('')}</div>`)+
-     A(1000,860,824,`<button class="filmrow7" data-act="film7"><span class="st" style="background-image:url('${WTP7}')"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span><span class="tx"><b>Weather Targeting, in 72 seconds</b><small>Tap to watch the film</small></span></button>`)+
+     A(1000,860,824,`<button class="filmrow7" data-act="film7"><span class="st" style="background-image:url('${WTP7}')"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span><span class="tx"><b>${T7.work.off.film}</b><small>Tap to watch the film</small></span></button>`)+
      (S.film7?`<div class="filmov7" id="filmov7"><div class="fr"><video src="${WT7}" poster="${WTP7}" muted playsinline preload="auto"></video><button class="x" data-act="film7x" aria-label="Close the film">×</button></div></div>`:'')
-   :A(96,376,760,`<p class="h3" style="margin:0 0 36px">Our weather data, in your stack.</p><ul class="pts7"><li><span><b>Indices and triggers</b> from the Weather Agent, 15 days ahead, for 40K+ US ZIPs.</span></li><li><span><b>Health signals</b> built with CDC, IQVIA and Merative data.</span></li><li><span><b>40+ years</b> of historical weather for your models.</span></li><li><span><b>6 trillion</b> API calls a month, at a 99.95% SLA.</span></li></ul>`)+
+   :A(96,376,760,`<p class="h3" style="margin:0 0 36px">${T7.work.data.lead}</p><ul class="pts7">${T7.work.data.points.map(t=>`<li><span>${t}</span></li>`).join('')}</ul>`)+
      A(984,376,840,grp('Trusted by')+`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">${PARTNERS7.map(n=>`<div style="width:calc(25% - 12px);height:120px;display:grid;place-items:center;border:2px solid var(--line-soft);border-radius:12px;background:rgba(0,17,65,.55)"><img src="${AS}${n}.png" alt="${n}" style="max-width:150px;max-height:44px;opacity:.85"></div>`).join('')}</div>`))},
-  wired:()=>{const m=S.mind7,v=SKIES[MIND2SKY[m]];return A(96,216,1000,eb('Wired for Weather · Neuro-Insight study')+hl('Humans are','wired for weather.'))+
-   R(96,216,`<div style="display:grid;grid-template-columns:340px 340px;gap:16px;text-align:left">${k7('90','%','of decisions are made subconsciously','Neuro-Insight, Apr 2025','s')}${k7('~20','%','higher ROI when creative matches the mindset','Neuro-Insight, Apr 2025','s')}</div>`)+
-   A(96,460,1728,grp('Tap into a mindset')+`<div class="mind7">${Object.keys(MIND7).map(k=>{const s=SKIES[MIND2SKY[k]];return `<button class="twc-mindset--${k}" data-act="mind7" data-v="${k}" aria-pressed="${m===k}"><span class="ph7" style="background-image:url('${AS}${MINDIMG7[k][0]}');background-position:${MINDIMG7[k][1]}"></span><span class="tx"><small>${s.label}</small><b>${ML7[k]}</b></span></button>`}).join('')}</div>`)+
+  wired:()=>{const m=S.mind7,v=SKIES[MIND2SKY[m]];return A(96,216,1000,eb(T7.wired.ey)+hl(T7.wired.hd[0],T7.wired.hd[1]))+
+   R(96,216,`<div style="display:grid;grid-template-columns:340px 340px;gap:16px;text-align:left">${T7.wired.stats.slice(0,2).map(([v,u,l,src])=>k7(v,u,l,src,'s')).join('')}</div>`)+
+   A(96,460,1728,grp(T7.wired.mindLabel)+`<div class="mind7">${Object.keys(MIND7).map(k=>{const s=SKIES[MIND2SKY[k]];return `<button class="twc-mindset--${k}" data-act="mind7" data-v="${k}" aria-pressed="${m===k}"><span class="ph7" style="background-image:url('${AS}${MINDIMG7[k][0]}');background-position:${MINDIMG7[k][1]}"></span><span class="tx"><small>${s.label}</small><b>${ML7[k]}</b></span></button>`}).join('')}</div>`)+
    A(96,820,1728,`<div class="det7"><div>${mtag(m,ML7[m])}<p class="h3" style="margin:20px 0 0;font-size:36px">${v.head.join(' ')}</p></div><div>${v.val==null?`<p class="tb" style="margin:0">${v.stat}</p>`:`<div style="font:500 88px/1 var(--font-mono);color:var(--ink)">${v.pre}${num(v.val,0,'m7')}<span style="color:var(--accent);font-size:56px">${v.unit}</span></div><p class="tb" style="margin:10px 0 0;font-size:26px">${v.stat}</p>`}</div><div>${grp('The opportunity')}<p class="tb" style="margin:0;font-size:28px;color:var(--ink)">${MIND7[m].opp}</p></div></div>`)},
-  audience:()=>{const u=UC7[S.uc];return A(96,216,760,eb('Weather in action')+hl('Your audience,','timed to the weather.')+tb('Pick a brief. The agent shows when and where your audience acts, and where to hold spend.','margin-top:24px'))+
-   A(96,560,760,`<div class="uc7">${Object.entries(UC7).map(([k,c])=>`<button class="${S.uc===k?'on':''}" data-act="uc7" data-v="${k}"><small>${c.k}</small>${c.l}</button>`).join('')}</div><div style="margin-top:28px">${src('Weather Agent: 0 to 100 indices or yes/no triggers, 15 days ahead, 40K+ US ZIPs.')}</div>`)+
+  audience:()=>{const u=UC7[S.uc];return A(96,216,760,eb(T7.act.ey)+hl(T7.act.hd[0],T7.act.hd[1])+tb(T7.act.intro,'margin-top:24px'))+
+   A(96,560,760,`<div class="uc7">${Object.entries(UC7).map(([k,c])=>`<button class="${S.uc===k?'on':''}" data-act="uc7" data-v="${k}"><small>${c.k}</small>${c.l}</button>`).join('')}</div><div style="margin-top:28px">${src(T7.act.foot)}</div>`)+
    A(920,216,904,`<div class="agent7"><div class="hd"><b>Weather Agent</b><span>Sample brief · ${u.l}</span></div><div class="ask7">${u.ask}</div><ul class="steps7">${[`Mapping ${u.seg.replace(/^([A-Z])(?=[a-z])/,c=>c.toLowerCase())} across 40K+ US ZIPs`,`Scoring the ${u.idx}, 0 to 100, 15 days out`,'Finding where to switch on and where to hold'].map((t,i)=>`<li style="animation-delay:${.5+i*.45}s">${t}</li>`).join('')}</ul>
     <div class="res7"><div class="main">${grp(u.idx+' · top markets')}<div class="mk7">${u.mk.map(([c,s])=>`<div><span>${c}</span><i style="--w:${s}%"></i><em>${s}</em></div>`).join('')}</div><div class="facts7"><div><small>Your audience</small><span>${u.seg}</span></div><div><small>Switch on</small><span>${u.on}</span></div><div><small>Hold spend</small><span>${u.hold}</span></div><div><small>Creative</small><span>${ML7[u.mind]} mindset</span></div></div></div>
     <div class="cr7"><div class="im">${u.ad?`<img src="assets/ads/${u.ad}" alt="${u.brand} ad">`:`<div class="gen" style="background-image:url('${AS}${u.img}')"><small>${u.k}</small><b style="font-weight:300">${u.line}</b></div>`}</div><p>Runs on ${u.ch}</p></div></div></div>`)},
-  success:()=>A(96,216,1100,eb('Success stories')+hl('Brands winning','with weather.'))+
-   A(96,400,1728,`<div class="cases7">${CASE_ROT.map(k=>{const c=CASES[k],[v,u,l]=CSTAT7[k],off=S.filt!=='All'&&CIND7[k]!==S.filt;return `<button class="case7${off?' dim':''}" data-act="story7" data-v="${k}" aria-label="${c.brand}"><span class="ph7" style="background-image:url('${AS}${CASEIMG[k][0]}')"><span class="lp">${plogo(CASEIMG[k][1],36,c.brand)}</span></span><span class="bd"><small style="margin:0;color:var(--ink-muted)">${CIND7[k]}</small><b>${v}<u>${u}</u></b><span>${l}</span><small>Read the story ›</small></span></button>`}).join('')}</div>`),
+  success:()=>A(96,216,1100,eb(T7.succ.ey)+hl(T7.succ.hd[0],T7.succ.hd[1]))+
+   A(96,400,1728,`<div class="cases7">${CASE_ROT7.map(k=>{const c=CASES[k],[v,u,l]=CSTAT7[k],off=S.filt!=='All'&&CIND7[k]!==S.filt;return `<button class="case7${off?' dim':''}" data-act="story7" data-v="${k}" aria-label="${c.brand}"><span class="ph7" style="background-image:url('${AS}${CASEIMG[k][0]}')"><span class="lp">${plogo(CASEIMG[k][1],36,c.brand)}</span></span><span class="bd"><small style="margin:0;color:var(--ink-muted)">${CIND7[k]}</small><b>${v}<u>${u}</u></b><span>${l}</span><small>Read the story ›</small></span></button>`}).join('')}</div>`),
   story:()=>{const c=cs();return A(96,216,0,`<button class="back7" data-go="success">‹ All stories</button>`)+
    img(96,336,760,560,CASEIMG[S.caseId][0],'rgba(0,17,65,.30)','desat')+
    A(920,336,904,`<div style="height:64px;display:flex;align-items:center">${plogo(CASEIMG[S.caseId][1],44,c.brand)}</div><div class="mt2">${eb('Success story · '+CIND7[S.caseId])}</div>`+hl(c.head[0],c.head[1])+
-    `<div style="margin-top:32px">${S.caseId==='ecoflow'?stat(num(8.1,1,'c7'),'x','average ROI, hurricane season 2023','EcoFlow case, 2023','numeral-m'):caseStat({...c,flag:null},'numeral-m',false)}</div>${tb(c.support,'margin-top:24px;font-size:26px')}`)+
+    `<div style="margin-top:32px">${caseStat({...c,...(CSTORY7[S.caseId]||{}),flag:null},'numeral-m',false)}</div>${tb(c.support,'margin-top:24px;font-size:26px')}`)+
    R(96,216,`<div class="row" style="gap:16px"><button class="sidearrow" data-act="prevcase" aria-label="Previous story">‹</button><button class="sidearrow" data-act="nextcase" aria-label="Next story">›</button></div>`)}
  }
 };
@@ -1155,11 +1196,11 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
    Same five tabs as 7. Who We Are becomes a looping, full-bleed sequence:
    monthly users, usage, results, then the sizzle reel. Tap the progress bar to jump; tap pause to hold. */
 const WA7=[
- {k:'users',l:'Monthly users',dur:8000,img:'photo-skyline.jpg',ey:'Who we are',hd:'Every month, the world checks the weather with us.',
-  stats:[['120','M+','monthly active users, US','Amplitude'],['300','M+','monthly active users, global','The Weather Company']]},
- {k:'usage',l:'Usage',dur:8000,img:'photo-storm-shelf.jpg',ey:'Usage',hd:'Not just a visit. A daily habit.',
-  stats:[['43','%','of days each month, our active app audience engages with us directly','Amplitude'],['3','x','visits a day, on average','The Weather Company','x3']]},
- {k:'results',l:'Proof points',dur:13000,img:'photo-gold-mountains.jpg',ey:'Proof points',hd:'The forecast the world trusts.',grid:true,
+ {k:'users',l:WHO7.users.l,dur:8000,img:'photo-skyline.jpg',ey:WHO7.users.ey,hd:WHO7.users.hd.join(' '),
+  stats:WHO7.users.stats},
+ {k:'usage',l:WHO7.usage.l,dur:8000,img:'photo-storm-shelf.jpg',ey:WHO7.usage.ey,hd:WHO7.usage.hd.join(' '),
+  stats:WHO7.usage.stats.map((s,j)=>j===1&&s[1]==='x'?[...s.slice(0,4),'x3']:s)},
+ {k:'results',l:WHO7.results.l,dur:13000,img:'photo-gold-mountains.jpg',ey:WHO7.results.ey,hd:WHO7.results.hd.join(' '),grid:true,
   stats:CLAIMS7},
  {k:'reel',l:'Watch',dur:95800}
 ].filter(s=>s.k!=='results'||SHOW_RESULTS7);
@@ -1186,8 +1227,8 @@ const D7B={...D7,id:'d7b',name:'Five tabs, animated Who We Are',label:'Prototype
 /* ---------- Direction 7c: Five tabs, light — round 2, airy glass (art director's plan-r2, Dec 11) ----------
    Same content as 7b. Bright sky ground with two soft glows, white glass for anything tappable,
    light headlines with one bold phrase, full-bleed photos that fade into white. No booth shapes. Styles are scoped to .d7c. */
-const HD7C={users:['Every month, the world checks','the weather with us.'],usage:['Not just a visit.','A daily habit.'],results:['The forecast','the world trusts.']};
-const RING7C=(()=>{const arc=(r,w,st,f)=>{const C=2*Math.PI*r;return `<circle cx="280" cy="280" r="${r}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C*.43} ${C}"${f?` filter="url(#${f})"`:''}/>`};
+const HD7C={users:WHO7.users.hd,usage:WHO7.usage.hd,results:WHO7.results.hd};
+const RING7C=(()=>{const P=Math.max(0,Math.min(1,(parseFloat(WHO7.usage.stats[0]?.[0])||43)/100)),U=WHO7.usage.stats[0]?.[1]??'%';const arc=(r,w,st,f)=>{const C=2*Math.PI*r;return `<circle cx="280" cy="280" r="${r}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C*P} ${C}"${f?` filter="url(#${f})"`:''}/>`};
  return `<div class="ring7c" aria-hidden="true"><svg viewBox="0 0 560 560"><defs>
   <linearGradient id="rg7c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33B1FF"/><stop offset="1" stop-color="#0F62FE"/></linearGradient>
   <radialGradient id="dk7c" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDF2FA"/></radialGradient>
@@ -1198,7 +1239,7 @@ const RING7C=(()=>{const arc=(r,w,st,f)=>{const C=2*Math.PI*r;return `<circle cx
   <g class="glowg" transform="rotate(-90 280 280)">${arc(214,46,'url(#rg7c)','bl7c')}${arc(205,8,'#33B1FF','bs7c')}${arc(203,3,'#BAE6FF')}</g>
   <circle cx="280" cy="280" r="202" fill="url(#dk7c)" filter="url(#sh7c)"/>
   <path d="M110,190 A202,202 0 0 1 450,190" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
-  </svg><div class="num"><span>43<u>%</u></span><em>of days each month</em></div></div>`})();
+  </svg><div class="num"><span>${WHO7.usage.stats[0]?.[0]??43}<u>${U}</u></span><em>of days each month</em></div></div>`})();
 const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tabs, light',grid:false,cls:'d7c',theme:'day',
  after:{attract(){W7.i=0;W7.paused=false;wa7();sky7c()}},
  screens:[['attract','1 Who we are · animated',1],...D7.screens.slice(1)],
@@ -1304,7 +1345,7 @@ function act(a,v){
   case 'cat':S.cat=+v;S.src='fc';return upd();
   case 'city':case 'day':case 'prod':S[a]=v;S.src='ex';return upd();
   case 'who':matchCase();return go('win');
-  case 'nextcase':case 'prevcase':{const i=Math.max(0,CASE_ROT.indexOf(S.caseId));S.caseId=CASE_ROT[(i+(a==='nextcase'?1:3))%4];S.noCase=false;return upd()}
+  case 'nextcase':case 'prevcase':{const R=S.dir.startsWith('d7')?CASE_ROT7:CASE_ROT,i=Math.max(0,R.indexOf(S.caseId));S.caseId=R[(i+(a==='nextcase'?1:R.length-1))%R.length];S.noCase=false;return upd()}
   case 'home':return startOver();
   case 'case5':S.caseId=v;S.noCase=false;return upd();
   case 'setcase':S.caseId=v;S.noCase=false;return go('win');

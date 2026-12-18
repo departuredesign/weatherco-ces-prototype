@@ -1,7 +1,7 @@
 # Weather Company CES prototype
 
 Clickable prototype of the five CES touchscreen directions (1920x1080 stage, scaled to fit).
-Static site: no build step. Vercel framework preset: Other.
+Static site. Vercel framework preset: Other. The build step (`npm run build`) only pulls content from Sanity into `content.js`; see [docs/cms.md](docs/cms.md).
 
 - Top bar switches direction; H hides it.
 - Screen links use the hash, e.g. `#d4-agent`.
@@ -12,3 +12,4 @@ Static site: no build step. Vercel framework preset: Other.
 - Prototype 7b (Dec 9): same five tabs, but Who We Are is an animated full-bleed loop (monthly users, usage, video; proven results hidden Dec 14 per Jeff).
 - Prototype 7c (Dec 11): light version of 7b. Airy sky ground, white glass surfaces, light headlines with one bold phrase, full-bleed photos fading into white, glass ring for 43%.
 - Dec 18: TWC feedback round applied to 7/7b/7c (see review-log.md).
+- Dec 18: Prototype 7/7b/7c copy, stats and images now come from Sanity at build time (Studio: https://twc-ces-touchscreen.sanity.studio/). See docs/cms.md.
