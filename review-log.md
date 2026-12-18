@@ -113,3 +113,4 @@ Light restyle of 7b. Round 1 used the booth's drop and cloud shapes; Ben cut the
   - Data partnerships: Taboola, Mapbox, Arena Group, IATA and Oppo removed; Pinterest, Snapchat and Meta added as icon marks (simple-icons, CC0 SVGs rendered white). Swap in TWC-approved logo files if they have them.
   - Wired for Weather: Enduring is re-cropped (50% 72%) to show her face. Cocooning uses a FLORA-generated heat-wave street (assets/site/sky-gen-heat.jpg, Gemini Nano Banana 3, Dec 18). TWC's AI imagery policy is still open.
   - [NEED] TWCo x TWCh logo lockup artwork for the upper left.
+- Dec 18: GTM sizzle swapped for TWC's subtitled cut (TWCo_GTM Sizzle_FINAL_083126_Subtitles.mp4, same 95.8s). Re-encoded to 1080p H.264, about 3.6 Mbps (41 MB), same path assets/site/twc-gtm-sizzle.mp4. Subtitles are burned in, so it still plays muted.
