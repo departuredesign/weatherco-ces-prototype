@@ -53,9 +53,12 @@ npm run content:reset               # back to the built-in copy
 For the booth machine, build once while online, then serve the folder locally (any static server) and point the kiosk
 browser at it. The folder has everything: no request leaves the machine.
 
+## Publishing
+
+A Sanity webhook ("Rebuild touchscreen on publish", dataset `production`, create/update/delete, drafts off) calls a
+Vercel deploy hook for `main`. Publishing in the Studio redeploys the live site in about a minute.
+
 ## Still to set up
 
-- **Publish → rebuild.** Create a Deploy Hook in Vercel (Project → Settings → Git → Deploy Hooks, branch `main`), then add a
-  webhook in Sanity (sanity.io/manage → project → API → Webhooks): trigger on create, update and delete, dataset `production`,
-  HTTP POST to the deploy hook URL. Until then, a publish shows up on the next deploy.
 - **Editors.** Invite people at sanity.io/manage → project → Members. Use the Editor role for people who should publish.
+  TWC will be invited later.
