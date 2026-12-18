@@ -1281,6 +1281,10 @@ function sky7c(){if(RM)return;document.querySelectorAll('.d7c .wa7 .bg[data-sky]
   const f=()=>{if(!cv.isConnected)return;if(el.closest('.sc').classList.contains('on')){gl.uniform1f(ut,(performance.now()-t0)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}requestAnimationFrame(f)};f();};
  img.src=el.dataset.sky;})}
 const DIRS={d1:D1,d2:D2,d3:D3,d4:D4,d5:D5,d6:D6,d7:D7,d7b:D7B,d7c:D7C};
+/* Dec 18 (Ben): only the light five-tab version (7c) is shown. The others stay in the code;
+   add ?all to the URL to bring them back for internal review. */
+const SHOWN=new URLSearchParams(location.search).has('all')?Object.keys(DIRS):['d7c'];
+if(!SHOWN.includes(S.dir))S.dir=SHOWN[0];
 const ALIAS7={what:'attract',why:'wired',signals:'wired',apply:'audience',agent:'audience',win:'success',more:'success',end:'attract'};
 const D=()=>DIRS[S.dir];
 const ALIAS={audience:'what',wired:'why',signals:'apply',success:'win',more:'win'};
@@ -1396,10 +1400,11 @@ function hideIdle(re){clearInterval(idleCd);const o=$('#idleov');if(o)o.remove()
 stage.addEventListener('pointerdown',poke,true);
 
 /* ---------- switcher bar ---------- */
-$('#dirs').innerHTML=Object.values(DIRS).map((d,i)=>`<option value="${d.id}">${d.label||`Prototype ${i+1}: ${d.name}`}</option>`).join('');
+if(SHOWN.length<2)[$('#dirs'),$('#dirs').previousElementSibling].forEach(el=>el.style.display='none');
+$('#dirs').innerHTML=Object.values(DIRS).filter(d=>SHOWN.includes(d.id)).map((d,i)=>`<option value="${d.id}">${d.label||`Prototype ${i+1}: ${d.name}`}</option>`).join('');
 $('#dirs').addEventListener('change',e=>switchDir(e.target.value));
 function switchDir(id){
- if(id===S.dir)return;const cur=S.screen;S.dir=id;
+ if(id===S.dir||!SHOWN.includes(id))return;const cur=S.screen;S.dir=id;
  let t=has(cur)?cur:(id==='d5'?ALIAS5[cur]:id==='d6'?ALIAS6[cur]:id.startsWith('d7')?ALIAS7[cur]:ALIAS[cur]);go(t||'attract');
 }
 function syncBar(){
@@ -1424,7 +1429,7 @@ document.addEventListener('keydown',e=>{
 });
 function fit(){const vp=$('#vp'),W=vp.clientWidth,H=vp.clientHeight;SCALE=Math.min(W/1920,H/1080);stage.style.transform=`translate(${(W-1920*SCALE)/2}px,${(H-1080*SCALE)/2}px) scale(${SCALE})`}
 const ro=new ResizeObserver(fit);ro.observe($('#vp'));
-function fromHash(force){const m=/^#(d[1-7][bc]?)-([a-z]+)$/.exec(location.hash);if(!m)return false;if(!force&&m[1]===S.dir&&m[2]===S.screen)return true;S.dir=m[1];go(m[2]);return true}
+function fromHash(force){const m=/^#(d[1-7][bc]?)-([a-z]+)$/.exec(location.hash);if(!m)return false;let [,d,sc]=m;if(!SHOWN.includes(d)){d=SHOWN[0];sc=ALIAS7[sc]||sc}if(!force&&d===S.dir&&sc===S.screen)return true;S.dir=d;go(sc);return true}
 addEventListener('hashchange',()=>fromHash(false));
 fit();if(!fromHash(true))go('attract');
 }
