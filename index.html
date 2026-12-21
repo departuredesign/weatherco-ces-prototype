@@ -31,7 +31,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000616}
 /* Hidden network screen (kiosk): 5 taps in the top-left corner */
 #net{position:fixed;inset:0;z-index:50;background:rgba(4,16,48,.72);display:none;place-items:center;font:400 1.9vh/1.3 var(--font-sans,system-ui);color:#0b2a5b;cursor:auto}
 #net.on{display:grid}#net *{box-sizing:border-box}
-#net .pn{width:82vw;max-width:1500px;height:84vh;background:#f7faff;border-radius:2vh;padding:3vh 3vh 2vh;display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto 1fr auto;gap:2vh 3vh}
+#net .pn{width:82vw;max-width:1500px;height:84vh;background:#f7faff;border-radius:2vh;padding:3vh 3vh 2vh;display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto auto 1fr auto;gap:2vh 3vh}
 #net .hd{grid-column:1/-1;display:flex;align-items:center;gap:2vh}#net h2{margin:0;font:600 3.4vh/1 var(--font-sans,system-ui)}
 #net .st{font:500 2vh/1.2 var(--font-mono,monospace);padding:.8vh 1.4vh;border-radius:99px;background:#e1e8f5}#net .st.ok{background:#d6f5e3;color:#0b6b3a}#net .st.bad{background:#fde2e2;color:#8a1c1c}
 #net .sp{flex:1}#net button{font:500 2.2vh/1 var(--font-sans,system-ui);border:0;border-radius:1.2vh;padding:1.6vh 2.4vh;background:#e1e8f5;color:#0b2a5b;cursor:pointer;touch-action:manipulation}
@@ -1504,9 +1504,20 @@ if(KIOSK){
   if(NET.open||e.clientX>120||e.clientY>120)return;
   const t=Date.now();taps=taps.filter(x=>t-x<3000);taps.push(t);if(taps.length>=5){taps=[];openNet()}
  },true);
- const keepOpen=()=>{clearTimeout(netT);netT=setTimeout(closeNet,120000)};
- function openNet(){NET.open=true;idleOn=false;clearTimeout(idleT);hideIdle();net.classList.add('on');sel=null;pw='';msg('','');drawNet();loadNet();keepOpen()}
- function closeNet(){NET.open=false;clearTimeout(netT);net.classList.remove('on');idleOn=true;poke()}
+ let boot=false,bootN=0,bootI=null;
+ const keepOpen=()=>{clearTimeout(netT);netT=setTimeout(closeNet,120000);if(boot){boot=false;clearInterval(bootI)}};
+ /* Right after the PC starts: if there's still no internet 15 s later, offer Wi-Fi once.
+    It starts the touchscreen by itself after 60 s untouched, so a reboot with no internet still lands on attract. */
+ const netNow=()=>fetch('/api/net').then(r=>r.json());
+ setTimeout(()=>netNow().then(j=>{if(!j.bootPrompt||j.online)return;
+   setTimeout(()=>netNow().then(k=>{if(k.online||NET.open)return;
+     fetch('/api/prompted',{method:'POST'}).catch(()=>{});
+     openNet();boot=true;bootN=60;clearTimeout(netT);
+     const tick=()=>{const b=net.querySelector('.boot b');if(b)b.textContent=bootN;if(bootN--<=0){clearInterval(bootI);boot=false;closeNet()}};
+     bootI=setInterval(tick,1000);tick();
+   }).catch(()=>{}),15000)}).catch(()=>{}),3000);
+ function openNet(){boot=false;clearInterval(bootI);NET.open=true;idleOn=false;clearTimeout(idleT);hideIdle();net.classList.add('on');sel=null;pw='';msg('','');drawNet();loadNet();keepOpen()}
+ function closeNet(){boot=false;clearInterval(bootI);NET.open=false;clearTimeout(netT);net.classList.remove('on');idleOn=true;poke()}
  const bars=s=>s>=70?'Strong':s>=40?'Good':'Weak';
  let status={};
  function loadNet(){
@@ -1520,7 +1531,8 @@ if(KIOSK){
   const st=status.online?['ok','Online'+(status.wired?' · ethernet':status.wifi?' · Wi-Fi: '+esc(status.wifi):'')]:status.online===false?['bad','Offline']:['','Checking…'];
   const rows=(sym?KEYS.s:KEYS.a).map(r=>`<div>${[...r].map(c=>{const k=shift&&!sym?c.toUpperCase():c;return `<button data-k="${esc(k)}">${esc(k)}</button>`}).join('')}</div>`).join('');
   const secured=!sel||sel.secured;
-  net.innerHTML=`<div class="pn"><div class="hd"><h2>Network</h2><span class="st ${st[0]}">${st[1]}</span><span class="sp"></span><button data-n="refresh">Refresh</button><button data-n="close">Close</button></div>
+  net.innerHTML=`<div class="pn"><div class="hd"><h2>Network</h2><span class="st ${st[0]}">${st[1]}</span><span class="sp"></span><button data-n="refresh">Refresh</button><button data-n="close">${boot?'Skip':'Close'}</button></div>
+  <div style="grid-column:1/-1">${boot?`<div class="boot" style="margin-top:-1vh;padding:1.4vh 2vh;border-radius:1.2vh;background:#fff4d6;font-weight:500">No internet. The touchscreen works fine offline; connect only if you want updates and alerts. Starting the touchscreen in <b>${bootN+1}</b> s.</div>`:''}</div>
   <div class="ls">${nets.map((n,i)=>`<button data-i="${i}" class="${sel&&sel.ssid===n.ssid?'sel':''}"><span>${esc(n.ssid)}</span><small>${n.secured?'Locked · ':'Open · '}${bars(n.signal)}</small></button>`).join('')}</div>
   <div class="fm"><div class="nm">${sel?esc(sel.ssid):'Pick a Wi-Fi network on the left'}</div>
    ${secured?`<div class="pw"><div>${pw?esc(show?pw:'•'.repeat(pw.length)):'<span style="color:#8a99b3">Password</span>'}</div><button data-n="show">${show?'Hide':'Show'}</button></div>

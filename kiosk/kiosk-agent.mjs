@@ -25,7 +25,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, ren
   statSync, writeFileSync, appendFileSync, copyFileSync, linkSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { spawnSync, execFileSync } from 'node:child_process';
-import { networkInterfaces, tmpdir } from 'node:os';
+import { networkInterfaces, tmpdir, uptime } from 'node:os';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -361,7 +361,9 @@ const server = createServer(async (req, res) => {
     const p = url.pathname;
     if (p.startsWith('/api/')) {
       if (p === '/api/status') return send(res, 200, status());
-      if (p === '/api/net') return send(res, 200, { online: await online(), wired: wiredUp(), wifi: wifiConnected(), networks: wifiNetworks(), version: state.current, healthcheck: !!cfg.healthcheckUrl });
+      // bootPrompt: the PC started less than 10 minutes ago and the page hasn't offered Wi-Fi yet this boot.
+      const bootId = Math.round((Date.now() - uptime() * 1000) / 60000);
+      if (p === '/api/net') return send(res, 200, { bootPrompt: uptime() < 600 && state.promptedBoot !== bootId, online: await online(), wired: wiredUp(), wifi: wifiConnected(), networks: wifiNetworks(), version: state.current, healthcheck: !!cfg.healthcheckUrl });
       if (req.method !== 'POST') return send(res, 405, { error: 'POST only' });
       if (p === '/api/heartbeat') {
         let b = {};
@@ -371,6 +373,11 @@ const server = createServer(async (req, res) => {
         if (state.staged) maybeApply();
         const reload = page.reload; page.reload = false;
         return send(res, 200, { reload, version: state.current });
+      }
+      if (p === '/api/prompted') {
+        // within a minute either way, so a clock nudge doesn't bring the prompt back
+        if (Math.abs((state.promptedBoot || 0) - bootId) > 1) { state.promptedBoot = bootId; saveState(); }
+        return send(res, 200, { ok: true });
       }
       if (p === '/api/wifi') {
         let b = {};
