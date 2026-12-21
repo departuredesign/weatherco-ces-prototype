@@ -133,3 +133,11 @@ Art director's refresh of 7c, from Ben's note that the UI felt dated and his six
 - Fogged glass: five panes. Wiping or tapping clears the open one. In Weather in action, the share of ZIPs to hold is the share of the glass that stays fogged.
 - Descent (a fall from orbit to street level) was cut before build: the planet risked looking like stock 3D, and it is the heaviest on the NUC's graphics.
 - Not tested: frame rate on the NUC, and legibility on the real panel.
+
+## Dec 21: Prototype 7e, "Depth"
+
+- Ben passed on Skylight and Fogged glass. His direction: keep the structure, rework the nuances. Fewer cards and tabs, more dimension, more air, and more of the generative skies and moving weather. The two comps were removed from the branch.
+- Every section now sits on a living scene: clouds, snow, rain, sun or heat.
+- The tab pills became plain text with light under the active one. Choice tiles became a groove with a raised knob. Stat and agent cards became one sheet of frosted glass per screen.
+- Scores sit on raised dials with light underneath. Success stories are tall glass panels with a round photo window.
+- Not tested: frame rate on the NUC, and legibility on the real panel.
