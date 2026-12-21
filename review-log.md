@@ -141,3 +141,10 @@ Art director's refresh of 7c, from Ben's note that the UI felt dated and his six
 - The tab pills became plain text with light under the active one. Choice tiles became a groove with a raised knob. Stat and agent cards became one sheet of frosted glass per screen.
 - Scores sit on raised dials with light underneath. Success stories are tall glass panels with a round photo window.
 - Not tested: frame rate on the NUC, and legibility on the real panel.
+
+### 7e refinement (Dec 21, after Ben's review)
+Ben: "keep the dimensional elements less puffy/bubbly and more refined", with four references (thin machined rims with soft edge light, though with "too much shadow", and recessed dials).
+- Glass sheets: the wide pillowy rim is now one hairline edge and a fine machined step; corners 48 to 26px; light from the upper left, pale shadow to the lower right.
+- Dials: flat disc with a raised lip in a recessed channel, blue fills to the score, a marker sits at the value. The monthly dial has 30 marks, one per day.
+- Selectors, buttons, lenses and bullets: smaller and flatter, no halos.
+- Success stories: four capsules became one sheet, with the photos standing up out of its top edge.
