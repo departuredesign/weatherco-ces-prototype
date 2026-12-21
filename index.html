@@ -28,6 +28,24 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000616}
 #bar .sp{flex:1}
 #bar :focus-visible{outline:2px solid #33b1ff;outline-offset:1px}
 #vp{position:fixed;inset:56px 0 0 0;overflow:hidden}
+/* Hidden network screen (kiosk): 5 taps in the top-left corner */
+#net{position:fixed;inset:0;z-index:50;background:rgba(4,16,48,.72);display:none;place-items:center;font:400 1.9vh/1.3 var(--font-sans,system-ui);color:#0b2a5b;cursor:auto}
+#net.on{display:grid}#net *{box-sizing:border-box}
+#net .pn{width:82vw;max-width:1500px;height:84vh;background:#f7faff;border-radius:2vh;padding:3vh 3vh 2vh;display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto 1fr auto;gap:2vh 3vh}
+#net .hd{grid-column:1/-1;display:flex;align-items:center;gap:2vh}#net h2{margin:0;font:600 3.4vh/1 var(--font-sans,system-ui)}
+#net .st{font:500 2vh/1.2 var(--font-mono,monospace);padding:.8vh 1.4vh;border-radius:99px;background:#e1e8f5}#net .st.ok{background:#d6f5e3;color:#0b6b3a}#net .st.bad{background:#fde2e2;color:#8a1c1c}
+#net .sp{flex:1}#net button{font:500 2.2vh/1 var(--font-sans,system-ui);border:0;border-radius:1.2vh;padding:1.6vh 2.4vh;background:#e1e8f5;color:#0b2a5b;cursor:pointer;touch-action:manipulation}
+#net button:active{transform:scale(.97)}#net button.pri{background:#0f62fe;color:#fff}#net button[disabled]{opacity:.45}
+#net .ls{overflow:auto;display:flex;flex-direction:column;gap:1vh;padding-right:.5vh}
+#net .ls button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:2vh;background:#fff;border:2px solid #dbe4f3}
+#net .ls button.sel{border-color:#0f62fe;background:#eaf1ff}#net .ls small{font:500 1.7vh/1 var(--font-mono,monospace);color:#5a6b87;white-space:nowrap;margin-left:1vh}
+#net .fm{display:flex;flex-direction:column;gap:1.4vh;min-height:0}#net .nm{font:600 2.8vh/1.2 var(--font-sans,system-ui);min-height:3.4vh}
+#net .pw{display:flex;gap:1vh}#net .pw div{flex:1;background:#fff;border:2px solid #dbe4f3;border-radius:1.2vh;padding:1.6vh 2vh;font:500 2.6vh/1.2 var(--font-mono,monospace);min-height:6vh;word-break:break-all}
+#net .kb{display:flex;flex-direction:column;gap:.8vh}#net .kb div{display:flex;gap:.8vh;justify-content:center}
+#net .kb button{flex:1;max-width:7.5vh;height:7vh;padding:0;font:500 2.8vh/1 var(--font-sans,system-ui);background:#fff;border:1px solid #dbe4f3}
+#net .kb button.w{max-width:none;flex:2}#net .kb button.on{background:#0f62fe;color:#fff}
+#net .msg{min-height:2.6vh;font-weight:500}#net .msg.bad{color:#8a1c1c}#net .msg.ok{color:#0b6b3a}
+#net .ft{grid-column:1/-1;display:flex;gap:3vh;font:400 1.6vh/1.2 var(--font-mono,monospace);color:#5a6b87}
 /* Booth kiosk (?kiosk): no cursor, no selection, no pinch zoom, no bar */
 body.kiosk:not(.mouse),body.kiosk:not(.mouse) *{cursor:none!important}
 body.kiosk,body.kiosk *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1458,6 +1476,7 @@ addEventListener('hashchange',()=>fromHash(false));
    kiosk agent every 30 seconds. The agent uses the report to know the page is alive, and to
    swap in a new release only when nobody has touched the screen for a while. */
 const KIOSK=new URLSearchParams(location.search).has('kiosk');
+const NET={open:false,msg:['','']};
 if(KIOSK){
  document.documentElement.classList.add('kiosk');document.body.classList.add('kiosk','nobar');
  idleOn=true;$('#idle').checked=true;
@@ -1471,9 +1490,63 @@ if(KIOSK){
  addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[-=+0]$/.test(e.key))e.preventDefault()},true);
  const beat=()=>fetch('/api/heartbeat',{method:'POST',headers:{'content-type':'application/json'},
-   body:JSON.stringify({screen:S.screen,dir:S.dir,idleMs:Date.now()-lastTouch,film:!!S.film7})})
+   body:JSON.stringify({screen:NET.open?'network':S.screen,dir:S.dir,idleMs:Date.now()-lastTouch,film:!!S.film7})})
   .then(r=>r.ok?r.json():null).then(j=>{if(j&&j.reload)location.replace('/?kiosk')}).catch(()=>{});
  setInterval(beat,30000);setTimeout(beat,2000);
+
+ /* Hidden network screen for the install crew: 5 taps in the top-left corner within 3 seconds.
+    Lists Wi-Fi networks from the local agent, takes the password on an on-screen keyboard,
+    and connects. Idle reset and updates wait while it's open; it closes itself after 2 minutes. */
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+ const net=document.createElement('div');net.id='net';document.body.appendChild(net);
+ let taps=[],netT=null,sel=null,pw='',shift=false,sym=false,show=false,busy=false,nets=[];
+ addEventListener('pointerdown',e=>{
+  if(NET.open||e.clientX>120||e.clientY>120)return;
+  const t=Date.now();taps=taps.filter(x=>t-x<3000);taps.push(t);if(taps.length>=5){taps=[];openNet()}
+ },true);
+ const keepOpen=()=>{clearTimeout(netT);netT=setTimeout(closeNet,120000)};
+ function openNet(){NET.open=true;idleOn=false;clearTimeout(idleT);hideIdle();net.classList.add('on');sel=null;pw='';msg('','');drawNet();loadNet();keepOpen()}
+ function closeNet(){NET.open=false;clearTimeout(netT);net.classList.remove('on');idleOn=true;poke()}
+ const bars=s=>s>=70?'Strong':s>=40?'Good':'Weak';
+ let status={};
+ function loadNet(){
+  msg('Looking for networks…','');
+  fetch('/api/net').then(r=>r.json()).then(j=>{status=j;nets=j.networks||[];msg(nets.length?'':'No Wi-Fi networks found. Tap Refresh, or plug in an ethernet cable.','');drawNet()})
+   .catch(()=>{msg('The kiosk service is not answering. Restart the PC.','bad')});
+ }
+ function msg(t,k){NET.msg=[t,k];const m=net.querySelector('.msg');if(m){m.textContent=t;m.className='msg '+k}}
+ const KEYS={a:['1234567890','qwertyuiop','asdfghjkl','zxcvbnm'],s:['!@#$%^&*()','-_=+[]{};:',"'\",.<>/?\\|",'`~']};
+ function drawNet(){
+  const st=status.online?['ok','Online'+(status.wired?' · ethernet':status.wifi?' · Wi-Fi: '+esc(status.wifi):'')]:status.online===false?['bad','Offline']:['','Checking…'];
+  const rows=(sym?KEYS.s:KEYS.a).map(r=>`<div>${[...r].map(c=>{const k=shift&&!sym?c.toUpperCase():c;return `<button data-k="${esc(k)}">${esc(k)}</button>`}).join('')}</div>`).join('');
+  const secured=!sel||sel.secured;
+  net.innerHTML=`<div class="pn"><div class="hd"><h2>Network</h2><span class="st ${st[0]}">${st[1]}</span><span class="sp"></span><button data-n="refresh">Refresh</button><button data-n="close">Close</button></div>
+  <div class="ls">${nets.map((n,i)=>`<button data-i="${i}" class="${sel&&sel.ssid===n.ssid?'sel':''}"><span>${esc(n.ssid)}</span><small>${n.secured?'Locked · ':'Open · '}${bars(n.signal)}</small></button>`).join('')}</div>
+  <div class="fm"><div class="nm">${sel?esc(sel.ssid):'Pick a Wi-Fi network on the left'}</div>
+   ${secured?`<div class="pw"><div>${pw?esc(show?pw:'•'.repeat(pw.length)):'<span style="color:#8a99b3">Password</span>'}</div><button data-n="show">${show?'Hide':'Show'}</button></div>
+   <div class="kb">${rows}<div><button class="w ${shift?'on':''}" data-n="shift">Shift</button><button class="w ${sym?'on':''}" data-n="sym">${sym?'abc':'#+='}</button><button class="w" data-k=" " style="flex:4">space</button><button class="w" data-n="back">Delete</button></div></div>`:'<p>This network has no password.</p>'}
+   <div style="display:flex;gap:1.4vh;align-items:center"><button class="pri" data-n="go" ${!sel||busy?'disabled':''}>${busy?'Connecting…':'Connect'}</button><span class="msg ${NET.msg[1]}">${esc(NET.msg[0])}</span></div></div>
+  <div class="ft"><span>Plugging in an ethernet cable also works, with no setup.</span><span class="sp"></span><span>Release ${esc(status.version||'?')}</span><span>Uptime alerts ${status.healthcheck?'on':'off'}</span></div></div>`;
+ }
+ net.addEventListener('click',e=>{
+  keepOpen();const b=e.target.closest('button');if(!b||busy)return;
+  if(b.dataset.i!=null){sel=nets[+b.dataset.i];pw='';msg('','');return drawNet()}
+  if(b.dataset.k!=null){if(pw.length<63)pw+=b.dataset.k;if(shift){shift=false}return drawNet()}
+  const n=b.dataset.n;
+  if(n==='close')return closeNet();
+  if(n==='refresh'){status={};drawNet();return loadNet()}
+  if(n==='back')pw=pw.slice(0,-1);
+  if(n==='shift')shift=!shift;
+  if(n==='sym')sym=!sym;
+  if(n==='show')show=!show;
+  if(n==='go'&&sel){busy=true;msg('Connecting to '+sel.ssid+'… this can take 30 seconds.','');drawNet();
+   fetch('/api/wifi',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ssid:sel.ssid,password:pw,auth:sel.auth})})
+    .then(r=>r.json()).then(j=>{busy=false;msg(j.online?'Connected. This screen will close in a moment.':(j.error||'Could not connect.'),j.online?'ok':'bad');
+      status={...status,online:!!j.online,wifi:j.ok?j.ssid:status.wifi};drawNet();if(j.online)setTimeout(closeNet,4000)})
+    .catch(()=>{busy=false;msg('The kiosk service is not answering. Restart the PC.','bad');drawNet()});
+   return}
+  drawNet();
+ });
 }
 fit();if(!fromHash(true))go('attract');
 }
