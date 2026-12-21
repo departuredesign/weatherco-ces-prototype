@@ -79,8 +79,28 @@ Get-Content C:\Kiosk\logs\agent-*.log -Tail 50           # agent log (browser.lo
 Restart-Computer -Force
 ```
 
-`C:\Kiosk\config.json` holds the settings (update URL, timings, Healthchecks URL). After changing it:
-`Stop-ScheduledTask 'TWC Kiosk Agent'; Start-ScheduledTask 'TWC Kiosk Agent'`.
+## Settings
+
+Most settings travel with the release, so they change without touching the NUC: edit `kiosk/settings.json`,
+merge, and the NUC applies it the next time it reads `release.json` (within `checkMinutes`), even while updates are
+held. Allowed keys: `healthcheckUrl`, `autoUpdate`, `checkMinutes`, `idleSeconds` (untouched time before a swap),
+`pingSeconds`, `staleSeconds`, `keep`. `/api/status` lists which ones came from the release.
+
+The repo is public and `release.json` is served publicly, so the Healthchecks ping URL is visible. The worst anyone can
+do with it is send fake pings; if that ever matters, make a new check and change the URL here.
+
+`C:\Kiosk\config.json` holds the machine-only settings (`root`, `port`, `updateUrl`) and defaults. A release setting
+wins over the same key there. After editing it, restart the agent: `Get-Process node | Stop-Process -Force`
+(`run-agent.ps1` starts it again in 3 seconds).
+
+## The agent updates itself
+
+Each release carries `kiosk/kiosk-agent.mjs`. When a release with a different agent is swapped in, the agent checks the
+new file parses, copies it over `C:\Kiosk\bin\kiosk-agent.mjs` (keeping `.prev`) and exits; `run-agent.ps1` starts the
+new one 3 seconds later. Agents from before Dec 21 can't do this: replace one by hand once with
+`Invoke-WebRequest https://raw.githubusercontent.com/departuredesign/weatherco-ces-prototype/main/kiosk/kiosk-agent.mjs -OutFile C:\Kiosk\bin\kiosk-agent.mjs; Get-Process node | Stop-Process -Force`.
+
+Not yet covered remotely: `run-agent.ps1`, `start-kiosk.ps1` and the Windows settings from `install.ps1`.
 
 ## Show days and after
 

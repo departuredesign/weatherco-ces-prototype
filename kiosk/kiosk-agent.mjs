@@ -24,6 +24,7 @@ import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync,
   statSync, writeFileSync, appendFileSync, copyFileSync, linkSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { spawnSync } from 'node:child_process';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,7 +42,14 @@ const DEFAULTS = {
   pingSeconds: 60,
   staleSeconds: 90,                  // no heartbeat for this long = page is not alive
 };
-const cfg = { ...DEFAULTS, ...(existsSync(CONFIG_PATH) ? JSON.parse(readFileSync(CONFIG_PATH, 'utf8')) : {}) };
+const local = existsSync(CONFIG_PATH) ? JSON.parse(readFileSync(CONFIG_PATH, 'utf8')) : {};
+// Settings that may also come from the release (kiosk/settings.json in the repo, published inside
+// release.json). They're read every time release.json is fetched, before the release is applied,
+// so holding updates or adding the uptime URL works without touching the machine.
+// root, port and updateUrl are local only: a bad value there could cut the NUC off.
+const REMOTE_KEYS = { healthcheckUrl: 'string', autoUpdate: 'boolean', checkMinutes: 'number', idleSeconds: 'number',
+  pingSeconds: 'number', staleSeconds: 'number', keep: 'number' };
+const cfg = { ...DEFAULTS, ...local };
 const REL_DIR = join(cfg.root, 'releases');
 const LOG_DIR = join(cfg.root, 'logs');
 const STATE_PATH = join(cfg.root, 'state.json');
@@ -68,6 +76,7 @@ function readState() {
   try { return JSON.parse(readFileSync(STATE_PATH, 'utf8')); } catch { return {}; }
 }
 let state = { autoUpdate: cfg.autoUpdate, ...readState() };
+Object.assign(cfg, state.remoteSettings || {});
 function saveState() {
   const tmp = STATE_PATH + '.tmp';
   writeFileSync(tmp, JSON.stringify(state, null, 1));
@@ -130,6 +139,7 @@ function activate(version, why) {
   page.reload = true;
   log(`now showing ${version} (${why}); previous ${state.previous}`);
   prune();
+  selfUpdate();
 }
 
 function prune() {
@@ -161,6 +171,7 @@ async function checkForUpdate(why = 'timer') {
   try {
     const m = checkManifest(await get('release.json', true));
     remoteVersion = m.version;
+    applyRemoteSettings(m.settings);
     lastCheck = new Date().toISOString();
     lastError = null;
     if (m.version === state.skip) {
@@ -177,6 +188,47 @@ async function checkForUpdate(why = 'timer') {
   } finally { checking = false; }
   maybeApply();
 }
+function applyRemoteSettings(raw) {
+  const next = {};
+  for (const [k, t] of Object.entries(REMOTE_KEYS)) {
+    const v = raw && raw[k];
+    if (typeof v !== t) continue;
+    if (t === 'number' && !(v > 0 && v < 100000)) continue;
+    if (k === 'healthcheckUrl' && v && !/^https:\/\/[^\s]+$/.test(v)) continue;
+    next[k] = v;
+  }
+  const prev = state.remoteSettings || {};
+  if (JSON.stringify(prev) === JSON.stringify(next)) return;
+  // Only a change in the release's autoUpdate overrides a hold set by hand over SSH.
+  if ('autoUpdate' in next && next.autoUpdate !== prev.autoUpdate) state.autoUpdate = next.autoUpdate;
+  for (const k of Object.keys(REMOTE_KEYS)) cfg[k] = k in next ? next[k] : (k in local ? local[k] : DEFAULTS[k]);
+  state.remoteSettings = next;
+  saveState();
+  log(`settings from the release: ${JSON.stringify({ ...next, healthcheckUrl: next.healthcheckUrl ? 'set' : '' })}`);
+}
+
+// ---------- the agent updates itself ----------
+// A release carries kiosk/kiosk-agent.mjs. When the release that is now showing has a different
+// agent than the one running, check that it parses, copy it over this file (keeping .prev),
+// and exit: run-agent.ps1 starts the new one 3 seconds later.
+function selfUpdate() {
+  if (!state.current) return;
+  const next = join(relPath(state.current), 'kiosk', 'kiosk-agent.mjs');
+  const me = fileURLToPath(import.meta.url);
+  if (!existsSync(next) || resolve(next) === resolve(me)) return;
+  const a = readFileSync(next), b = readFileSync(me);
+  if (sha256(a) === sha256(b)) return;
+  const ok = spawnSync(process.execPath, ['--check', next], { encoding: 'utf8' });
+  if (ok.status !== 0) { log(`new agent in ${state.current} failed its syntax check, keeping this one`); return; }
+  try {
+    writeFileSync(me + '.prev', b);
+    writeFileSync(me + '.tmp', a);
+    renameSync(me + '.tmp', me);
+  } catch (e) { log(`agent self-update failed: ${e.message}`); return; }
+  log(`agent updated from release ${state.current}, restarting`);
+  setTimeout(() => process.exit(0), 500);
+}
+
 function pageIdle() {
   const alive = Date.now() - page.lastBeat < cfg.staleSeconds * 1000;
   if (!alive) return true; // nobody can be using a page that isn't running
@@ -197,6 +249,7 @@ const status = () => ({
   remote: remoteVersion, autoUpdate: !!state.autoUpdate,
   page: { lastBeatSecondsAgo: page.lastBeat ? Math.round((Date.now() - page.lastBeat) / 1000) : null,
     screen: page.screen, idleSeconds: Math.round(page.idleMs / 1000), film: page.film },
+  healthcheck: cfg.healthcheckUrl ? 'set' : 'off', settingsFromRelease: Object.keys(state.remoteSettings || {}),
   lastCheck, lastError, agentUptimeMinutes: Math.round((Date.now() - startedAt) / 60000),
   releasesOnDisk: readdirSync(REL_DIR).filter(n => !n.endsWith('.partial')),
 });
@@ -315,9 +368,12 @@ if (cmd === 'seed') {
   server.on('error', e => { log(`server error: ${e.message}`); process.exit(1); });
   pruneLogs();
   setTimeout(() => checkForUpdate('start'), 5000);
-  setInterval(() => checkForUpdate(), cfg.checkMinutes * 60000);
+  // Timers re-read cfg each round, so settings from a release take effect without a restart.
+  const every = (fn, ms) => { const tick = () => { fn(); setTimeout(tick, ms()); }; setTimeout(tick, ms()); };
+  every(() => checkForUpdate(), () => cfg.checkMinutes * 60000);
   setInterval(maybeApply, 15000);
-  setInterval(ping, cfg.pingSeconds * 1000);
+  every(ping, () => cfg.pingSeconds * 1000);
+  selfUpdate();
   setInterval(pruneLogs, 6 * 3600000);
   // First install with no internet and no seed: keep serving the "Starting up" page and retrying.
 }
