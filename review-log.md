@@ -114,3 +114,14 @@ Light restyle of 7b. Round 1 used the booth's drop and cloud shapes; Ben cut the
   - Wired for Weather: Enduring is re-cropped (50% 72%) to show her face. Cocooning uses a FLORA-generated heat-wave street (assets/site/sky-gen-heat.jpg, Gemini Nano Banana 3, Dec 18). TWC's AI imagery policy is still open.
   - [NEED] TWCo x TWCh logo lockup artwork for the upper left.
 - Dec 18: GTM sizzle swapped for TWC's subtitled cut (TWCo_GTM Sizzle_FINAL_083126_Subtitles.mp4, same 95.8s). Re-encoded to 1080p H.264, about 3.6 Mbps (41 MB), same path assets/site/twc-gtm-sizzle.mp4. Subtitles are burned in, so it still plays muted.
+
+## Prototype 7d, Clear glass (added Dec 21)
+Art director's refresh of 7c, from Ben's note that the UI felt dated and his six references (ces-content/7c-refine/ref). Idea: the forecast as an instrument. Thin figures and fine ticks on clear glass, with real weather behind it. Copy, numbers, sources, photos, films and logos are the same as 7c and read the same CMS fields.
+- Ground, rims and the royal "chosen" tile are matched to the booth (sky and aqua gradients, white walls, royal cabinets). No cloud or drop graphics.
+- Only figures that run 0 to 100 get a scale: 43%, 90% and the Weather Agent index scores. ROI, lifts, ranks and years don't.
+- The format tag on the phone, the mindset pill and the word "Pause" are gone; each repeated something already on screen. "Pause" is now an icon.
+- Agent steps, ask and facts keep the 7c wording. The agent's top market is now a half gauge; the other two are tick rails.
+- "All stories" is back. In 7c the story photo covers it.
+- Grill Mates and Chloraseptic creative show at their own shape instead of being cropped or boxed.
+- Ground and lens stills in assets/site/7d/ are blurred from the Who we are skies. If a sky photo changes, re-bake them.
+- To check at the booth: 300-weight figures at 10 ft, and the Wired for Weather tile animation on the NUC.

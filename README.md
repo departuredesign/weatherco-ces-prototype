@@ -14,3 +14,4 @@ Static site. Vercel framework preset: Other. The build step (`npm run build`) on
 - Dec 18: TWC feedback round applied to 7/7b/7c (see review-log.md).
 - Dec 18: Prototype 7/7b/7c copy, stats and images now come from Sanity at build time (Studio: https://twc-ces-touchscreen.sanity.studio/). See docs/cms.md.
 - Dec 18: Only Prototype 7c is shown. Old links to other prototypes open the matching 7c screen. Add `?all` to the URL to see every prototype again.
+- Prototype 7d, Clear glass (Dec 21): the art director's refresh of 7c from Ben's six references. Same content, tabs and CMS fields. Hidden until approved: add `?7d` to the URL, or press D to flip between 7c and 7d on the same screen (temporary, remove before the show). To put it live, change the default in `SHOWN` to `d7d`.
