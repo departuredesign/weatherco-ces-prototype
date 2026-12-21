@@ -725,12 +725,12 @@ button.ph{cursor:pointer}
 .d7e button:active{transform:none}
 .d7e .hdr7e{position:absolute;left:0;top:0;width:1920px;height:136px;z-index:4}
 .d7e .hdr7e .home{position:absolute;left:96px;top:24px;height:88px;display:flex;align-items:center}.d7e .hdr7e .home img{height:80px;display:block}
-.d7e .nav7e{position:absolute;right:72px;top:0;height:136px;display:flex}
+.d7e .nav7e{position:absolute;right:64px;top:0;height:136px;display:flex}
 .d7e .nav7e button{height:136px;padding:0 32px;font-size:27px;font-weight:400;color:var(--navy);transition:color .3s}
 .d7e .nav7e button[aria-current]{font-weight:600;color:var(--royal)}
 /* the light under the section you are in: it lives on the bottom edge of the glass */
-.d7e .lit{position:absolute;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(51,177,255,0),#33B1FF 22%,#0F62FE 50%,#33B1FF 78%,rgba(51,177,255,0));pointer-events:none}
-.d7e .lit::before{content:none}
+.d7e .lit{position:absolute;top:100px;width:12px;height:12px;border-radius:50%;background:linear-gradient(140deg,#d8eeff 4%,#fff 60%);box-shadow:0 0 0 1.5px #0F62FE,-2px -3px 9px 0 rgba(51,177,255,.75);pointer-events:none}
+
 /* raised knob: white face, light escaping underneath */
 .d7e .knob{position:absolute;border-radius:50%;background:linear-gradient(140deg,#d8eeff 4%,#f6fbff 48%,#fff 80%);box-shadow:inset 0 0 0 1px #fff,0 0 0 1.5px #0F62FE,-3px -4px 12px 0 rgba(51,177,255,.75),4px 6px 10px -3px rgba(0,30,90,.18);pointer-events:none}
 .d7e .groove{position:absolute;background:rgba(0,45,120,.22)}
@@ -1672,7 +1672,7 @@ vec3 pic(sampler2D S,sampler2D F,vec2 Z,vec4 B,vec4 V,vec4 W,vec2 p,float g){
   else c=g>.5?texture(F,u).rgb:texture(S,u).rgb;
   c=wx(c,p,V.w,g>.5?.25:1.);
   vec3 w=vec3(.957,.978,1.);
-  float v=max(max(W.x*(W.x>.5?smoothstep(520.,300.,p.y):smoothstep(470.,120.,p.y)),W.y*smoothstep(1250.,60.,p.x)),max(W.z*smoothstep(560.,1010.,p.y),W.w));
+  float v=max(max(W.x*(W.x>.9?smoothstep(520.,300.,p.y):W.x>.6?smoothstep(290.,50.,p.y):smoothstep(470.,120.,p.y)),W.y*smoothstep(1250.,60.,p.x)),max(W.z*smoothstep(560.,1010.,p.y),W.w));
   return mix(c,w,v);
 }
 vec3 sc(vec2 p,float g){
@@ -1736,21 +1736,20 @@ void main(){
 })();
 /* Scenes. v: focus x, focus y, cloud drift, weather. w: white veil from the top, left, bottom, overall */
 const SC7E={
- users:{img:'sky-gen-cumulus.jpg',v:[.5,.25,1,0],w:[.15,.34,.62,.04]},
- usage:{img:'photo-storm-shelf.jpg',v:[.5,.12,1,2],w:[.1,.74,.96,.30]},
- results:{img:'sky-gen-clearing.jpg',v:[.5,.2,1,0],w:[.1,0,.4,.1]},reel:{img:'sky-gen-cumulus.jpg',v:[.5,.6,1,0],w:[0,0,.5,.12]},
- on:{img:'sky-gen-shower.jpg',v:[.5,.1,1,0],w:[.1,.5,.5,.05]},off:{img:'sky-gen-clearing.jpg',v:[.5,.2,1,1],w:[.1,.5,.45,.1]},data:{img:'sky-gen-cumulus.jpg',v:[.5,.3,1,0],w:[.1,.55,.45,.08]},
+ users:{img:'sky-gen-cumulus.jpg',v:[.5,.25,1,0],w:[.46,.34,.62,.04]},
+ usage:{img:'photo-storm-shelf.jpg',v:[.5,.12,1,2],w:[.46,.74,.96,.30]},
+ results:{img:'sky-gen-clearing.jpg',v:[.5,.2,1,0],w:[.46,0,.4,.1]},reel:{img:'sky-gen-cumulus.jpg',v:[.5,.6,1,0],w:[.46,0,.5,.12]},
+ on:{img:'sky-gen-shower.jpg',v:[.5,.1,1,0],w:[.46,.5,.5,.05]},off:{img:'sky-gen-clearing.jpg',v:[.5,.2,1,1],w:[.46,.5,.45,.1]},data:{img:'sky-gen-cumulus.jpg',v:[.5,.3,1,0],w:[.46,.55,.45,.08]},
  creating:{v:[.5,.245,0,1],w:[.97,0,.1,0]},relishing:{v:[.5,.5,0,2],w:[.95,0,.1,0]},enduring:{v:[.5,.69,0,3],w:[.97,0,.1,0]},cocooning:{v:[.5,.55,0,4],w:[.95,0,.1,0]},
- auto:{img:'sky-gen-clearing.jpg',v:[.5,.2,1,3],w:[.1,.55,.45,.12]},stream:{img:'photo-storm-shelf.jpg',v:[.6,.05,1,2],w:[.2,.8,.85,.30]},cpg:{img:'sky-gen-cumulus.jpg',v:[.5,.2,1,1],w:[.1,.55,.45,.05]},pharma:{img:'sky-gen-shower.jpg',v:[.5,.1,1,2],w:[.1,.5,.5,.12]},
- success:{img:'sky-gen-cumulus.jpg',v:[.5,.3,1,0],w:[.2,.2,.45,.05]}};
-const HEAD7E=[-60,-60,2040,196,2,.5];
+ auto:{img:'sky-gen-clearing.jpg',v:[.5,.2,1,3],w:[.46,.55,.45,.12]},stream:{img:'photo-storm-shelf.jpg',v:[.6,.05,1,2],w:[.46,.8,.85,.30]},cpg:{img:'sky-gen-cumulus.jpg',v:[.5,.2,1,1],w:[.46,.55,.45,.05]},pharma:{img:'sky-gen-shower.jpg',v:[.5,.1,1,2],w:[.46,.5,.5,.12]},
+ success:{img:'sky-gen-cumulus.jpg',v:[.5,.3,1,0],w:[.46,.2,.45,.05]}};
 const scene7e=()=>{const k=S.screen;
- if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?[HEAD7E,[96,500,1180,384,26,.36]]:s==='usage'?[HEAD7E,[1148,272,600,600,300,.42]]:s==='results'?[HEAD7E,[96,356,1728,556,26,.5]]:[HEAD7E]]}
- if(k==='work')return S.wk==='on'?[SC7E.on,[HEAD7E,[856,372,968,560,26,.42]]]:S.wk==='off'?[SC7E.off,[HEAD7E,[840,332,984,448,26,.46]]]:[SC7E.data,[HEAD7E,[912,332,912,664,26,.62]]];
- if(k==='wired'){const m=S.mind7;return [{...(SC7E[m]||SC7E.creating),img:MINDIMG7[m][0]},[HEAD7E,[96,676,1728,328,26,.68]]]}
- if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[HEAD7E,[784,196,1040,808,26,.52]]];
- if(k==='success')return [SC7E.success,[HEAD7E,[96,452,1728,556,26,.5]]];
- return [{img:CASEIMG[S.caseId][0],v:[.5,.5,0,0],w:[0,0,0,0],box:[0,136,1190,944]},[HEAD7E,[1000,136,1000,1010,2,.70]]]};
+ if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?[[96,500,1180,384,26,.36]]:s==='usage'?[[1148,272,600,600,300,.42]]:s==='results'?[[96,356,1728,556,26,.5]]:[]]}
+ if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.42]]]:S.wk==='off'?[SC7E.off,[[840,332,984,448,26,.46]]]:[SC7E.data,[[912,332,912,664,26,.62]]];
+ if(k==='wired'){const m=S.mind7;return [{...(SC7E[m]||SC7E.creating),img:MINDIMG7[m][0]},[[96,676,1728,328,26,.68]]]}
+ if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[[784,196,1040,808,26,.52]]];
+ if(k==='success')return [SC7E.success,[[96,452,1728,556,26,.5]]];
+ return [{img:CASEIMG[S.caseId][0],v:[.5,.5,0,0],w:[.8,0,0,0],box:[0,0,1190,1080]},[[1034,-60,1000,1200,2,.70]]]};
 const N7e=(v,u,sz,st='')=>`<span class="n" style="font-size:${sz}px;${st}">${v}${u?`<u>${u}</u>`:''}</span>`;
 /* Machined dial: a flat disc with a raised lip, set in a recessed channel. Blue fills the channel to the score and a small marker sits at the value.
    ticks: how many scale marks to cut around it (0 for none) */
@@ -1777,7 +1776,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
   const ov=stage.querySelector('#idleov');if(ov)ov.remove();
   const was={},txt={};host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob');was[e.dataset.knob]=[k.offsetLeft,k.offsetTop]});host.querySelectorAll('[data-k]').forEach(e=>txt[e.dataset.k]=e.innerHTML);
   const arcs=[...host.querySelectorAll('.arc')].map(a=>a.getAttribute('stroke-dashoffset')),thm=[...host.querySelectorAll('.thm')].map(a=>+a.dataset.p),nums=[...host.querySelectorAll('.ln7')].map(b=>b.getAttribute('aria-pressed'));
-  const lit=stage.querySelector('.lit');stage.querySelectorAll('.nav7e button').forEach(b=>{if(b.dataset.go===cur){b.setAttribute('aria-current','page');const l=b.offsetLeft+16,w=b.offsetWidth-32,o=lit.offsetLeft,ow=lit.offsetWidth;lit.style.left=l+'px';lit.style.width=w+'px';if(ow&&(o!==l)&&!RM)lit.animate([{left:o+'px',width:ow+'px'},{left:l+'px',width:w+'px'}],{duration:700,easing:'cubic-bezier(.4,.14,.2,1)'})}else b.removeAttribute('aria-current')});
+  const lit=stage.querySelector('.lit');stage.querySelectorAll('.nav7e button').forEach(b=>{if(b.dataset.go===cur){b.setAttribute('aria-current','page');const l=b.offsetLeft+b.offsetWidth/2-6,o=parseFloat(lit.style.left);lit.style.left=l+'px';if(o>=0&&o!==l&&!RM)lit.animate([{left:o+'px'},{left:l+'px'}],{duration:700,easing:'cubic-bezier(.4,.14,.2,1)'})}else b.removeAttribute('aria-current')});
   host.className='scr'+(isNew?' new':'');host.innerHTML=this.r[S.screen]();
   if(S.screen!=='attract')SKY7E.set(...scene7e());if(RM)return;
   host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob'),f=was[e.dataset.knob];if(f&&(f[0]!==k.offsetLeft||f[1]!==k.offsetTop))k.animate([{left:f[0]+'px',top:f[1]+'px'},{left:k.offsetLeft+'px',top:k.offsetTop+'px'}],{duration:480,easing:'cubic-bezier(.3,.9,.3,1)'})});

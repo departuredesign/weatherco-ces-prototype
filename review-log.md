@@ -148,3 +148,4 @@ Ben: "keep the dimensional elements less puffy/bubbly and more refined", with fo
 - Dials: flat disc with a raised lip in a recessed channel, blue fills to the score, a marker sits at the value. The monthly dial has 30 marks, one per day.
 - Selectors, buttons, lenses and bullets: smaller and flatter, no halos.
 - Success stories: four capsules became one sheet, with the photos standing up out of its top edge.
+- Menu: the light band is gone. The logo and menu sit in the sky, which brightens softly behind them, and the active item carries the same small marker as the selectors. On a story, the photo and the glass now run the full height.
