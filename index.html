@@ -725,11 +725,13 @@ button.ph{cursor:pointer}
 .d7e button:active{transform:none}
 .d7e .hdr7e{position:absolute;left:0;top:0;width:1920px;height:136px;z-index:4}
 .d7e .hdr7e .home{position:absolute;left:96px;top:24px;height:88px;display:flex;align-items:center}.d7e .hdr7e .home img{height:80px;display:block}
-.d7e .nav7e{position:absolute;left:556px;top:28px;height:80px;display:grid;grid-template-columns:196px 294px 270px 264px 240px}
+.d7e .nav7e{position:absolute;left:560px;top:28px;height:80px;display:grid;grid-template-columns:194px 292px 268px 262px 240px}
 .d7e .nav7e button{position:relative;z-index:1;height:80px;padding:0;text-align:center;white-space:nowrap;font-size:27px;font-weight:400;color:var(--navy);transition:color .3s}
 .d7e .nav7e button[aria-current]{font-weight:600;color:var(--royal)}
 /* the light under the section you are in: it lives on the bottom edge of the glass */
-.d7e .lit{position:absolute;top:0;height:80px;border-radius:40px;background:linear-gradient(180deg,#fff,#f4f8fd);box-shadow:0 5px 14px -4px rgba(0,30,90,.20);pointer-events:none}
+/* the active tab is a key pressed into the bar: a lip that is shaded at the top and lit at the bottom, around a slightly darker face */
+.d7e .lit{position:absolute;top:4px;height:72px;border-radius:36px;background:linear-gradient(180deg,#b3c7e2 0%,#d3dfee 34%,#edf3fa 70%,#fafcff 100%);box-shadow:0 0 0 1px rgba(0,40,110,.13),0 4px 9px -2px rgba(0,30,90,.20),0 -5px 12px -4px rgba(110,165,235,.30);pointer-events:none}
+.d7e .lit::before{content:"";position:absolute;inset:6px;border-radius:30px;background:linear-gradient(180deg,#e3ecf7,#d3e0f0);box-shadow:0 -1px 0 rgba(255,255,255,.75),0 0 3px rgba(0,40,110,.07)}
 
 /* raised knob: white face, light escaping underneath */
 .d7e .knob{position:absolute;border-radius:50%;background:linear-gradient(180deg,#fff 0%,#fbfdff 45%,#e6eff9 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px #0F62FE,0 5px 9px -2px rgba(0,30,90,.24);pointer-events:none}
@@ -1685,23 +1687,23 @@ void main(){
   vec2 p=vec2(gl_FragCoord.x,1080.*uK-gl_FragCoord.y)/uK;
   // one light for the whole scene: the sun where there is one, otherwise high on the left
   vec2 lp=mix(lamp(aV.w),lamp(bV.w),uMix);
-  int hit=-1;float hd=1e4,sh=0.;
+  int hit=-1;float hd=1e4,sh=0.,ns=0.;
   for(int i=0;i<${N};i++){if(uQ[i].y<.01)continue;float d=rb(p,uP[i],uQ[i].x);if(d<1.&&!(hit>=0&&uQ[hit].w>.5)){hit=i;hd=d;}
-    if(uQ[i].w>.5)continue;
+    // the menu bar floats over everything, so its soft shadow falls on other sheets too
+    if(uQ[i].w>.5){ns=uQ[i].y*.17*smoothstep(34.,-22.,rb(p-vec2(0.,17.),uP[i],uQ[i].x))*step(0.,d);continue;}
     vec2 aw=normalize(uP[i].xy+uP[i].zw*.5-lp);float s=rb(p-aw*20.,uP[i],uQ[i].x);sh=max(sh,uQ[i].y*.13*smoothstep(38.,-14.,s)*step(0.,d));}
   vec3 c;
-  if(hit<0||hd>-1.){c=sc(p,0.);c*=mix(vec3(1.),vec3(.40,.54,.80),sh);}
+  if(hit<0||hd>-1.){c=sc(p,0.);c*=mix(vec3(1.),vec3(.40,.54,.80),max(sh,ns));}
   if(hit>=0){vec4 P=uP[hit],Q=uQ[hit];vec2 e=vec2(1.5,0.);
     vec2 n=vec2(rb(p+e.xy,P,Q.x)-rb(p-e.xy,P,Q.x),rb(p+e.yx,P,Q.x)-rb(p-e.yx,P,Q.x))/3.;
     float rim=exp(min(hd,0.)/6.);
     vec3 g=sc(p-n*rim*rim*18.,1.);
     if(Q.w>.5){
-      // a track cut into the surface: darker, shaded by the lip nearest the lamp, with light caught on the far lip
-      vec2 aw=normalize(P.xy+P.zw*.5-lp);float li=dot(n,-aw);
-      g=mix(sc(p,1.),vec3(.93,.96,1.),Q.z)*vec3(.74,.81,.90);
-      float in1=smoothstep(-34.,10.,rb(p-aw*9.,P,Q.x));g*=1.-.20*in1*in1;
-      g=mix(g,vec3(1.),exp(hd/1.6)*.55*smoothstep(0.,1.,-li));
-      o=vec4(mix(c,g,smoothstep(1.,-1.,hd)*Q.y)+(h(gl_FragCoord.xy)-.5)*.008,1.);if(hd<=-1.)o.rgb=g;return;
+      // the menu bar: a pale raised pill, a bright line along its top edge, a fainter one below
+      g=mix(sc(p,1.),vec3(.965,.978,.995),Q.z)*(1.-.035*smoothstep(P.y,P.y+P.w,p.y));
+      g=mix(g,vec3(1.),exp(min(hd,0.)/1.8)*(.40+.60*max(-n.y,0.)));
+      if(hd>-1.)g=mix(c,g,smoothstep(1.,-1.,hd)*Q.y);
+      o=vec4(g+(h(gl_FragCoord.xy)-.5)*.008,1.);return;
     }
     // frosted face: the scene's own color, lifted
     g=mix(g,vec3(.975,.988,1.),Q.z);
@@ -1724,6 +1726,7 @@ void main(){
     g=mix(g,vec3(.86,.95,1.),exp(min(hd,0.)/13.)*.22*max(-li,0.));
     c=mix(hit>=0&&hd>-1.?c:g,g,smoothstep(1.,-1.,hd)*Q.y);
     if(Q.y<.999&&hd<=-1.)c=mix(sc(p,0.),g,Q.y);
+    c*=mix(vec3(1.),vec3(.40,.54,.80),ns);
   }
   o=vec4(c+(h(gl_FragCoord.xy)-.5)*.008,1.);
 }`;
@@ -1763,8 +1766,8 @@ const SC7E={
  creating:{v:[.5,.245,0,1],w:[.97,0,.1,0]},relishing:{v:[.5,.5,0,2],w:[.95,0,.1,0]},enduring:{v:[.5,.69,0,3],w:[.97,0,.1,0]},cocooning:{v:[.5,.55,0,4],w:[.95,0,.1,0]},
  auto:{img:'sky-gen-clearing.jpg',v:[.5,.2,1,3],w:[.46,.55,.45,.12]},stream:{img:'photo-storm-shelf.jpg',v:[.6,.05,1,2],w:[.46,.8,.85,.30]},cpg:{img:'sky-gen-cumulus.jpg',v:[.5,.2,1,1],w:[.46,.55,.45,.05]},pharma:{img:'sky-gen-shower.jpg',v:[.5,.1,1,2],w:[.46,.5,.5,.12]},
  success:{img:'sky-gen-cumulus.jpg',v:[.5,.3,1,0],w:[.46,.2,.45,.05]}};
-/* The menu's track, cut into every scene. The last value marks it as inset; it lines up with .nav7e */
-const NAV7E=[552,24,1272,88,44,.54,1];
+/* The menu bar, raised over every scene. The last value marks it as the menu; it lines up with .nav7e */
+const NAV7E=[552,24,1272,88,44,.80,1];
 const scene7e=()=>{const [s,p]=panes7e();return [s,[NAV7E,...p]]};
 const panes7e=()=>{const k=S.screen;
  if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?[[96,500,1180,384,26,.36]]:s==='usage'?[[1148,272,600,600,300,.42]]:s==='results'?[[96,356,1728,556,26,.5]]:[]]}

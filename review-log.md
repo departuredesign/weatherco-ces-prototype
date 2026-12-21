@@ -153,3 +153,4 @@ Ben: "keep the dimensional elements less puffy/bubbly and more refined", with fo
 - Menu, second pass (Ben): the five tabs sit in a darker track cut into the scene, and the active one is a light key that slides between them. The logo stays outside it.
 - Skies (Ben: "focus more on changes in the sky for now instead of precipitation"): rain, snow and the floating sun specks are gone. Overcast scenes get cloud shadow with light breaking through, cold scenes get drifting haze, sunny ones moving rays, hot ones shimmer. Every sky slowly warms and cools.
 - Menu and glass, third pass (Ben): the track is a pill with a wide, soft inner shadow. The glass edge fades smoothly inward, with no bevel line.
+- Menu, fourth pass (Ben sent a reference): a raised pale pill floats over the scene and the active tab is a key pressed into it, shaded at the top of its lip and lit at the bottom. Text labels stay; no weather icons.
