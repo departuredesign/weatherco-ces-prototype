@@ -797,6 +797,13 @@ button.ph{cursor:pointer}
 .d7e .pan7 .cl .lb{display:block;font-size:31px;line-height:40px;color:var(--navy);margin-top:36px;max-width:430px;text-wrap:balance}.d7e .pan7 .cl .so{display:block;margin-top:8px}
 .d7e .pan7[aria-pressed=true] .pk{opacity:0;transition:opacity .2s}
 .d7e .pan7[aria-pressed=true] .op{opacity:1;transform:none;transition:opacity .6s .45s,transform .8s .4s var(--ez)}
+/* the film grows from its card to the whole screen (1280x720 to 1920x1080) and the controls step back */
+.d7e .film{transition:scale 1.2s cubic-bezier(.65,0,.2,1),translate 1.2s cubic-bezier(.65,0,.2,1),border-radius 1.2s}
+.d7e .full7 .film{scale:1.5;translate:0 -24px;border-radius:0}
+.d7e .hdr7e,.d7e .prog7,.d7e .pz{transition:opacity .6s}
+.d7e .full7~.hdr7e,.d7e .full7 .prog7,.d7e .full7 .pz{opacity:0;pointer-events:none}
+.d7e .shr7{left:1768px;top:56px;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s}
+.d7e .full7 .shr7{opacity:.92;pointer-events:auto;transition-delay:.8s}
 @media (prefers-reduced-motion: reduce){.d7e *{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1780,12 +1787,16 @@ const SC7E={
  success:{img:'sky-gen-cumulus.jpg',v:[.5,.3,1,0],w:[.46,.2,.45,.05]}};
 /* The menu bar, raised over every scene. The last value marks it as the menu; it lines up with .nav7e */
 const NAV7E=[552,24,1272,88,44,.80,1];
-const scene7e=()=>{const [s,p]=panes7e();return [s,[NAV7E,...p]]};
+const scene7e=()=>{const [s,p]=panes7e();return [s,[document.querySelector('#h7e.full7')?null:NAV7E,...p]]};
 /* Monthly users: two overlapping sheets on the right, global behind and US in front */
 const U7E={back:[1040,176,784,424,26,.40],front:[912,548,556,336,26,.68]};
 /* Proof points: three panels, one open at a time. Each holds two claims; P7E.i is the open one */
 const P7E={i:0,on:null,t:null},PAN7E=5500;
 const proof7e=()=>{const c=WHO7.results.stats;return c.length===6?[[c[0],c[1]],[c[3],c[4]],[c[2],c[5]]]:[0,1,2].map(i=>c.slice(i*2,i*2+2)).filter(a=>a.length)};
+/* TEST (Ben, Dec 21), may be reverted: the Watch film grows to fill the screen. Set FILL7E to false to keep it a card.
+   A tap brings the menu back; another tap fills the screen again. */
+const FILL7E=true,F7E={t:null,held:false};
+const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on);SKY7E.set(...scene7e())};
 const pan7e=()=>{const n=proof7e().length,g=24,s=300,o=1728-(n-1)*(s+g);let x=96;return Array.from({length:n},(_,i)=>{const w=i===P7E.i?o:s,q=[x,w];x+=w+g;return q})};
 const panes7e=()=>{const k=S.screen;
  if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?[[1148,272,600,600,300,.42]]:s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.6:.34]):[]]}
@@ -1816,7 +1827,8 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
  durs:{results:PAN7E*3},
  onLoop(){const b=[...document.querySelectorAll('.prog7 button')];b.forEach((x,j)=>x.setAttribute('aria-pressed',j===W7.i));
   const k=WA7[W7.i].k,root=document.querySelector('#wa7'),n=proof7e().length;clearTimeout(P7E.t);
-  if(P7E.on!==k||P7E.root!==root){P7E.on=k;P7E.root=root;if(k==='results')P7E.i=0;if(k==='users')this.count(root)}
+  if(P7E.on!==k||P7E.root!==root){P7E.on=k;P7E.root=root;if(k==='results')P7E.i=0;if(k==='users')this.count(root);F7E.held=false}
+  clearTimeout(F7E.t);if(k!=='reel'||W7.paused)fill7e(false);else if(FILL7E&&!F7E.held&&!RM)F7E.t=setTimeout(()=>{if(root.isConnected)fill7e(true)},1600);
   const show=()=>{const q=pan7e();document.querySelectorAll('.pan7').forEach((e,i)=>{e.style.left=q[i][0]+'px';e.style.width=q[i][1]+'px';e.setAttribute('aria-pressed',i===P7E.i)});SKY7E.set(...scene7e())};show();
   const next=()=>{P7E.t=setTimeout(()=>{if(!root.isConnected||P7E.i>=n-1)return;P7E.i++;show();next()},PAN7E)};
   if(k==='results'&&!W7.paused&&!RM)next()},
@@ -1843,8 +1855,8 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
     return `<div class="sc">${In(96,500,790,.1,`<div class="big7">${hd7d(U.hd[0],U.hd[1],1)}</div>`)}${gl?In(1100,226,680,.3,st(gl,232)):''}${us?In(968,596,470,.5,st(us,160)):''}</div>`}
    if(s.k==='usage'){const a=G.stats[0]||['43','%'],b=G.stats[1];return `<div class="sc">${In(96,470,980,.1,hd7d(G.hd[0],G.hd[1],1))}${In(96,690,520,.3,`<p class="t" style="font-size:29px;line-height:40px;color:var(--navy)">Our active app audience engages with us directly on ${a[0]}${a[1]} of days each month.</p><span class="so" style="margin-top:6px">${a[3]||''}</span>`)}${b?In(700,672,340,.42,`${N7e(b[0],b[1],150)}<p class="t" style="color:var(--navy);margin-top:16px">${b[2]}</p><span class="so" style="margin-top:4px">${b[3]||''}</span>`):''}<div class="a in" style="left:0;top:0;animation-delay:.15s">${dial7e(1218,342,460,Math.min(1,(parseFloat(a[0])||0)/100),`${N7e(a[0],a[1],196)}<span class="lb" style="margin-top:20px;color:var(--navy);font-size:27px">of days each month</span>`,'u7',30)}</div></div>`}
    if(s.k==='results'){const q=pan7e();return `<div class="sc">${In(96,216,1700,.1,hd7d(C.hd[0],C.hd[1]))}${proof7e().map((g,i)=>`<button class="a pan7" data-act="pan7" data-v="${i}" aria-pressed="${i===P7E.i}" aria-label="${g.map(c=>c[0]+(c[1]||'')+' '+c[2].replace(/<[^>]+>/g,' ')).join('. ')}" style="left:${q[i][0]}px;width:${q[i][1]}px"><span class="pk">${N7e(g[0][0],g[0][1],104)}</span><span class="op">${g.map(([v,u,l,so])=>`<span class="cl">${N7e(v,u,200)}<span class="lb">${l}</span><span class="so">${so||''}</span></span>`).join('')}</span></button>`).join('')}</div>`}
-   return `<div class="sc"><div class="a film in" style="animation-delay:.2s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`}).join('')}</div>
-   <button class="a rnd pz" id="pause7" data-act="pause7" aria-label="Pause">${IC7D.pause}</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`},
+   return `<div class="sc"><div class="a film in"${FILL7E?' data-act="fill7"':''} style="animation-delay:.2s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`}).join('')}</div>
+   ${FILL7E?'<button class="a rnd shr7" data-act="fill7" aria-label="Make the film smaller and show the menu"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#002D9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8H4M18 26v-8h8M12 12 4 4M18 18l8 8"/></svg></button>':''}<button class="a rnd pz" id="pause7" data-act="pause7" aria-label="Pause">${IC7D.pause}</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`},
   work:()=>{const w=S.wk,T=T7.work,[h1,h2]=split7d(T[w].hd),f=FMT7[S.fmt],c=IMADS[S.imi%IMADS.length]||IMADS[0],F=Object.entries(FMT7).filter(([,x])=>!x.hide);
    return B7D(96,196,1000,0,`<div data-k="hd">${hd7d(h1,h2)}</div>`)+pickH('wk7',['on','off','data'].map(k=>[k,T[k].btn]),w,1104,188,720)+
    (w==='on'?B7D(96,316,640,0,`<p class="t" style="font-size:27px;line-height:39px">${T.on.intro}</p>`,'',1)+
@@ -1981,6 +1993,7 @@ function act(a,v){
   case 'vid7':S.vid=+v;return upd();
   case 'play7':{const r=$('#reel7');if(!r)return;r.querySelector('.play').style.display='none';const sv=VID7[S.vid].src;if(sv){const vd=document.createElement('video');vd.src=AS+sv;vd.controls=true;vd.muted=true;vd.playsInline=true;vd.autoplay=true;r.querySelector('.poster').replaceWith(vd);vd.play().catch(()=>{})}else r.querySelector('.poster').style.backgroundImage=`url('${AS}proximity-slider-16x9-1920w.gif')`;return}
   case 'wa7':W7.i=+v;return wa7();
+  case 'fill7':if(FILL7E&&S.screen==='attract'){clearTimeout(F7E.t);const f=!document.querySelector('#h7e').classList.contains('full7');F7E.held=!f;fill7e(f)}return;
   case 'pan7':P7E.i=+v;return wa7();
   case 'pause7':W7.paused=!W7.paused;return wa7();
   case 'reset6':Object.assign(S,DEF,{dir:'d6'});Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false});return go('attract');

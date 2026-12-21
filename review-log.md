@@ -161,3 +161,4 @@ Ben: "keep the dimensional elements less puffy/bubbly and more refined", with fo
 - Usage: the storm clears behind the headline and the 3x, and stays dark behind the dial.
 - Menu: the selected tab is one continuous soft inset, no lip.
 - Wired for Weather: rebuilt as a split like the stories (Ben: the layout "lost something"). The chosen mindset fills the photo on the left with its result on glass. The right side has the headline, the two proof numbers, and the original's four photo cards as the chooser.
+- TEST, may be reverted: on Watch, the film grows from its card to the full screen after 1.6 seconds and the menu steps back. A tap brings the menu back. `FILL7E=false` in `index.html` turns it off.
