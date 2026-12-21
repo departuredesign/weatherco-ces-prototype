@@ -18,4 +18,4 @@ Static site. Vercel framework preset: Other. The build step (`npm run build`) on
 
 ## Prototype 7e, "Depth" (in review)
 
-Open the site with `?7e`, or press D to flip between the current kiosk (7c) and 7e on the same screen. It keeps 7c's structure, content and Sanity fields. One WebGL scene (`SKY7E` in `index.html`) draws the sky or photo, its weather and the sheets of glass behind the text. `SC7E` sets the sky and weather for each screen, and `scene7e()` places the glass. To put it live, change the default in `SHOWN` to `['d7e']`. Remove the D key before the show.
+Open the site with `?7e`, or press D to flip between the current kiosk (7c) and 7e on the same screen. It keeps 7c's structure, content and Sanity fields. One WebGL scene (`SKY7E` in `index.html`) draws the sky or photo, its changing light and the sheets of glass behind the text. `SC7E` sets the sky and weather for each screen, and `scene7e()` places the glass. To put it live, change the default in `SHOWN` to `['d7e']`. Remove the D key before the show.

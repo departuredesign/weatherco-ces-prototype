@@ -149,3 +149,6 @@ Ben: "keep the dimensional elements less puffy/bubbly and more refined", with fo
 - Selectors, buttons, lenses and bullets: smaller and flatter, no halos.
 - Success stories: four capsules became one sheet, with the photos standing up out of its top edge.
 - Menu: the light band is gone. The logo and menu sit in the sky, which brightens softly behind them, and the active item carries the same small marker as the selectors. On a story, the photo and the glass now run the full height.
+- Light (Ben: "more like light is hitting it and less like a halo around it"): the glow outside the glass is gone. Each scene has one lamp (the sun where there is one, otherwise high left). It rakes across the sheet, glints on the nearest edge, and throws the shadow the other way. Controls are lit from above with no glow.
+- Menu, second pass (Ben): the five tabs sit in a darker track cut into the scene, and the active one is a light key that slides between them. The logo stays outside it.
+- Skies (Ben: "focus more on changes in the sky for now instead of precipitation"): rain, snow and the floating sun specks are gone. Overcast scenes get cloud shadow with light breaking through, cold scenes get drifting haze, sunny ones moving rays, hot ones shimmer. Every sky slowly warms and cools.
