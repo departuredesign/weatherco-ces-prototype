@@ -28,6 +28,9 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000616}
 #bar .sp{flex:1}
 #bar :focus-visible{outline:2px solid #33b1ff;outline-offset:1px}
 #vp{position:fixed;inset:56px 0 0 0;overflow:hidden}
+/* Booth kiosk (?kiosk): no cursor, no selection, no pinch zoom, no bar */
+body.kiosk,body.kiosk *{cursor:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.kiosk{touch-action:pan-x pan-y;overscroll-behavior:none}body.kiosk #peek{display:none!important}
 body.nobar #bar{display:none}body.nobar #vp{inset:0}
 #peek{display:none;position:fixed;top:6px;right:6px;z-index:11;font:500 12px var(--font-sans);padding:6px 10px;background:#000a28;color:#c1c7cd;border:1px solid rgba(193,199,205,.25);border-radius:2px;opacity:.25;cursor:pointer}
 body.nobar #peek{display:block}#peek:hover{opacity:1}
@@ -1390,11 +1393,11 @@ stage.addEventListener('click',e=>{
 let idleOn=false,idleT=null,idleCd=null;
 function poke(){clearTimeout(idleT);if(idleOn)idleT=setTimeout(showIdle,45000)}
 function showIdle(){
- if(S.screen==='attract'){poke();return}
+ if(S.screen==='attract'||[...stage.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)){poke();return}
  const o=document.createElement('div');o.className='idle';o.id='idleov';
  o.innerHTML=`<div class="twc-card idlecard"><p class="headline-2" style="margin:0">Still here?</p><p class="tb">Tap anywhere to keep going.</p><p class="twc-source" id="icd">Starting over in 10</p><div>${btn('Keep going','data-act="keep"')}</div></div>`;
  o.dataset.act='keep';stage.appendChild(o);let n=10;
- idleCd=setInterval(()=>{n--;const el=$('#icd');if(el)el.textContent='Starting over in '+n;if(n<=0){hideIdle();go('attract')}},1000);
+ idleCd=setInterval(()=>{n--;const el=$('#icd');if(el)el.textContent='Starting over in '+n;if(n<=0){hideIdle();startOver()}},1000);
 }
 function hideIdle(re){clearInterval(idleCd);const o=$('#idleov');if(o)o.remove();if(re)poke()}
 stage.addEventListener('pointerdown',poke,true);
@@ -1431,6 +1434,25 @@ function fit(){const vp=$('#vp'),W=vp.clientWidth,H=vp.clientHeight;SCALE=Math.m
 const ro=new ResizeObserver(fit);ro.observe($('#vp'));
 function fromHash(force){const m=/^#(d[1-7][bc]?)-([a-z]+)$/.exec(location.hash);if(!m)return false;let [,d,sc]=m;if(!SHOWN.includes(d)){d=SHOWN[0];sc=ALIAS7[sc]||sc}if(!force&&d===S.dir&&sc===S.screen)return true;S.dir=d;go(sc);return true}
 addEventListener('hashchange',()=>fromHash(false));
+/* ---------- booth kiosk (?kiosk) ----------
+   The booth NUC opens http://127.0.0.1:8080/?kiosk (see docs/kiosk.md). Kiosk mode hides the bar,
+   turns idle reset on, blocks zoom, long-press and right-click menus, and reports to the local
+   kiosk agent every 30 seconds. The agent uses the report to know the page is alive, and to
+   swap in a new release only when nobody has touched the screen for a while. */
+const KIOSK=new URLSearchParams(location.search).has('kiosk');
+if(KIOSK){
+ document.documentElement.classList.add('kiosk');document.body.classList.add('kiosk','nobar');
+ idleOn=true;$('#idle').checked=true;
+ let lastTouch=Date.now();
+ addEventListener('pointerdown',()=>{lastTouch=Date.now()},true);
+ ['contextmenu','selectstart','dragstart','gesturestart'].forEach(t=>addEventListener(t,e=>e.preventDefault(),{capture:true,passive:false}));
+ addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[-=+0]$/.test(e.key))e.preventDefault()},true);
+ const beat=()=>fetch('/api/heartbeat',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({screen:S.screen,dir:S.dir,idleMs:Date.now()-lastTouch,film:!!S.film7})})
+  .then(r=>r.ok?r.json():null).then(j=>{if(j&&j.reload)location.replace('/?kiosk')}).catch(()=>{});
+ setInterval(beat,30000);setTimeout(beat,2000);
+}
 fit();if(!fromHash(true))go('attract');
 }
 </script>

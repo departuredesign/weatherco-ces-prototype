@@ -1,0 +1,323 @@
+#!/usr/bin/env node
+// Kiosk agent for the booth NUC. No dependencies: Node 20 or later.
+//
+//   node kiosk-agent.mjs                 run: serve the app, check for updates, ping uptime
+//   node kiosk-agent.mjs seed <folder>   install a release from a folder (e.g. a USB stick)
+//
+// What it does while running:
+//   - Serves the current release on http://127.0.0.1:<port> (localhost only).
+//   - Takes the page's heartbeat (POST /api/heartbeat) so it knows the page is alive and idle.
+//   - Every few minutes reads <updateUrl>/release.json. A new version is downloaded into
+//     releases/<version>, every file checked against its SHA-256, then swapped in only when
+//     the screen has been untouched for idleSeconds and is on the attract loop.
+//   - Pings the uptime monitor every minute while the page is alive, and /fail when it is not.
+//
+// Local commands (from SSH on the NUC):
+//   curl http://127.0.0.1:8080/api/status
+//   curl -X POST http://127.0.0.1:8080/api/check       check for an update now
+//   curl -X POST http://127.0.0.1:8080/api/apply       apply the staged release now, idle or not
+//   curl -X POST http://127.0.0.1:8080/api/rollback    go back to the previous release
+//   curl -X POST http://127.0.0.1:8080/api/reload      reload the page
+//   curl -X POST "http://127.0.0.1:8080/api/auto?on=0" hold updates (stage only); on=1 to resume
+
+import { createHash } from 'node:crypto';
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync,
+  statSync, writeFileSync, appendFileSync, copyFileSync, linkSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const CONFIG_PATH = process.env.KIOSK_CONFIG || join(HERE, '..', 'config.json');
+const DEFAULTS = {
+  root: resolve(HERE, '..'),        // C:\Kiosk: holds releases\, logs\, state.json
+  port: 8080,
+  updateUrl: 'https://weatherco-ces-prototype.vercel.app',
+  checkMinutes: 10,
+  idleSeconds: 120,
+  autoUpdate: true,                  // false = download and stage only; apply with /api/apply
+  keep: 3,                           // releases kept on disk, current included
+  healthcheckUrl: '',                // e.g. https://hc-ping.com/<uuid>
+  pingSeconds: 60,
+  staleSeconds: 90,                  // no heartbeat for this long = page is not alive
+};
+const cfg = { ...DEFAULTS, ...(existsSync(CONFIG_PATH) ? JSON.parse(readFileSync(CONFIG_PATH, 'utf8')) : {}) };
+const REL_DIR = join(cfg.root, 'releases');
+const LOG_DIR = join(cfg.root, 'logs');
+const STATE_PATH = join(cfg.root, 'state.json');
+mkdirSync(REL_DIR, { recursive: true });
+mkdirSync(LOG_DIR, { recursive: true });
+
+// ---------- logging ----------
+function log(...a) {
+  const line = `${new Date().toISOString()} ${a.join(' ')}`;
+  console.log(line);
+  try { appendFileSync(join(LOG_DIR, `agent-${line.slice(0, 10)}.log`), line + '\n'); } catch {}
+}
+function pruneLogs() {
+  const cutoff = Date.now() - 14 * 864e5;
+  for (const n of readdirSync(LOG_DIR)) {
+    const p = join(LOG_DIR, n);
+    try { if (statSync(p).mtimeMs < cutoff) rmSync(p); } catch {}
+  }
+}
+
+// ---------- state ----------
+// state.json: { current, previous, staged, autoUpdate } written atomically.
+function readState() {
+  try { return JSON.parse(readFileSync(STATE_PATH, 'utf8')); } catch { return {}; }
+}
+let state = { autoUpdate: cfg.autoUpdate, ...readState() };
+function saveState() {
+  const tmp = STATE_PATH + '.tmp';
+  writeFileSync(tmp, JSON.stringify(state, null, 1));
+  renameSync(tmp, STATE_PATH);
+}
+const relPath = v => join(REL_DIR, v);
+const haveRelease = v => !!v && existsSync(join(relPath(v), 'release.json'));
+
+// ---------- releases ----------
+const sha256 = buf => createHash('sha256').update(buf).digest('hex');
+const safeJoin = (base, rel) => {
+  const p = normalize(join(base, rel));
+  if (!p.startsWith(base + sep)) throw new Error(`bad path in manifest: ${rel}`);
+  return p;
+};
+function checkManifest(m) {
+  if (!m || typeof m.version !== 'string' || !/^[a-z0-9-]{4,64}$/i.test(m.version) || !Array.isArray(m.files) || !m.files.length)
+    throw new Error('release.json is not a valid manifest');
+  return m;
+}
+
+// Build releases/<version> from a source: fetch(path) -> Buffer. Files unchanged since the
+// current release are hard-linked (or copied) instead of downloaded.
+async function installRelease(manifest, fetchFile, label) {
+  const m = checkManifest(manifest);
+  const dest = relPath(m.version), part = dest + '.partial';
+  if (haveRelease(m.version)) return m.version;
+  rmSync(part, { recursive: true, force: true });
+  mkdirSync(part, { recursive: true });
+  const cur = haveRelease(state.current) ? JSON.parse(readFileSync(join(relPath(state.current), 'release.json'), 'utf8')) : null;
+  const old = new Map((cur?.files || []).map(f => [f.path, f.sha256]));
+  let got = 0, reused = 0, bytes = 0;
+  for (const f of m.files) {
+    const out = safeJoin(part, f.path);
+    mkdirSync(dirname(out), { recursive: true });
+    if (old.get(f.path) === f.sha256) {
+      const src = join(relPath(state.current), f.path);
+      try { linkSync(src, out); } catch { copyFileSync(src, out); }
+      reused++;
+      continue;
+    }
+    const buf = await fetchFile(f.path);
+    if (buf.length !== f.size || sha256(buf) !== f.sha256) throw new Error(`${f.path} failed its hash check`);
+    writeFileSync(out, buf);
+    got++; bytes += buf.length;
+  }
+  writeFileSync(join(part, 'release.json'), JSON.stringify(m, null, 1));
+  renameSync(part, dest);
+  log(`installed ${m.version} from ${label}: ${got} files downloaded (${(bytes / 1e6).toFixed(1)} MB), ${reused} reused`);
+  return m.version;
+}
+
+function activate(version, why) {
+  if (!haveRelease(version)) throw new Error(`release ${version} is not on disk`);
+  if (version === state.current) return;
+  state.previous = state.current || null;
+  state.current = version;
+  if (state.staged === version) state.staged = null;
+  saveState();
+  page.reload = true;
+  log(`now showing ${version} (${why}); previous ${state.previous}`);
+  prune();
+}
+
+function prune() {
+  const keep = new Set([state.current, state.previous, state.staged].filter(Boolean));
+  const max = Math.max(cfg.keep, keep.size);
+  const all = readdirSync(REL_DIR).filter(n => !n.startsWith('.'))
+    .map(n => ({ n, t: statSync(relPath(n)).mtimeMs })).sort((a, b) => b.t - a.t);
+  for (const { n } of all) {
+    if (n.endsWith('.partial')) { rmSync(relPath(n), { recursive: true, force: true }); continue; }
+    if (keep.has(n)) continue;
+    if (keep.size < max) { keep.add(n); continue; }
+    rmSync(relPath(n), { recursive: true, force: true });
+    log(`removed old release ${n}`);
+  }
+}
+
+// ---------- updates ----------
+let checking = false, lastCheck = null, lastError = null, remoteVersion = null;
+const base = cfg.updateUrl.replace(/\/+$/, '');
+async function get(path, asJson) {
+  const r = await fetch(`${base}/${path.split('/').map(encodeURIComponent).join('/')}?t=${Date.now()}`,
+    { cache: 'no-store', signal: AbortSignal.timeout(120000) });
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return asJson ? r.json() : Buffer.from(await r.arrayBuffer());
+}
+async function checkForUpdate(why = 'timer') {
+  if (checking) return;
+  checking = true;
+  try {
+    const m = checkManifest(await get('release.json', true));
+    remoteVersion = m.version;
+    lastCheck = new Date().toISOString();
+    lastError = null;
+    if (m.version === state.skip) {
+      // rolled back by hand: don't bring it back until a newer version is published
+    } else if (m.version !== state.current && m.version !== state.staged) {
+      log(`update ${m.version} found (${why}), downloading`);
+      await installRelease(m, p => get(p, false), base);
+      state.staged = m.version;
+      saveState();
+    }
+  } catch (e) {
+    lastError = `${new Date().toISOString()} ${e.message}`;
+    log(`update check failed: ${e.message}`);
+  } finally { checking = false; }
+  maybeApply();
+}
+function pageIdle() {
+  const alive = Date.now() - page.lastBeat < cfg.staleSeconds * 1000;
+  if (!alive) return true; // nobody can be using a page that isn't running
+  // The attract loop plays the sizzle itself, so a film there doesn't count as someone watching.
+  return page.screen === 'attract' && page.idleMs >= cfg.idleSeconds * 1000;
+}
+function maybeApply() {
+  if (!state.staged || !state.autoUpdate || !haveRelease(state.staged)) return;
+  if (pageIdle()) activate(state.staged, 'auto update at idle');
+}
+
+// ---------- the page's heartbeat ----------
+const page = { lastBeat: 0, screen: null, dir: null, idleMs: 0, film: false, reload: false };
+const startedAt = Date.now();
+const status = () => ({
+  ok: Date.now() - page.lastBeat < cfg.staleSeconds * 1000,
+  current: state.current || null, previous: state.previous || null, staged: state.staged || null,
+  remote: remoteVersion, autoUpdate: !!state.autoUpdate,
+  page: { lastBeatSecondsAgo: page.lastBeat ? Math.round((Date.now() - page.lastBeat) / 1000) : null,
+    screen: page.screen, idleSeconds: Math.round(page.idleMs / 1000), film: page.film },
+  lastCheck, lastError, agentUptimeMinutes: Math.round((Date.now() - startedAt) / 60000),
+  releasesOnDisk: readdirSync(REL_DIR).filter(n => !n.endsWith('.partial')),
+});
+
+// ---------- uptime monitor ----------
+async function ping() {
+  if (!cfg.healthcheckUrl) return;
+  const s = status();
+  const url = cfg.healthcheckUrl.replace(/\/+$/, '') + (s.ok ? '' : '/fail');
+  try {
+    await fetch(url, { method: 'POST', body: JSON.stringify(s), signal: AbortSignal.timeout(15000) });
+  } catch (e) { /* offline: the monitor's grace period turns silence into an alert */ }
+}
+
+// ---------- static server ----------
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif', '.mp4': 'video/mp4', '.webm': 'video/webm',
+  '.woff2': 'font/woff2', '.woff': 'font/woff', '.ico': 'image/x-icon', '.vtt': 'text/vtt' };
+const WAITING = `<!doctype html><meta charset="utf-8"><title>Starting</title><body style="margin:0;background:#f4f8ff;
+display:grid;place-items:center;height:100vh;font:500 28px system-ui;color:#0b2a5b;cursor:none">Starting up…
+<script>setTimeout(()=>location.reload(),10000)</script>`;
+
+function send(res, code, body, type = 'application/json') {
+  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
+  res.end(typeof body === 'string' ? body : JSON.stringify(body, null, 1));
+}
+function readBody(req) {
+  return new Promise(ok => { let b = ''; req.on('data', c => { if (b.length < 1e5) b += c; }); req.on('end', () => ok(b)); });
+}
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    const p = url.pathname;
+    if (p.startsWith('/api/')) {
+      if (p === '/api/status') return send(res, 200, status());
+      if (req.method !== 'POST') return send(res, 405, { error: 'POST only' });
+      if (p === '/api/heartbeat') {
+        let b = {};
+        try { b = JSON.parse(await readBody(req)); } catch {}
+        Object.assign(page, { lastBeat: Date.now(), screen: String(b.screen || ''), dir: String(b.dir || ''),
+          idleMs: Number(b.idleMs) || 0, film: !!b.film });
+        if (state.staged) maybeApply();
+        const reload = page.reload; page.reload = false;
+        return send(res, 200, { reload, version: state.current });
+      }
+      if (p === '/api/check') { checkForUpdate('manual'); return send(res, 202, { checking: true }); }
+      if (p === '/api/apply') {
+        if (!state.staged) return send(res, 409, { error: 'nothing staged', status: status() });
+        activate(state.staged, 'applied by hand'); return send(res, 200, status());
+      }
+      if (p === '/api/rollback') {
+        if (!haveRelease(state.previous)) return send(res, 409, { error: 'no previous release on disk' });
+        state.skip = state.current; state.staged = null;
+        activate(state.previous, 'rolled back by hand'); return send(res, 200, status());
+      }
+      if (p === '/api/reload') { page.reload = true; return send(res, 200, { reload: true }); }
+      if (p === '/api/auto') {
+        state.autoUpdate = url.searchParams.get('on') !== '0'; saveState();
+        log(`auto update ${state.autoUpdate ? 'on' : 'off (stage only)'}`); maybeApply();
+        return send(res, 200, status());
+      }
+      return send(res, 404, { error: 'unknown command' });
+    }
+    if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'GET only' });
+    if (!haveRelease(state.current)) return send(res, 200, WAITING, 'text/html; charset=utf-8');
+    const rootDir = relPath(state.current);
+    let file;
+    try { file = safeJoin(rootDir, decodeURIComponent(p === '/' ? 'index.html' : p.slice(1))); } catch { return send(res, 400, { error: 'bad path' }); }
+    let st;
+    try { st = statSync(file); } catch { return send(res, 404, 'Not found', 'text/plain'); }
+    if (!st.isFile() || file.endsWith(sep + 'release.json')) return send(res, 404, 'Not found', 'text/plain');
+    const headers = { 'content-type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream',
+      'cache-control': 'no-cache', 'accept-ranges': 'bytes' };
+    // Range requests: Chrome streams video this way.
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (m && (m[1] || m[2])) {
+      let start = m[1] ? +m[1] : Math.max(0, st.size - +m[2]);
+      let end = m[1] && m[2] ? Math.min(+m[2], st.size - 1) : st.size - 1;
+      if (start >= st.size || start > end) {
+        res.writeHead(416, { 'content-range': `bytes */${st.size}` }); return res.end();
+      }
+      res.writeHead(206, { ...headers, 'content-range': `bytes ${start}-${end}/${st.size}`, 'content-length': end - start + 1 });
+      if (req.method === 'HEAD') return res.end();
+      return createReadStream(file, { start, end }).pipe(res);
+    }
+    res.writeHead(200, { ...headers, 'content-length': st.size });
+    if (req.method === 'HEAD') return res.end();
+    createReadStream(file).pipe(res);
+  } catch (e) {
+    log(`request error: ${e.message}`);
+    if (!res.headersSent) send(res, 500, { error: 'server error' }); else res.end();
+  }
+});
+
+// ---------- seed from a folder ----------
+async function seed(folder) {
+  const dir = resolve(folder);
+  const m = JSON.parse(readFileSync(join(dir, 'release.json'), 'utf8'));
+  const v = await installRelease(m, async p => readFileSync(safeJoin(dir, p)), dir);
+  activate(v, 'seeded from folder');
+  saveState();
+  console.log(`Seeded release ${v}. It will be shown the next time the agent starts.`);
+}
+
+// ---------- start ----------
+const [cmd, arg] = process.argv.slice(2);
+if (cmd === 'seed') {
+  if (!arg) { console.error('usage: node kiosk-agent.mjs seed <folder with release.json>'); process.exit(2); }
+  seed(arg).catch(e => { console.error(`Seed failed: ${e.message}`); process.exit(1); });
+} else {
+  server.listen(cfg.port, '127.0.0.1', () => {
+    log(`kiosk agent on http://127.0.0.1:${cfg.port}, showing ${state.current || 'nothing yet'}, updates from ${base}, auto update ${state.autoUpdate ? 'on' : 'off'}`);
+  });
+  server.on('error', e => { log(`server error: ${e.message}`); process.exit(1); });
+  pruneLogs();
+  setTimeout(() => checkForUpdate('start'), 5000);
+  setInterval(() => checkForUpdate(), cfg.checkMinutes * 60000);
+  setInterval(maybeApply, 15000);
+  setInterval(ping, cfg.pingSeconds * 1000);
+  setInterval(pruneLogs, 6 * 3600000);
+  // First install with no internet and no seed: keep serving the "Starting up" page and retrying.
+}

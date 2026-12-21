@@ -50,8 +50,8 @@ node scripts/build-content.mjs --fixture saved.json   # build from a saved query
 npm run content:reset               # back to the built-in copy
 ```
 
-For the booth machine, build once while online, then serve the folder locally (any static server) and point the kiosk
-browser at it. The folder has everything: no request leaves the machine.
+The build also writes `release.json` (every file with its hash). The booth NUC uses it to update itself:
+see [kiosk.md](kiosk.md).
 
 ## Publishing
 

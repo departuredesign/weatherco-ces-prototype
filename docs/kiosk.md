@@ -1,0 +1,91 @@
+# Booth kiosk (ASUS NUC, Windows 11 Pro)
+
+The booth NUC runs the touchscreen from its own disk. It doesn't need the internet to show anything.
+The internet is used for three things only: new releases coming in, uptime pings going out, and our remote access.
+
+```
+Sanity publish -> Vercel build -> release.json + files        (public, same URL as the site)
+                                        |
+                 NUC: kiosk agent  (C:\Kiosk, SYSTEM task at startup)
+                   - serves releases\<current> on http://127.0.0.1:8080
+                   - checks release.json every 10 min, downloads + hash-checks, swaps at idle
+                   - pings Healthchecks.io every minute (or /fail if the page is silent)
+                 NUC: Chrome --kiosk http://127.0.0.1:8080/?kiosk  (task at the kiosk sign-in)
+                   - the page posts a heartbeat every 30 s; Chrome is restarted if it stops
+```
+
+| Piece | Where |
+| --- | --- |
+| Kiosk mode in the page (`?kiosk`) | `index.html`, bottom of the script |
+| Release manifest | `scripts/build-release.mjs`, runs in `npm run build`, writes `release.json` |
+| Agent | `kiosk/kiosk-agent.mjs` (Node 20+, no dependencies) |
+| Windows setup | `kiosk/windows/install.ps1` (safe to run again) |
+| Runs the agent forever | `kiosk/windows/run-agent.ps1` |
+| Opens and watches Chrome | `kiosk/windows/start-kiosk.ps1` |
+
+## What `?kiosk` changes in the page
+
+Only Prototype 7c, no bar, no cursor. Idle reset is on: after 45 s untouched, a "Still here?" card counts down 10 s and
+starts over from attract (not while a film is playing). Pinch zoom, long-press menus, right-click, text selection and
+drag are blocked. Every 30 s it posts `{screen, idleMs, film}` to `/api/heartbeat`; if the agent answers
+`reload: true` (a new release was swapped in) it reloads.
+
+## Updates
+
+- A release is the set of files in `release.json`. Its version is a hash of the files, so a rebuild with nothing
+  changed is not an update.
+- The agent downloads only the files that changed, checks each SHA-256, and builds `releases\<version>` beside the
+  current one. A failed or partial download is thrown away and the current release keeps running.
+- It swaps when the page is on attract and has been untouched for 2 minutes (or immediately, if the page isn't
+  running). The last 3 releases stay on disk.
+- `autoUpdate: false` (or `/api/auto?on=0`) holds updates: they download and wait until someone runs `/api/apply`.
+- A rollback by hand also skips that version until a newer one is published.
+
+## Setup, step by step
+
+1. **BIOS.** F2 at power-on. Set *After Power Failure* (or *AC Power Recovery*) to **Power On**. F10 to save.
+2. **Windows setup.** Name the device `twc-ces-kiosk`. Set up for personal use with a Microsoft account: that is
+   our admin account. Say no to every optional extra.
+3. **Updates.** Windows Update until it says up to date, plus *Advanced options > Optional updates* for drivers.
+4. **Uptime check.** On healthchecks.io: a check named *TWC booth NUC*, period 1 minute, grace 5 minutes, with email
+   and SMS or Slack alerts. Copy its ping URL.
+5. **Get this repo onto the NUC.** On GitHub, *Code > Download ZIP*, then extract it (e.g. to Downloads).
+6. **Run the installer.** Start, right-click *Terminal*, *Run as administrator*:
+   ```
+   cd $HOME\Downloads\weatherco-ces-prototype-main\kiosk\windows
+   powershell -ExecutionPolicy Bypass -File .\install.ps1 -HealthcheckUrl https://hc-ping.com/<uuid>
+   ```
+   It asks for a password for the `kiosk` account. Write it down; it goes on the runbook card, not in this repo.
+   With no internet at the booth, add `-SeedFolder E:\release` to install a release from a USB stick (a copy of the
+   built site with its `release.json`).
+7. **Tailscale.** Sign in from the tray icon, then in the admin terminal run `tailscale up --unattended` so it stays
+   connected while the kiosk account is signed in. In the Tailscale admin console, turn off key expiry for the NUC.
+8. **Restart.** It should sign in as `kiosk` and open the touchscreen full screen with no taps.
+
+## Working on the machine
+
+- **At the NUC:** Ctrl+Alt+Del, *Switch user*, sign in as admin. Closing Chrome (Alt+F4) only brings it back in a
+  few seconds; to stop it, run `Disable-ScheduledTask 'TWC Kiosk Browser'` (and `Enable-` afterwards).
+- **Remotely:** `ssh <admin>@twc-ces-kiosk` over Tailscale. Windows' SSH server only accepts Tailscale addresses.
+
+```
+curl.exe http://127.0.0.1:8080/api/status                 # what's showing, staged, last heartbeat, last error
+curl.exe -X POST http://127.0.0.1:8080/api/check          # look for an update now
+curl.exe -X POST http://127.0.0.1:8080/api/apply          # show the staged release now, even mid-visit
+curl.exe -X POST http://127.0.0.1:8080/api/rollback       # back to the previous release
+curl.exe -X POST http://127.0.0.1:8080/api/reload         # reload the page
+curl.exe -X POST "http://127.0.0.1:8080/api/auto?on=0"    # hold updates (on=1 to resume)
+Get-Content C:\Kiosk\logs\agent-*.log -Tail 50           # agent log (browser.log for Chrome restarts)
+Restart-Computer -Force
+```
+
+`C:\Kiosk\config.json` holds the settings (update URL, timings, Healthchecks URL). After changing it:
+`Stop-ScheduledTask 'TWC Kiosk Agent'; Start-ScheduledTask 'TWC Kiosk Agent'`.
+
+## Show days and after
+
+- From Jan 5: hold updates (`/api/auto?on=0`). Sanity publishes still download; apply them when the floor is quiet.
+- After the show, turn Windows Update back on:
+  `Remove-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU -Name NoAutoUpdate`
+- Still to add: a remote screen view (a VNC server bound to the Tailscale address), and freezing Chrome's version
+  once QA on the booth display passes.
