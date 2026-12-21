@@ -2,3 +2,4 @@ node_modules/
 # Images pulled from Sanity at build time
 assets/site/cms/
 assets/ads/cms/
+release.json
