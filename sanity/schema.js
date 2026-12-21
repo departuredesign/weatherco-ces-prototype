@@ -80,8 +80,7 @@
     { name: 'video', type: 'file', options: { accept: 'video/mp4' }, description: 'Full-screen recording of the app, MP4, portrait (about 1320 × 2868). Plays muted on a loop.' },
     { name: 'poster', type: 'image', description: 'Optional still shown while the video loads' },
     { name: 'hidden', type: 'boolean', initialValue: false }
-  ],
-  preview: { select: { title: 'title', subtitle: 'group', media: 'poster' } }
+  ]
 }
 
 {
