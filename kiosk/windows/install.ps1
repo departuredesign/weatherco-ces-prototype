@@ -25,6 +25,7 @@ param(
   [switch]$SkipApps
 )
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'   # PowerShell 5 downloads crawl with the progress bar on
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $kioskSrc = Split-Path -Parent $here
 function Step($m) { Write-Host "`n== $m" -ForegroundColor Cyan }
@@ -40,18 +41,34 @@ function Refresh-Path {
 # ---------------------------------------------------------------- 1. apps
 if (-not $SkipApps) {
   Step 'Installing Node.js LTS, Google Chrome and Tailscale (a few minutes)'
-  function Install-App($id) {
-    winget list --id $id -e --accept-source-agreements *> $null
-    if ($LASTEXITCODE -eq 0) { Note "$id is already installed"; return }
-    winget install --id $id -e --silent --scope machine --accept-package-agreements --accept-source-agreements
-    if ($LASTEXITCODE -ne 0) {
-      winget install --id $id -e --silent --accept-package-agreements --accept-source-agreements
-      if ($LASTEXITCODE -ne 0) { throw "winget could not install $id. Install it by hand, then run this again with -SkipApps." }
-    }
+  [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+  $haveWinget = [bool](Get-Command winget.exe -ErrorAction SilentlyContinue)
+  if ($haveWinget) { winget source update --name winget *> $null }
+
+  function Install-Msi($url, $name) {
+    $msi = Join-Path $env:TEMP "$name.msi"
+    Note "Downloading $name from $url"
+    Invoke-WebRequest $url -OutFile $msi -UseBasicParsing
+    $p = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait -PassThru
+    if ($p.ExitCode -notin 0, 3010, 1641) { throw "$name installer failed (msiexec exit $($p.ExitCode))" }
   }
-  Install-App 'OpenJS.NodeJS.LTS'
-  Install-App 'Google.Chrome'
-  Install-App 'Tailscale.Tailscale'
+  # Each app: is it there already? Else winget (winget source only, no Store), else the vendor's MSI.
+  function Install-App($id, $exe, $msiUrl) {
+    if ($exe -and (Test-Path $exe)) { Note "$id is already installed"; return }
+    if ($haveWinget) {
+      winget install --id $id -e --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
+      if ($LASTEXITCODE -eq 0 -or ($exe -and (Test-Path $exe))) { return }
+      Note "winget couldn't install $id (exit $LASTEXITCODE). Trying the direct download."
+    }
+    Install-Msi (& $msiUrl) $id
+  }
+  Install-App 'OpenJS.NodeJS.LTS' (Join-Path $env:ProgramFiles 'nodejs\node.exe') {
+    $lts = (Invoke-RestMethod 'https://nodejs.org/dist/index.json' -UseBasicParsing) | Where-Object { $_.lts } | Select-Object -First 1
+    "https://nodejs.org/dist/$($lts.version)/node-$($lts.version)-x64.msi" }
+  Install-App 'Google.Chrome' (Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe') {
+    'https://dl.google.com/chrome/install/googlechromestandaloneenterprise64.msi' }
+  Install-App 'Tailscale.Tailscale' (Join-Path $env:ProgramFiles 'Tailscale\tailscale.exe') {
+    'https://pkgs.tailscale.com/stable/tailscale-setup-latest-amd64.msi' }
   Refresh-Path
 }
 $node = (Get-Command node.exe -ErrorAction SilentlyContinue).Source
