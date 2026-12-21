@@ -729,7 +729,7 @@ button.ph{cursor:pointer}
 .d7e .nav7e button{position:relative;z-index:1;height:80px;padding:0;text-align:center;white-space:nowrap;font-size:27px;font-weight:400;color:var(--navy);transition:color .3s}
 .d7e .nav7e button[aria-current]{font-weight:600;color:var(--royal)}
 /* the light under the section you are in: it lives on the bottom edge of the glass */
-.d7e .lit{position:absolute;top:0;height:80px;border-radius:16px;background:linear-gradient(180deg,#fff,#f4f8fd);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,30,90,.16),0 6px 12px -4px rgba(0,30,90,.24);pointer-events:none}
+.d7e .lit{position:absolute;top:0;height:80px;border-radius:40px;background:linear-gradient(180deg,#fff,#f4f8fd);box-shadow:0 5px 14px -4px rgba(0,30,90,.20);pointer-events:none}
 
 /* raised knob: white face, light escaping underneath */
 .d7e .knob{position:absolute;border-radius:50%;background:linear-gradient(180deg,#fff 0%,#fbfdff 45%,#e6eff9 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px #0F62FE,0 5px 9px -2px rgba(0,30,90,.24);pointer-events:none}
@@ -1666,8 +1666,8 @@ vec3 pic(sampler2D S,sampler2D F,vec2 Z,vec4 B,vec4 V,vec4 W,vec2 p,float g){
   vec2 q=p;if(V.w>3.5)q.x+=sin(p.y*.045-uT*2.6)*2.2*smoothstep(250.,900.,p.y);
   float k=max(B.z/Z.x,B.w/Z.y);vec2 vis=B.zw/(Z*k),u=(q-B.xy)/(Z*k)+V.xy*(1.-vis);
   vec3 c;
-  if(V.z>0.){vec2 fl=(vec2(vn(u*7.+1.7)+.5*vn(u*15.),vn(u*7.+9.2)+.5*vn(u*15.+4.))-.75)*.045+vec2(.034,-.004);fl*=V.z*smoothstep(1.02,.55,u.y);
-    float a=fract(uT*.028),b=fract(a+.5);vec2 u1=u+fl*(a-.5),u2=u+fl*(b-.5);c=g>.5?mix(texture(F,u1).rgb,texture(F,u2).rgb,abs(1.-2.*a)):mix(texture(S,u1).rgb,texture(S,u2).rgb,abs(1.-2.*a));}
+  if(V.z>0.){vec2 fl=(vec2(vn(u*7.+1.7)+.5*vn(u*15.),vn(u*7.+9.2)+.5*vn(u*15.+4.))-.75)*.045+vec2(.034,-.004);fl*=.5*V.z*smoothstep(1.02,.55,u.y);
+    float a=fract(uT*.056),b=fract(a+.5);vec2 u1=u+fl*(a-.5),u2=u+fl*(b-.5);c=g>.5?mix(texture(F,u1).rgb,texture(F,u2).rgb,abs(1.-2.*a)):mix(texture(S,u1).rgb,texture(S,u2).rgb,abs(1.-2.*a));}
   else c=g>.5?texture(F,u).rgb:texture(S,u).rgb;
   c=wx(c,p,V.w);
   // the light warms and cools slowly, as if the day were moving
@@ -1693,14 +1693,14 @@ void main(){
   if(hit<0||hd>-1.){c=sc(p,0.);c*=mix(vec3(1.),vec3(.40,.54,.80),sh);}
   if(hit>=0){vec4 P=uP[hit],Q=uQ[hit];vec2 e=vec2(1.5,0.);
     vec2 n=vec2(rb(p+e.xy,P,Q.x)-rb(p-e.xy,P,Q.x),rb(p+e.yx,P,Q.x)-rb(p-e.yx,P,Q.x))/3.;
-    float rim=smoothstep(9.,0.,-hd);
+    float rim=exp(min(hd,0.)/6.);
     vec3 g=sc(p-n*rim*rim*18.,1.);
     if(Q.w>.5){
       // a track cut into the surface: darker, shaded by the lip nearest the lamp, with light caught on the far lip
       vec2 aw=normalize(P.xy+P.zw*.5-lp);float li=dot(n,-aw);
       g=mix(sc(p,1.),vec3(.93,.96,1.),Q.z)*vec3(.74,.81,.90);
-      g*=1.-.30*smoothstep(-13.,3.,rb(p-aw*7.,P,Q.x));
-      g=mix(g,vec3(1.),smoothstep(2.4,1.,-hd)*.75*smoothstep(.1,.9,-li));
+      float in1=smoothstep(-34.,10.,rb(p-aw*9.,P,Q.x));g*=1.-.20*in1*in1;
+      g=mix(g,vec3(1.),exp(hd/1.6)*.55*smoothstep(0.,1.,-li));
       o=vec4(mix(c,g,smoothstep(1.,-1.,hd)*Q.y)+(h(gl_FragCoord.xy)-.5)*.008,1.);if(hd<=-1.)o.rgb=g;return;
     }
     // frosted face: the scene's own color, lifted
@@ -1714,14 +1714,14 @@ void main(){
     g*=1.-.025*(1.-pool)*smoothstep(.2,1.3,length(q));
     // frost grain shows only where the light rakes it
     g+=(h(floor(p))-.5)*(.006+.026*pool*ray);
-    // polished edge: a glint that peaks where it faces the lamp and dies away around the corners, a dark line opposite
+    // smooth polished edge: every term fades continuously from the rim inward, so no bevel line forms
     float li=dot(n,ld),near=exp(-length(p-clamp(lp,P.xy,P.xy+P.zw))/900.);
-    float gli=pow(max(li,0.),1.4)*(.45+.55*near),ed=smoothstep(2.6,1.2,-hd);
-    g=mix(g,sc(p-n*24.,1.)*.84,ed*.55*smoothstep(.15,-.7,li));
-    g=mix(g,vec3(1.),ed*(.22+.78*gli));
-    // thickness: the cut face catches light on the near side, and light passing through gathers along the far one
-    float cut=smoothstep(8.,6.8,-hd)*(1.-ed);g=mix(g,vec3(1.),cut*.55*gli);
-    g=mix(g,vec3(.86,.95,1.),smoothstep(26.,2.,-hd)*(1.-ed)*.30*max(-li,0.));
+    float gli=pow(max(li,0.),1.4)*(.45+.55*near),ed=exp(min(hd,0.)/2.2);
+    g=mix(g,sc(p-n*24.,1.)*.88,ed*.40*smoothstep(.15,-.8,li));
+    g=mix(g,vec3(1.),ed*(.20+.75*gli));
+    // light soaking in from the near edge, and gathering softly along the far one
+    g=mix(g,vec3(1.),exp(min(hd,0.)/11.)*.26*gli);
+    g=mix(g,vec3(.86,.95,1.),exp(min(hd,0.)/13.)*.22*max(-li,0.));
     c=mix(hit>=0&&hd>-1.?c:g,g,smoothstep(1.,-1.,hd)*Q.y);
     if(Q.y<.999&&hd<=-1.)c=mix(sc(p,0.),g,Q.y);
   }
@@ -1764,7 +1764,7 @@ const SC7E={
  auto:{img:'sky-gen-clearing.jpg',v:[.5,.2,1,3],w:[.46,.55,.45,.12]},stream:{img:'photo-storm-shelf.jpg',v:[.6,.05,1,2],w:[.46,.8,.85,.30]},cpg:{img:'sky-gen-cumulus.jpg',v:[.5,.2,1,1],w:[.46,.55,.45,.05]},pharma:{img:'sky-gen-shower.jpg',v:[.5,.1,1,2],w:[.46,.5,.5,.12]},
  success:{img:'sky-gen-cumulus.jpg',v:[.5,.3,1,0],w:[.46,.2,.45,.05]}};
 /* The menu's track, cut into every scene. The last value marks it as inset; it lines up with .nav7e */
-const NAV7E=[552,24,1272,88,20,.50,1];
+const NAV7E=[552,24,1272,88,44,.54,1];
 const scene7e=()=>{const [s,p]=panes7e();return [s,[NAV7E,...p]]};
 const panes7e=()=>{const k=S.screen;
  if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?[[96,500,1180,384,26,.36]]:s==='usage'?[[1148,272,600,600,300,.42]]:s==='results'?[[96,356,1728,556,26,.5]]:[]]}
