@@ -70,6 +70,21 @@
 }
 
 {
+  name: 'imCreative',
+  title: 'IM creative',
+  type: 'object',
+  fields: [
+    { name: 'title', type: 'string', description: 'Brand and campaign, e.g. REI Opt Outside' },
+    { name: 'group', type: 'string', description: 'Shown above the title', options: { list: ['Standard IM', 'Generative animation IM', 'Index IM', 'Entertainment IM'] } },
+    { name: 'note', type: 'text', rows: 2, description: 'One or two lines on why this one is worth showing' },
+    { name: 'video', type: 'file', options: { accept: 'video/mp4' }, description: 'Full-screen recording of the app, MP4, portrait (about 1320 × 2868). Plays muted on a loop.' },
+    { name: 'poster', type: 'image', description: 'Optional still shown while the video loads' },
+    { name: 'hidden', type: 'boolean', initialValue: false }
+  ],
+  preview: { select: { title: 'title', subtitle: 'group', media: 'poster' } }
+}
+
+{
   name: 'howToWork',
   title: '2. How to work with us',
   type: 'document',
@@ -80,6 +95,7 @@
     { name: 'onPlatformHeadline', type: 'string' },
     { name: 'onPlatformIntro', type: 'text', rows: 3, description: 'Wrap words in **double asterisks** to make them bold.' },
     { name: 'formats', type: 'array', of: [{ type: 'adFormat' }] },
+    { name: 'imCreatives', title: 'IM creative showcase', type: 'array', of: [{ type: 'imCreative' }], description: 'The videos in the IM unit carousel, in order. Leave empty to use the built-in set.' },
     { name: 'offPlatformButton', type: 'string' },
     { name: 'offPlatformHeadline', type: 'string' },
     { name: 'offPlatformItems', type: 'array', of: [{ type: 'titledItem' }] },

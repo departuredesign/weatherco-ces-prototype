@@ -23,7 +23,7 @@ Set `CMS_OPTIONAL=1` to build anyway with whatever `content.js` is already there
 | Studio document | Drives |
 | --- | --- |
 | 1. Who we are | Tab label, the three loop sections (label, eyebrow, headline, stats), proof points on/off, film label |
-| 2. How to work with us | On platform intro and ad formats (show/hide, label, description), off platform items, data partnerships, partner logos |
+| 2. How to work with us | On platform intro and ad formats (show/hide, label, description), the IM creative showcase (videos, title, group, note), off platform items, data partnerships, partner logos |
 | 3. Wired for Weather | Headline, the two Neuro-Insight stats, the four mindsets (weather, headline, stat, opportunity, photo) |
 | 4. Weather in action | Headline, intro, footnote, and the ordered list of use cases |
 | Use case | One brief for the Weather Agent: question, audience, index, top markets, switch on, hold spend, mindset, channels, creative |

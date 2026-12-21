@@ -42,7 +42,7 @@ async function fetchContent() {
 
 const exists = (p) => access(p).then(() => true, () => false);
 const jobs = [];
-/* Queue an image download and return its path relative to the folder the page reads it from. */
+/* Queue an image or video download and return its path relative to the folder the page reads it from. */
 function asset(url, where = 'site', { png = false, keepColor = false } = {}) {
   if (!url) return null;
   const base = url.split('/').pop().split('?')[0];
@@ -53,7 +53,7 @@ function asset(url, where = 'site', { png = false, keepColor = false } = {}) {
   jobs.push((async () => {
     if (await exists(file)) return;
     const res = await fetch(url + (png ? '?fm=png' : ''), { signal: AbortSignal.timeout(60000) });
-    if (!res.ok) throw new Error(`Image download failed: ${url} (${res.status})`);
+    if (!res.ok) throw new Error(`Download failed: ${url} (${res.status})`);
     await writeFile(file, Buffer.from(await res.arrayBuffer()));
   })());
   return 'cms/' + name;
@@ -103,6 +103,7 @@ function transform(r) {
     tabs: [who.tabLabel, work.tabLabel, wired.tabLabel, act.tabLabel, succ.tabLabel].map(lines),
     who: { users: loop(who.monthlyUsers), usage: loop(who.usage), results: loop(who.proofPoints), showResults: who.showProofPoints !== false, vid: esc(who.videoLabel) },
     work: { ey: esc(work.eyebrow), fmt,
+      im: (work.imCreatives || []).filter((c) => c.video && !c.hidden).map((c) => ({ v: asset(c.video, 'ads'), p: asset(c.poster, 'ads'), t: esc(c.title), g: esc(c.group), n: esc(c.note) })),
       on: { btn: esc(work.onPlatformButton), hd: esc(work.onPlatformHeadline), intro: rich(work.onPlatformIntro) },
       off: { btn: esc(work.offPlatformButton), hd: esc(work.offPlatformHeadline), items: (work.offPlatformItems || []).map((i) => [esc(i.title), esc(i.description)]), film: esc(work.filmTitle) },
       data: { btn: esc(work.dataButton), hd: esc(work.dataHeadline), lead: esc(work.dataLead), points: (work.dataPoints || []).map(rich) },
@@ -131,7 +132,7 @@ async function main() {
   const content = transform(raw);
   await Promise.all(jobs);
   await writeFile(OUT, `/* Generated from Sanity (${PROJECT}/${DATASET}) by scripts/build-content.mjs. Do not edit by hand. */\nwindow.TWC_CONTENT=${JSON.stringify(content)};\n`);
-  console.log(`[content] wrote content.js: ${Object.keys(content.act.uc).length} use cases, ${Object.keys(content.succ.cases).length} stories, ${content.work.partners.length} partners`);
+  console.log(`[content] wrote content.js: ${Object.keys(content.act.uc).length} use cases, ${Object.keys(content.succ.cases).length} stories, ${content.work.partners.length} partners, ${content.work.im.length} IM videos`);
 }
 
 main().catch((e) => { console.error(`[content] ${e.message}`); process.exit(1); });

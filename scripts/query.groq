@@ -5,6 +5,7 @@
     proofPoints{progressLabel, eyebrow, headline, headlineBold, stats[]{value, unit, label, source}}},
   "work": *[_id == "howToWork"][0]{tabLabel, eyebrow, onPlatformButton, onPlatformHeadline, onPlatformIntro,
     formats[]{key, label, tag, description, hidden},
+    imCreatives[]{title, group, note, hidden, "video": video.asset->url, "poster": poster.asset->url},
     offPlatformButton, offPlatformHeadline, offPlatformItems[]{title, description}, filmTitle,
     dataButton, dataHeadline, dataLead, dataPoints,
     partners[]{name, "logo": logo.asset->url}},
