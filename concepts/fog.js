@@ -142,15 +142,17 @@ export async function start(stage, sec, hooks) {
   // Hands on the glass
   let dr = null; const pos = e => { const r = stage.getBoundingClientRect(), k = stage._k || 1; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k] };
   const dab = (x, y) => { S.hand = 0; S.pts.push([x, y, performance.now()]); if (S.pts.length > 260) S.pts.shift(); S.seen = performance.now() };
+  // Text on the fogged side steps aside while a hand holds the edge past it
+  const fade = o => scrs.querySelectorAll('.tx').forEach(t => { if (t.offsetLeft > S.home) { t.style.transition = 'opacity .3s'; t.style.opacity = o } });
   const down = e => { const p = pos(e); dr = { p, l: p, el: e.target.closest('[data-a]'), mv: false, len: 0, edge: S.mode === 'split' && Math.abs(p[0] - S.edge) < 90 } };
   const move = e => {
     if (!dr) return; const p = pos(e), d = Math.hypot(p[0] - dr.l[0], p[1] - dr.l[1]); if (!dr.mv && Math.hypot(p[0] - dr.p[0], p[1] - dr.p[1]) < 14) return; dr.mv = true;
-    if (dr.edge) { S.edge = Math.max(L(200), Math.min(L(WIDE), p[0])); return }
+    if (dr.edge) { S.edge = Math.max(L(200), Math.min(L(WIDE), p[0])); fade(S.edge > S.home + 40 ? 0 : 1); return }
     const n = Math.max(1, Math.ceil(d / 34)); for (let i = 1; i <= n; i++) dab(dr.l[0] + (p[0] - dr.l[0]) * i / n, dr.l[1] + (p[1] - dr.l[1]) * i / n); dr.len += d; dr.l = p;
     if (S.mode === 'why' && dr.len > 900) { S.step = 'sunny'; S.mode = 'x'; dr = null; const run = ++S.run; mark(); put(''); show(false, p) }
   };
   const up = () => {
-    if (!dr) return; const d = dr; dr = null; if (d.edge && d.mv) { const f = S.edge; tween(700, t => S.edge = f + (S.home - f) * t, ease.out); return }
+    if (!dr) return; const d = dr; dr = null; if (d.edge && d.mv) { const f = S.edge; tween(700, t => S.edge = f + (S.home - f) * t, ease.out); fade(1); return }
     if (d.mv) return; if (d.el) return act(d.el.dataset.a, d.el.dataset.v, d.p);
     if (S.mode === 'why') act('step', 'sunny', d.p); else dab(...d.p);
   };
