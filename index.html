@@ -29,7 +29,8 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000616}
 #bar :focus-visible{outline:2px solid #33b1ff;outline-offset:1px}
 #vp{position:fixed;inset:56px 0 0 0;overflow:hidden}
 /* Booth kiosk (?kiosk): no cursor, no selection, no pinch zoom, no bar */
-body.kiosk,body.kiosk *{cursor:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.kiosk:not(.mouse),body.kiosk:not(.mouse) *{cursor:none!important}
+body.kiosk,body.kiosk *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.kiosk{touch-action:pan-x pan-y;overscroll-behavior:none}body.kiosk #peek{display:none!important}
 body.nobar #bar{display:none}body.nobar #vp{inset:0}
 #peek{display:none;position:fixed;top:6px;right:6px;z-index:11;font:500 12px var(--font-sans);padding:6px 10px;background:#000a28;color:#c1c7cd;border:1px solid rgba(193,199,205,.25);border-radius:2px;opacity:.25;cursor:pointer}
@@ -1445,6 +1446,10 @@ if(KIOSK){
  idleOn=true;$('#idle').checked=true;
  let lastTouch=Date.now();
  addEventListener('pointerdown',()=>{lastTouch=Date.now()},true);
+ /* A mouse (testing without the touch display) shows the cursor; it hides again after 5 s still or on a touch. */
+ let mouseT=null;
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;document.body.classList.add('mouse');clearTimeout(mouseT);mouseT=setTimeout(()=>document.body.classList.remove('mouse'),5000)},true);
+ addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')document.body.classList.remove('mouse')},true);
  ['contextmenu','selectstart','dragstart','gesturestart'].forEach(t=>addEventListener(t,e=>e.preventDefault(),{capture:true,passive:false}));
  addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[-=+0]$/.test(e.key))e.preventDefault()},true);
