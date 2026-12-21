@@ -1,0 +1,27 @@
+@font-face{font-family:"IBM Plex Sans";font-weight:300;src:url(../fonts/IBMPlexSans-300.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;src:url(../fonts/IBMPlexSans-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;src:url(../fonts/IBMPlexSans-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;src:url(../fonts/IBMPlexSans-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(../fonts/IBMPlexMono-400.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9f0f8}
+body{font-family:"IBM Plex Sans",sans-serif;color:#001141;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;touch-action:none;background:#f7faff}
+#stage canvas{position:absolute;inset:0;width:1920px;height:1080px;display:block}
+.layer{position:absolute;inset:0;pointer-events:none}
+.tx{position:absolute;white-space:nowrap;font-weight:300;letter-spacing:-.01em}
+.md{font-weight:500;letter-spacing:0}.sb{font-weight:600}.rg{font-weight:400;letter-spacing:0}
+.num{letter-spacing:-.045em;font-weight:300;font-feature-settings:"tnum" 0}
+.roy{color:#002d9c}.sec{color:#3a4658}
+.src{font-family:"IBM Plex Mono",monospace;font-weight:400;letter-spacing:0;color:#3a4658}
+.hit,.btn{position:absolute;background:none;border:0;font:inherit;color:inherit;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}button:focus-visible{outline:3px solid #0f62fe;outline-offset:-6px;border-radius:12px}
+/* Every screen's text arrives in order and leaves together */
+.scr{position:absolute;inset:0}
+.scr>.tx,.scr>.in{animation:in .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms) both}
+.scr.out{pointer-events:none}.scr.out>*{animation:out .32s ease both!important}.scr.out *{pointer-events:none!important}
+@keyframes in{from{opacity:0;transform:translateY(26px)}}
+@keyframes out{to{opacity:0}}
+.logo{position:absolute}
+#key{position:fixed;left:50%;bottom:4%;transform:translateX(-50%);background:#001141;color:#fff;font-size:18px;padding:14px 22px;border-radius:8px;z-index:9;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.scr>*{animation-duration:1ms!important;animation-delay:0ms!important}}

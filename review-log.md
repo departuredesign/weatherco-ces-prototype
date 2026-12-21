@@ -125,3 +125,11 @@ Art director's refresh of 7c, from Ben's note that the UI felt dated and his six
 - Grill Mates and Chloraseptic creative show at their own shape instead of being cropped or boxed.
 - Ground and lens stills in assets/site/7d/ are blurred from the Who we are skies. If a sky photo changes, re-bake them.
 - To check at the booth: 300-weight figures at 10 ft, and the Wired for Weather tile animation on the NUC.
+
+## Dec 21: Concept comps after the Clear glass round
+
+- Ben's note on 7d: it reads as ticks and new card shapes on the same layouts. The next round starts from composition.
+- Skylight: one arched opening holds the menu, the pictures and the score. Turning the sky changes the light on the whole screen.
+- Fogged glass: five panes. Wiping or tapping clears the open one. In Weather in action, the share of ZIPs to hold is the share of the glass that stays fogged.
+- Descent (a fall from orbit to street level) was cut before build: the planet risked looking like stock 3D, and it is the heaviest on the NUC's graphics.
+- Not tested: frame rate on the NUC, and legibility on the real panel.
