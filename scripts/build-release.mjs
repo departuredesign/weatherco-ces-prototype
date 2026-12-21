@@ -3,13 +3,14 @@
 // kiosk agent on the booth NUC uses it to download a new release and verify every file.
 // The version is a hash of the file list, so a rebuild with no changes is the same version.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 // Everything the page loads. Keep in step with index.html if it starts loading new folders.
-const INCLUDE = ['index.html', 'content.js', 'twc-primitives.css', 'twc-tokens.css', 'fonts', 'assets'];
+// kiosk/kiosk-agent.mjs rides along so the NUC's agent updates itself.
+const INCLUDE = ['index.html', 'content.js', 'twc-primitives.css', 'twc-tokens.css', 'fonts', 'assets', 'kiosk/kiosk-agent.mjs'];
 const SKIP = /(^|\/)(\.|Thumbs\.db$|desktop\.ini$)|\.csv$/;
 
 function walk(p, out) {
@@ -32,6 +33,8 @@ const release = {
   builtAt: new Date().toISOString(),
   commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null,
   entry: 'index.html',
+  // Booth settings (kiosk/settings.json). The NUC applies them as soon as it reads this file.
+  settings: existsSync(join(ROOT, 'kiosk/settings.json')) ? JSON.parse(readFileSync(join(ROOT, 'kiosk/settings.json'), 'utf8')) : {},
   files,
 };
 writeFileSync(join(ROOT, 'release.json'), JSON.stringify(release, null, 1) + '\n');
