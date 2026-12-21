@@ -154,3 +154,10 @@ Ben: "keep the dimensional elements less puffy/bubbly and more refined", with fo
 - Skies (Ben: "focus more on changes in the sky for now instead of precipitation"): rain, snow and the floating sun specks are gone. Overcast scenes get cloud shadow with light breaking through, cold scenes get drifting haze, sunny ones moving rays, hot ones shimmer. Every sky slowly warms and cools.
 - Menu and glass, third pass (Ben): the track is a pill with a wide, soft inner shadow. The glass edge fades smoothly inward, with no bevel line.
 - Menu, fourth pass (Ben sent a reference): a raised pale pill floats over the scene and the active tab is a key pressed into it, shaded at the top of its lip and lit at the bottom. Text labels stay; no weather icons.
+
+### 7e, Who we are and the menu (Dec 21, Ben)
+- Monthly users: the numbers moved to the right on two overlapping sheets, global behind and US in front, and count up on arrival. The headline sits lower left. The sun now breaks through this sky.
+- Proof points: six claims at once was too much to read. Three panels, two claims each, one open at a time. They advance every 5.5 seconds and open on a tap.
+- Usage: the storm clears behind the headline and the 3x, and stays dark behind the dial.
+- Menu: the selected tab is one continuous soft inset, no lip.
+- Wired for Weather: rebuilt as a split like the stories (Ben: the layout "lost something"). The chosen mindset fills the photo on the left with its result on glass. The right side has the headline, the two proof numbers, and the original's four photo cards as the chooser.
