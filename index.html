@@ -246,6 +246,12 @@ button.ph{cursor:pointer}
 .im7{position:absolute;inset:0;display:flex;flex-direction:column}
 .im7 .adslot7{flex:1;border-radius:0}
 .im7 .wx{height:170px;background:linear-gradient(180deg,rgba(6,22,63,.0),#06163f 30%);padding:18px 22px;color:#fff}
+.im7row{display:flex;align-items:center;gap:28px}
+.phone7.imv{width:290px;height:598px}
+.phone7.imv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#dfe6ee}
+.imcap7{width:380px;margin-left:20px}
+.imcap7 .tb{font-size:24px;line-height:1.35}
+.imcap7 .src7{margin:24px 0 0;font:400 18px/1.4 var(--font-sans);color:var(--ink-soft)}
 .tv7{width:900px;height:506px;background:#05070d;border-radius:12px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px #3a4560;position:relative}
 .tv7 .scrn{width:100%;height:100%;border-radius:4px;overflow:hidden;position:relative;background:#000}
 .tv7 img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1085,11 +1091,21 @@ const SHOW_RESULTS7=CMS?CMS.who.showResults:true; /* Dec 18: back on as Proof po
 const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 2021–2024'],['4','x','nearly 4x more accurate than our next closest competitor','ForecastWatch, 2021–2024'],['#6','','most trusted brand in America','Morning Consult'],['40','+','years of scientific progress',''],['25','+','years of AI innovation',''],['#1','','Weather is the largest factor influencing consumer demand','NRF']];
 const SZ7=AS+'twc-gtm-sizzle.mp4',SZP7=AS+'twc-gtm-sizzle-poster.jpg';
 const VID7=[{l:'Advertising portfolio',poster:'twc-gtm-sizzle-poster.jpg',src:'twc-gtm-sizzle.mp4'}];
-const IMADS=[['ad-grillmates.jpg','McCormick Grill Mates'],['ad-elf-sunscreen.jpg','e.l.f. SKIN'],['ad-ecoflow.jpg','EcoFlow'],['ad-chloraseptic.jpg','Chloraseptic']];
+/* IM unit showcase: full-screen app recordings from TWC (Dec 21 selects; Moana 2 left out at Disney's request). Sanity's IM creative list replaces these. */
+const IMADS=[
+ {v:'im/rei-opt-outside.mp4',p:'im/rei-opt-outside.jpg',t:'REI Opt Outside',g:'Standard IM',n:'A static execution with a strong brand fit for the IM space.'},
+ {v:'im/hersheys-smores.mp4',p:'im/hersheys-smores.jpg',t:'Hershey’s S’mores',g:'Standard IM',n:'Shows indoor or outdoor creative based on the current temperature.'},
+ {v:'im/cooper-tires.mp4',p:'im/cooper-tires.jpg',t:'Cooper Tires',g:'Generative animation IM',n:'Our “endless treadmill” technique: the vehicle stays locked in frame and drives on as the landscape flows by.'},
+ {v:'im/target-halloween.mp4',p:'im/target-halloween.jpg',t:'Target Halloween',g:'Generative animation IM',n:'A holiday build with an animation that would have taken far longer to make by hand.'},
+ {v:'im/wisconsin-dells.mp4',p:'im/wisconsin-dells.jpg',t:'Wisconsin Dells',g:'Generative animation IM',n:'A tourism client’s wide range of assets, animated for each weather condition.'},
+ {v:'im/off-cast.mp4',p:'im/off-cast.jpg',t:'SC Johnson OFF!CAST',g:'Index IM',n:'A mosquito activity index, a natural companion to the forecast.'},
+ {v:'im/energizer.mp4',p:'im/energizer.jpg',t:'Energizer Power Disruption',g:'Index IM',n:'A power disruption index, timely during this winter’s super El Niño.'},
+ {v:'im/pressure.mp4',p:'im/pressure.jpg',t:'Pressure',g:'Entertainment IM',n:'A film about the importance of meteorology, featured in The Weather Channel app.'}];
+const IMNOTE7='Animations made in-house from clients’ static assets.';
 const slot7=(ad,alt,st='')=>`<div class="adslot7" style="${st}"><span class="bl" style="background-image:url('assets/ads/${ad}')"></span><img src="assets/ads/${ad}" alt="${alt}"></div>`;
 const appTop=(t,c)=>`<div class="app7"><div class="c" style="opacity:.7;margin:0 0 8px">Tampa, FL</div><div class="t">${t}</div><div class="c">${c}</div>`;
 function device7(k){
- if(k==='im'){const [ad,b]=IMADS[S.imi];return `<div style="display:flex;align-items:center;gap:48px"><button class="sidearrow" data-act="im7" data-v="-1" aria-label="Previous creative">‹</button><div style="display:flex;flex-direction:column;align-items:center;gap:20px"><div class="phone7"><div class="scrn"><div class="im7">${slot7(ad,b+' ad')}<div class="wx"><div style="font:300 56px/1 var(--font-sans)">72°</div><div style="font:500 18px/1.3 var(--font-sans);opacity:.8;margin-top:6px">Sunny · Tampa, FL</div></div></div></div></div><div class="cdots">${IMADS.map((_,i)=>`<i class="${i===S.imi?'on':''}"></i>`).join('')}</div></div><button class="sidearrow" data-act="im7" data-v="1" aria-label="Next creative">›</button></div>`}
+ if(k==='im'){const c=IMADS[S.imi%IMADS.length]||IMADS[0];return `<div class="im7row"><button class="sidearrow" data-act="im7" data-v="-1" aria-label="Previous creative">‹</button><div class="phone7 imv"><div class="scrn"><video src="assets/ads/${c.v}"${c.p?` poster="assets/ads/${c.p}"`:''} autoplay muted loop playsinline preload="auto" aria-label="${c.t} IM"></video></div></div><button class="sidearrow" data-act="im7" data-v="1" aria-label="Next creative">›</button><div class="imcap7"><p class="grp7" style="margin:0">${c.g}</p><p class="h3" style="margin:12px 0 0">${c.t}</p><p class="tb" style="margin:12px 0 0">${c.n}</p><div class="cdots" style="margin-top:28px">${IMADS.map((_,i)=>`<i class="${i===S.imi?'on':''}"></i>`).join('')}</div>${/animation/i.test(c.g)?`<p class="src7">${IMNOTE7}</p>`:''}</div></div>`}
  if(k==='display')return `<div class="phone7"><div class="scrn">${appTop('74°','Partly sunny')}<div class="hr"><span>1PM 74°</span><span>2PM 75°</span><span>3PM 76°</span></div>${slot7('ad-ecoflow.jpg','EcoFlow ad','height:220px;margin-top:6px')}<div class="card"></div><div class="card"></div></div></div></div>`;
  if(k==='spons')return `<div class="phone7"><div class="scrn">${appTop('70°','Sunny weekend')}<div style="margin-top:22px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.1)"><div style="padding:12px 16px;font:500 14px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;background:#c8102e;color:#fff">Grilling forecast · presented by Grill Mates</div><div style="display:flex;justify-content:space-between;padding:16px;font:500 18px/1.5 var(--font-sans)"><span>Sat<br><b style="font-size:26px">Ideal</b></span><span>Sun<br><b style="font-size:26px">Great</b></span><span>Mon<br><b style="font-size:26px">Fair</b></span></div></div><div class="card"></div><div class="card"></div></div></div></div>`;
  if(k==='aud')return `<div style="display:flex;align-items:center;gap:40px"><div class="phone7"><div class="scrn">${appTop('70°','Sunny weekend')}<div class="hr"><span>Sat 70°</span><span>Sun 72°</span><span>Mon 68°</span></div>${slot7('ad-grillmates.jpg','McCormick Grill Mates ad','height:220px;margin-top:6px')}<div class="card"></div></div></div></div><div class="aud7"><small>Audience</small><b>Weekend grillers</b><small>Signal</small><b>Sunny, 68 to 71°F</b><small>Where</small><b>High-index ZIPs</b></div></div>`;
@@ -1146,6 +1162,7 @@ if(CMS){
  ['on','off','data'].forEach(k=>Object.entries(wk[k]).forEach(([f,v])=>{if(Array.isArray(v)?v.length:v)T7.work[k][f]=v}));
  const fm=Object.entries(wk.fmt).filter(([k])=>FMT7[k]);if(fm.length){const old={...FMT7};Object.keys(FMT7).forEach(k=>delete FMT7[k]);fm.forEach(([k,f])=>FMT7[k]={...old[k],...f});Object.keys(old).forEach(k=>{if(!FMT7[k])FMT7[k]={...old[k],hide:true}})}
  if(wk.partners.length)swap(PARTNERS7,wk.partners.map(p=>p[0]));
+ if(wk.im&&wk.im.length)swap(IMADS,wk.im);
  const wd=CMS.wired;T7.wired.ey=wd.ey||T7.wired.ey;if(wd.hd[0]||wd.hd[1])T7.wired.hd=wd.hd;if(wd.stats.length)T7.wired.stats=wd.stats;T7.wired.mindLabel=wd.mindLabel||T7.wired.mindLabel;
  Object.entries(wd.minds).forEach(([k,m])=>{if(!MIND7[k])return;const sk=SKIES[MIND2SKY[k]];
   Object.assign(sk,{label:m.label||sk.label,mindLabel:m.name||sk.mindLabel,head:m.head&&m.head!==sk.head.join(' ')?[m.head,'']:sk.head,val:m.val,pre:m.pre,unit:m.unit,stat:m.stat||sk.stat});
@@ -1170,7 +1187,7 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
   work:()=>{const w=S.wk;return A(96,216,1000,eb(T7.work.ey)+`<h2 class="twc-headline headline-2">${T7.work[w].hd}</h2>`)+
    R(96,232,`<div class="sub7">${['on','off','data'].map(k=>[k,T7.work[k].btn]).map(([k,l])=>`<button data-act="wk7" data-v="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div>`)+
    (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:var(--ink)">${T7.work.on.intro}</p><div class="fmt7 g2">${Object.entries(FMT7).filter(([,f])=>!f.hide).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${f.wide?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
-     A(760,376,1064,`<div class="stagebox7">${device7(S.fmt)}<span class="adtag">${S.fmt==='im'?'IM unit · creative showcase':FMT7[S.fmt].l}</span></div>`)
+     A(760,376,1064,`<div class="stagebox7">${device7(S.fmt)}${S.fmt==='im'?'':`<span class="adtag">${FMT7[S.fmt].l}</span>`}</div>`)
    :w==='off'?A(96,376,840,`<div class="off7">${T7.work.off.items.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`)+
      A(1000,376,824,grp('Runs on')+`<div class="chan7 v">${CHAN7.map(([c,s,v])=>`<div><span class="vis">${v}</span><span class="lb"><small>${s}</small>${c}</span></div>`).join('')}</div>`)+
      A(1000,860,824,`<button class="filmrow7" data-act="film7"><span class="st" style="background-image:url('${WTP7}')"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span><span class="tx"><b>${T7.work.off.film}</b><small>Tap to watch the film</small></span></button>`)+
