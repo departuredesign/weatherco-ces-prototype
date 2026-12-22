@@ -1662,9 +1662,9 @@ const D7D={...D7B,id:'d7d',name:'Five tabs, clear glass',label:'Prototype 7d: Fi
    Same structure, content, actions and CMS fields as 7c. What changes: one living scene runs behind every section,
    glass is drawn in that scene (so it blurs and bends the real sky), and the controls are raised knobs and dials.
    SKY7E draws the photo or sky, its light (1 sun, 2 overcast, 3 cold haze, 4 heat) and up to eight sheets of glass.
-   Skies are gradients and light drawn in the shader, with no clouds (Ben, Dec 22). Only Wired for Weather and the stories use photos. */
+   Skies are gradients and light drawn in the shader, with no clouds (Ben, Dec 22); see DAY7E. Only Wired for Weather and the stories use photos. */
 const SKY7E=(()=>{
- const SKYPX='sky';
+ const SKYPX='sky',TRAVEL=1900;
  const NOSKY=[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0];
  const N=8,VS=`#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`,
@@ -1790,40 +1790,46 @@ void main(){
  function set(s,panes){if(!g)return;const id=++seq;Promise.resolve(load(s.img)).then(t=>{if(id!==seq)return;s={...s,t};
    const now=cur();st.p=now;st.to=Array.from({length:N},(_,i)=>norm(panes[i])||[...now[i].slice(0,5),0,now[i][6],0]);
    st.from=now.map((q,i)=>q[5]<.02&&panes[i]?[...st.to[i].slice(0,5).map((v,j)=>j===1?v+46:v),0,st.to[i][6],0]:q);
-   if(!st.a){st.a=s;st.b=null;st.mix=0;st.from=st.to}else{if(st.b&&st.mix>.5)st.a=st.b;const same=st.a.img===s.img&&JSON.stringify([st.a.v,st.a.w,st.a.box,st.a.g])===JSON.stringify([s.v,s.w,s.box,s.g]);st.b=same?null:s;st.mix=0}
+   /* sky to sky: the sun travels to the new hour, carrying any weather with it, instead of a crossfade */
+   if(s.g){s.to={h:s.h,o:off(s.g,s.h)};s.fr=s.to;s.t0=0}
+   const on=st.b&&st.mix>.5?st.b:st.a;
+   if(s.g&&on&&on.g){s.fr=skyAt(on);s.t0=performance.now();st.a=s;st.b=null;st.mix=0}
+   else if(!st.a){st.a=s;st.b=null;st.mix=0;st.from=st.to}else{if(st.b&&st.mix>.5)st.a=st.b;const same=st.a.img===s.img&&JSON.stringify([st.a.v,st.a.w,st.a.box])===JSON.stringify([s.v,s.w,s.box]);st.b=same?null:s;st.mix=0}
    st.t0=performance.now()}).catch(e=>console.warn(e.message))}
+ const off=(g,h)=>day7e(h).map((v,i)=>g[i]-v);
+ function skyAt(s){const t=bez(Math.min(1,(performance.now()-s.t0)/(RM?1:TRAVEL))),m=(a,b)=>a+(b-a)*t;return {h:m(s.fr.h,s.to.h),o:s.to.o.map((v,i)=>m(s.fr.o[i],v))}}
+ const skyG=s=>{const k=skyAt(s);return day7e(k.h).map((v,i)=>v+k.o[i])};
  function cur(){if(!st.to)return Array.from({length:N},()=>[0,0,0,0,0,0,.5,0]);const t=bez(Math.min(1,(performance.now()-st.t0)/(RM?1:900)));return st.from.map((a,i)=>a.map((v,j)=>v+(st.to[i][j]-v)*t))}
- function side(n,s,i){const G=g;G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,s.t.s);G.activeTexture(G.TEXTURE1+i);G.bindTexture(G.TEXTURE_2D,s.t.f);G.uniform2fv(L(n+'Z'),s.t.z);G.uniform4fv(L(n+'B'),s.box||[-20,-20,1960,1120]);G.uniform4fv(L(n+'V'),s.v);G.uniform4fv(L(n+'W'),s.w);G.uniform4fv(L(n+'G[0]'),s.g||NOSKY)}
+ function side(n,s,i){const G=g;G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,s.t.s);G.activeTexture(G.TEXTURE1+i);G.bindTexture(G.TEXTURE_2D,s.t.f);G.uniform2fv(L(n+'Z'),s.t.z);G.uniform4fv(L(n+'B'),s.box||[-20,-20,1960,1120]);G.uniform4fv(L(n+'V'),s.v);G.uniform4fv(L(n+'W'),s.w);G.uniform4fv(L(n+'G[0]'),s.g?skyG(s):NOSKY)}
  function frame(t){if(!cv.isConnected){run=0;return}requestAnimationFrame(frame);
   /* the sky needs 30 frames a second; glide at full rate while something moves */
-  const moving=performance.now()-st.t0<1000;if(!st.a||(!moving&&t-run<31))return;run=t;
+  const moving=performance.now()-st.t0<TRAVEL+100;if(!st.a||(!moving&&t-run<31))return;run=t;
   if(st.b){st.mix=Math.min(1,(performance.now()-st.t0)/(RM?1:1100));if(st.mix>=1){st.a=st.b;st.b=null;st.mix=0}}
   g.viewport(0,0,cv.width,cv.height);side('a',st.a,0);side('b',st.b||st.a,2);const q=cur();g.uniform4fv(L('uP[0]'),q.flatMap(x=>x.slice(0,4)));g.uniform4fv(L('uQ[0]'),q.flatMap(x=>[x[4],x[5],x[6],x[7]]));
   const m=st.mix;g.uniform1f(L('uMix'),m*m*(3-2*m));g.uniform1f(L('uK'),cv.height/1080);g.uniform1f(L('uT'),RM?4:t/1000%3600);g.drawArrays(g.TRIANGLES,0,3)}
  return {set,mount(){if(!cv&&ok)init();if(!ok)return document.createElement('div');if(!run){run=1;requestAnimationFrame(frame)}return cv}};
 })();
-/* Scenes. v: focus x, focus y, cloud drift, weather. w: white veil from the top, left, bottom, overall.
-   g: a gradient sky, made by sky7e(top, middle, horizon, light [x, y, glow, size], shafts, passing shade) */
-const sky7e=(t,m,h,[x,y,gl,z],shaft=0,shade=0)=>{const c=k=>[1,3,5].map(i=>parseInt(k.slice(i,i+2),16)/255);return {img:'sky',v:[.5,.5,0,0],g:[...c(t),1,...c(m),gl,...c(h),z,x,y,shaft,shade]}};
+/* One day runs across the whole kiosk (Ben, Dec 22): dawn on Who we are, morning on How to work with us, midday for the
+   Wired for Weather photos, afternoon in Weather in action, golden hour on Success stories. A screen only names its hour.
+   day7e(hour) gives the sky: colors blend between the keys below, and the sun rises left, crosses the top at noon and sets right.
+   DAY7E: hour, top, middle, horizon, glow, glow size, shafts */
+const hex7e=k=>[1,3,5].map(i=>parseInt(k.slice(i,i+2),16)/255);
+const DAY7E=[[6,'#7C9CDE','#CDD6F4','#FFCFB6',1,900,.42],[7.5,'#639DE6','#BBD6F7','#FFE3CE',1,860,.5],[9.5,'#5AA5EE','#ADD5F9','#F8F3EC',.95,800,.62],
+ [12,'#4596EC','#92C8F8','#E8F4FF',1,860,.75],[15,'#58A5EE','#AFD6F9','#FFF0DC',1,820,.65],[18,'#5C9CE8','#B7D3F6','#FFD0A8',.95,900,.5]].map(([h,t,m,z,gl,sz,sh])=>[h,[...hex7e(t),1,...hex7e(m),gl,...hex7e(z),sz,sh]]);
+const day7e=h=>{const i=Math.max(0,Math.min(DAY7E.length-2,DAY7E.findIndex(k=>k[0]>h)-1+(h>=18?DAY7E.length:0))),[h0,a]=DAY7E[i],[h1,b]=DAY7E[i+1],t=(h-h0)/(h1-h0),k=a.map((v,j)=>v+(b[j]-v)*t),n=Math.PI*(h-6)/12;
+ return [...k.slice(0,12),960-1040*Math.cos(n),900-1120*Math.sin(n),k[12],0]};
+const at7e=h=>({img:'sky',v:[.5,.5,0,0],w:[.3,0,0,0],h,g:day7e(h)});
+/* A brief's weather takes over the afternoon: its own colors, glow, shafts and passing shade, under the same 3 PM sun */
+const wx7e=(t,m,z,gl,sz,sh,shade)=>{const s=at7e(15);s.g=[...hex7e(t),1,...hex7e(m),gl,...hex7e(z),sz,s.g[12],s.g[13],sh,shade];return s};
 const SC7E={
- /* Who we are: morning, soft midday, high blue, evening */
- users:{...sky7e('#3F92E8','#9CCCF8','#FFE6D0',[1500,-120,1,840],.8),w:[.2,0,0,0]},
- usage:{...sky7e('#6F9EDC','#C2D9F4','#FFE9DA',[330,800,1,860],.22),w:[.2,0,0,0]},
- results:{...sky7e('#4C9DEE','#92C7F7','#E6F3FF',[260,-150,1,860],.72),w:[.3,0,0,0]},
- reel:{...sky7e('#7FA9E4','#D3DFF5','#FFDDC0',[1700,980,.8,760],.2),w:[.2,0,0,0]},
- /* How to work with us */
- on:{...sky7e('#69AEF1','#B9DAF9','#F1F7FF',[1760,-110,1,860],.75),w:[.3,0,0,0]},
- off:{...sky7e('#58A5EE','#AFD6F8','#FFEBD3',[2010,300,1,900],.65),w:[.3,0,0,0]},
- data:{...sky7e('#9DBDEC','#D8E3F8','#FFE8DA',[240,1130,.85,900],.3),w:[.3,0,0,0]},
- /* Wired for Weather: photos */
+ users:at7e(6),usage:at7e(7),results:at7e(8),reel:at7e(8.75),
+ on:at7e(9.5),off:at7e(10.5),data:at7e(11.5),
+ /* photos. v: focus x, focus y, drift, weather */
  creating:{v:[.5,.245,0,1]},relishing:{v:[.5,.5,0,2]},enduring:{v:[.5,.69,0,3]},cocooning:{v:[.5,.55,0,4]},
- /* Weather in action: each brief's weather, told by its light */
- auto:{...sky7e('#7FB2E6','#C6DEF6','#F2F8FF',[1900,0,.95,820],.55),w:[.3,0,0,0]},
- stream:{...sky7e('#8AA6CB','#BDD0E6','#EEF3F9',[420,-160,.8,900],.25,.5),w:[.3,0,0,0]},
- cpg:{...sky7e('#5BAEF2','#BADDF8','#FFE3B4',[1620,-120,1,820],.7),w:[.3,0,0,0]},
- pharma:{...sky7e('#7FB0E4','#CBDDF4','#F8EEF0',[120,240,.95,820],.45,.35),w:[.3,0,0,0]},
- /* Success stories: golden hour */
- success:{...sky7e('#5C9CE8','#B7D3F6','#FFD5B0',[1960,860,.9,900],.5),w:[.2,0,0,0]}};
+ /* cold and clear, overcast, hot sun, pale and chilly */
+ auto:wx7e('#7FB2E6','#C6DEF6','#F2F8FF',.8,700,.5,0),stream:wx7e('#8AA6CB','#BDD0E6','#EEF3F9',.5,900,.16,.5),
+ cpg:wx7e('#55AAF1','#B6DBF9','#FFDFA8',1,960,.8,0),pharma:wx7e('#86AFE2','#CDDDF4','#F6EEF4',.7,760,.3,.35),
+ success:at7e(18)};
 /* The menu bar, raised over every scene. The last value marks it as the menu; it lines up with .nav7e */
 const NAV7E=[552,24,1272,88,44,.80,1];
 const scene7e=()=>{const [s,p]=panes7e();return [s,[document.querySelector('#h7e.full7')?null:NAV7E,...p]]};
