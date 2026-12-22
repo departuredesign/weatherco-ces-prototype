@@ -114,3 +114,53 @@ Light restyle of 7b. Round 1 used the booth's drop and cloud shapes; Ben cut the
   - Wired for Weather: Enduring is re-cropped (50% 72%) to show her face. Cocooning uses a FLORA-generated heat-wave street (assets/site/sky-gen-heat.jpg, Gemini Nano Banana 3, Dec 18). TWC's AI imagery policy is still open.
   - [NEED] TWCo x TWCh logo lockup artwork for the upper left.
 - Dec 18: GTM sizzle swapped for TWC's subtitled cut (TWCo_GTM Sizzle_FINAL_083126_Subtitles.mp4, same 95.8s). Re-encoded to 1080p H.264, about 3.6 Mbps (41 MB), same path assets/site/twc-gtm-sizzle.mp4. Subtitles are burned in, so it still plays muted.
+
+## Prototype 7d, Clear glass (added Dec 21)
+Art director's refresh of 7c, from Ben's note that the UI felt dated and his six references (ces-content/7c-refine/ref). Idea: the forecast as an instrument. Thin figures and fine ticks on clear glass, with real weather behind it. Copy, numbers, sources, photos, films and logos are the same as 7c and read the same CMS fields.
+- Ground, rims and the royal "chosen" tile are matched to the booth (sky and aqua gradients, white walls, royal cabinets). No cloud or drop graphics.
+- Only figures that run 0 to 100 get a scale: 43%, 90% and the Weather Agent index scores. ROI, lifts, ranks and years don't.
+- The format tag on the phone, the mindset pill and the word "Pause" are gone; each repeated something already on screen. "Pause" is now an icon.
+- Agent steps, ask and facts keep the 7c wording. The agent's top market is now a half gauge; the other two are tick rails.
+- "All stories" is back. In 7c the story photo covers it.
+- Grill Mates and Chloraseptic creative show at their own shape instead of being cropped or boxed.
+- Ground and lens stills in assets/site/7d/ are blurred from the Who we are skies. If a sky photo changes, re-bake them.
+- To check at the booth: 300-weight figures at 10 ft, and the Wired for Weather tile animation on the NUC.
+
+## Dec 21: Concept comps after the Clear glass round
+
+- Ben's note on 7d: it reads as ticks and new card shapes on the same layouts. The next round starts from composition.
+- Skylight: one arched opening holds the menu, the pictures and the score. Turning the sky changes the light on the whole screen.
+- Fogged glass: five panes. Wiping or tapping clears the open one. In Weather in action, the share of ZIPs to hold is the share of the glass that stays fogged.
+- Descent (a fall from orbit to street level) was cut before build: the planet risked looking like stock 3D, and it is the heaviest on the NUC's graphics.
+- Not tested: frame rate on the NUC, and legibility on the real panel.
+
+## Dec 21: Prototype 7e, "Depth"
+
+- Ben passed on Skylight and Fogged glass. His direction: keep the structure, rework the nuances. Fewer cards and tabs, more dimension, more air, and more of the generative skies and moving weather. The two comps were removed from the branch.
+- Every section now sits on a living scene: clouds, snow, rain, sun or heat.
+- The tab pills became plain text with light under the active one. Choice tiles became a groove with a raised knob. Stat and agent cards became one sheet of frosted glass per screen.
+- Scores sit on raised dials with light underneath. Success stories are tall glass panels with a round photo window.
+- Not tested: frame rate on the NUC, and legibility on the real panel.
+
+### 7e refinement (Dec 21, after Ben's review)
+Ben: "keep the dimensional elements less puffy/bubbly and more refined", with four references (thin machined rims with soft edge light, though with "too much shadow", and recessed dials).
+- Glass sheets: the wide pillowy rim is now one hairline edge and a fine machined step; corners 48 to 26px; light from the upper left, pale shadow to the lower right.
+- Dials: flat disc with a raised lip in a recessed channel, blue fills to the score, a marker sits at the value. The monthly dial has 30 marks, one per day.
+- Selectors, buttons, lenses and bullets: smaller and flatter, no halos.
+- Success stories: four capsules became one sheet, with the photos standing up out of its top edge.
+- Menu: the light band is gone. The logo and menu sit in the sky, which brightens softly behind them, and the active item carries the same small marker as the selectors. On a story, the photo and the glass now run the full height.
+- Light (Ben: "more like light is hitting it and less like a halo around it"): the glow outside the glass is gone. Each scene has one lamp (the sun where there is one, otherwise high left). It rakes across the sheet, glints on the nearest edge, and throws the shadow the other way. Controls are lit from above with no glow.
+- Menu, second pass (Ben): the five tabs sit in a darker track cut into the scene, and the active one is a light key that slides between them. The logo stays outside it.
+- Skies (Ben: "focus more on changes in the sky for now instead of precipitation"): rain, snow and the floating sun specks are gone. Overcast scenes get cloud shadow with light breaking through, cold scenes get drifting haze, sunny ones moving rays, hot ones shimmer. Every sky slowly warms and cools.
+- Menu and glass, third pass (Ben): the track is a pill with a wide, soft inner shadow. The glass edge fades smoothly inward, with no bevel line.
+- Menu, fourth pass (Ben sent a reference): a raised pale pill floats over the scene and the active tab is a key pressed into it, shaded at the top of its lip and lit at the bottom. Text labels stay; no weather icons.
+
+### 7e, Who we are and the menu (Dec 21, Ben)
+- Monthly users: the numbers moved to the right on two overlapping sheets, global behind and US in front, and count up on arrival. The headline sits lower left. The sun now breaks through this sky.
+- Proof points: six claims at once was too much to read. Three panels, two claims each, one open at a time. They advance every 5.5 seconds and open on a tap.
+- Usage: the storm clears behind the headline and the 3x, and stays dark behind the dial.
+- Menu: the selected tab is one continuous soft inset, no lip.
+- Wired for Weather: rebuilt as a split like the stories (Ben: the layout "lost something"). The chosen mindset fills the photo on the left with its result on glass. The right side has the headline, the two proof numbers, and the original's four photo cards as the chooser.
+- TEST, may be reverted: on Watch, the film grows from its card to the full screen after 1.6 seconds and the menu steps back. A tap brings the menu back. `FILL7E=false` in `index.html` turns it off.
+- Dec 22, quieter skies in 7e (Ben: clouds were "a dominant feature of the entire kiosk"; "focus more on sky gradients and light"). All eleven cloud-photo backgrounds are now gradient skies drawn in the shader, each with its own time of day and one light source. Bands of color drift, the light breathes, soft shafts move. The Streaming brief dims and lifts like an overcast day, with no cloud shapes. Wired for Weather and the stories keep their photos.
+- Dec 22, one day across the kiosk (Ben said yes to a single rule for the skies). Each 7e screen names an hour and `day7e(hour)` gives its colors and sun position: Who we are 6 to 8:45 AM, How to work with us 9:30 to 11:30 AM, Wired for Weather is midday photos, Weather in action 3 PM, Success stories 6 PM. The sun travels between hours in 1.9 seconds. In Weather in action the brief's weather takes over the colors and light.
