@@ -30,6 +30,11 @@ Set `CMS_OPTIONAL=1` to build anyway with whatever `content.js` is already there
 | 5. Success stories | Headline and the ordered list of stories |
 | Success story | Brand, industry, headlines, card stat, story stat, summary, photo, logo |
 
+Proof points: the last stat in the list stays on screen, large, on the left. The others take turns on the right, in list order.
+
+To preview new wording or layouts before publishing in Sanity, add `?builtin` to the address. The page then uses the
+built-in copy in `index.html`.
+
 Fixed in code on purpose: layout and animation, the phone mockups for each ad format (formats are matched by `key`),
 the four mindset colours (matched by `key`), the sizzle and Weather Targeting films, and Prototypes 1 to 6.
 
