@@ -30,6 +30,23 @@ starts over from attract (not while a film is playing). Pinch zoom, long-press m
 drag are blocked. Every 30 s it posts `{screen, idleMs, film}` to `/api/heartbeat`; if the agent answers
 `reload: true` (a new release was swapped in) it reloads.
 
+## Kiosk Remote
+
+A small page for restarting and checking the booth from a Mac or phone, with no Terminal and no password:
+**`http://<the NUC's Tailscale address>:8090`**. The device needs Tailscale on, signed in to our network.
+To keep it as an app: in Safari on a Mac, *File > Add to Dock*; on an iPhone, *Share > Add to Home Screen*.
+
+It shows whether the touchscreen is running, and can restart the touchscreen (closes Chrome; `start-kiosk.ps1` reopens it),
+restart the NUC, check for, show, hold and undo updates, and show recent activity. It can't turn the NUC off.
+
+- The agent serves it (`kiosk/remote.html`), on the Tailscale address only, never on the booth's network.
+- **Anyone on our Tailscale network can use it.** Tailscale is the sign-in, so don't add people to it who shouldn't
+  be able to restart the booth. To turn the page off, set `"remotePort": 0` in `C:\Kiosk\config.json` and restart the agent.
+- It needs the NUC on, online and running the agent. If it doesn't open but SSH does, run
+  `Get-Process node | Stop-Process -Force`, then look at `C:\Kiosk\logs`.
+- A rollback by hand changes what visitors see but keeps the current agent, so the remote stays available. The previous
+  agent is `C:\Kiosk\bin\kiosk-agent.mjs.prev`.
+
 ## Updates
 
 - A release is the set of files in `release.json`. Its version is a hash of the files, so a rebuild with nothing

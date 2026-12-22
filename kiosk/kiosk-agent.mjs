@@ -19,12 +19,16 @@
 //   curl -X POST http://127.0.0.1:8080/api/rollback    go back to the previous release
 //   curl -X POST http://127.0.0.1:8080/api/reload      reload the page
 //   curl -X POST "http://127.0.0.1:8080/api/auto?on=0" hold updates (stage only); on=1 to resume
+//
+// The Kiosk Remote (remote.html, next to this file) is the same commands plus restarts, as a page at
+// http://<the NUC's Tailscale address>:8090. It listens on the Tailscale address only.
 
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync,
-  statSync, writeFileSync, appendFileSync, copyFileSync, linkSync } from 'node:fs';
+  statSync, statfsSync, writeFileSync, appendFileSync, copyFileSync, linkSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { spawnSync } from 'node:child_process';
+import { networkInterfaces, uptime } from 'node:os';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,12 +45,14 @@ const DEFAULTS = {
   healthcheckUrl: '',                // e.g. https://hc-ping.com/<uuid>
   pingSeconds: 60,
   staleSeconds: 90,                  // no heartbeat for this long = page is not alive
+  remotePort: 8090,                  // the Kiosk Remote page, on the Tailscale address only; 0 = off
+  remoteHost: '',                    // leave empty to find the Tailscale address (set only for testing)
 };
 const local = existsSync(CONFIG_PATH) ? JSON.parse(readFileSync(CONFIG_PATH, 'utf8')) : {};
 // Settings that may also come from the release (kiosk/settings.json in the repo, published inside
 // release.json). They're read every time release.json is fetched, before the release is applied,
 // so holding updates or adding the uptime URL works without touching the machine.
-// root, port and updateUrl are local only: a bad value there could cut the NUC off.
+// root, port, updateUrl and the remote's address are local only: a bad value there could cut the NUC off.
 const REMOTE_KEYS = { healthcheckUrl: 'string', autoUpdate: 'boolean', checkMinutes: 'number', idleSeconds: 'number',
   pingSeconds: 'number', staleSeconds: 'number', keep: 'number' };
 const cfg = { ...DEFAULTS, ...local };
@@ -129,16 +135,18 @@ async function installRelease(manifest, fetchFile, label) {
   return m.version;
 }
 
-function activate(version, why) {
+function activate(version, why, byHand = false) {
   if (!haveRelease(version)) throw new Error(`release ${version} is not on disk`);
   if (version === state.current) return;
   state.previous = state.current || null;
   state.current = version;
+  state.rolledBack = byHand;
   if (state.staged === version) state.staged = null;
   saveState();
   page.reload = true;
   log(`now showing ${version} (${why}); previous ${state.previous}`);
   prune();
+  syncRemote();
   selfUpdate();
 }
 
@@ -211,8 +219,10 @@ function applyRemoteSettings(raw) {
 // A release carries kiosk/kiosk-agent.mjs. When the release that is now showing has a different
 // agent than the one running, check that it parses, copy it over this file (keeping .prev),
 // and exit: run-agent.ps1 starts the new one 3 seconds later.
+// A rollback by hand changes what visitors see, not the agent: an older agent could be missing
+// the Kiosk Remote that asked for the rollback.
 function selfUpdate() {
-  if (!state.current) return;
+  if (!state.current || state.rolledBack) return;
   const next = join(relPath(state.current), 'kiosk', 'kiosk-agent.mjs');
   const me = fileURLToPath(import.meta.url);
   if (!existsSync(next) || resolve(next) === resolve(me)) return;
@@ -227,6 +237,23 @@ function selfUpdate() {
   } catch (e) { log(`agent self-update failed: ${e.message}`); return; }
   log(`agent updated from release ${state.current}, restarting`);
   setTimeout(() => process.exit(0), 500);
+}
+
+// The Kiosk Remote's page and icon also ride along in the release. They're kept next to this file,
+// so the remote still opens when the release showing is older than the remote or missing.
+const REMOTE_FILES = ['remote.html', 'remote-icon.png'];
+function syncRemote() {
+  if (!state.current || state.rolledBack) return;
+  for (const n of REMOTE_FILES) {
+    const from = join(relPath(state.current), 'kiosk', n), to = join(HERE, n);
+    try {
+      if (!existsSync(from) || resolve(from) === resolve(to)) continue;
+      const a = readFileSync(from);
+      if (existsSync(to) && sha256(a) === sha256(readFileSync(to))) continue;
+      writeFileSync(to + '.tmp', a);
+      renameSync(to + '.tmp', to);
+    } catch (e) { log(`couldn't update ${n}: ${e.message}`); }
+  }
 }
 
 function pageIdle() {
@@ -281,6 +308,26 @@ function readBody(req) {
   return new Promise(ok => { let b = ''; req.on('data', c => { if (b.length < 1e5) b += c; }); req.on('end', () => ok(b)); });
 }
 
+// Commands shared by the local API and the Kiosk Remote. Returns false for an unknown name.
+function command(name, url, res) {
+  switch (name) {
+    case 'check': checkForUpdate('manual'); send(res, 202, { checking: true }); return true;
+    case 'apply':
+      if (!state.staged) { send(res, 409, { error: 'nothing staged', status: status() }); return true; }
+      activate(state.staged, 'applied by hand'); send(res, 200, status()); return true;
+    case 'rollback':
+      if (!haveRelease(state.previous)) { send(res, 409, { error: 'no previous release on disk' }); return true; }
+      state.skip = state.current; state.staged = null;
+      activate(state.previous, 'rolled back by hand', true); send(res, 200, status()); return true;
+    case 'reload': page.reload = true; send(res, 200, { reload: true }); return true;
+    case 'auto':
+      state.autoUpdate = url.searchParams.get('on') !== '0'; saveState();
+      log(`auto update ${state.autoUpdate ? 'on' : 'off (stage only)'}`); maybeApply();
+      send(res, 200, status()); return true;
+    default: return false;
+  }
+}
+
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
@@ -297,22 +344,7 @@ const server = createServer(async (req, res) => {
         const reload = page.reload; page.reload = false;
         return send(res, 200, { reload, version: state.current });
       }
-      if (p === '/api/check') { checkForUpdate('manual'); return send(res, 202, { checking: true }); }
-      if (p === '/api/apply') {
-        if (!state.staged) return send(res, 409, { error: 'nothing staged', status: status() });
-        activate(state.staged, 'applied by hand'); return send(res, 200, status());
-      }
-      if (p === '/api/rollback') {
-        if (!haveRelease(state.previous)) return send(res, 409, { error: 'no previous release on disk' });
-        state.skip = state.current; state.staged = null;
-        activate(state.previous, 'rolled back by hand'); return send(res, 200, status());
-      }
-      if (p === '/api/reload') { page.reload = true; return send(res, 200, { reload: true }); }
-      if (p === '/api/auto') {
-        state.autoUpdate = url.searchParams.get('on') !== '0'; saveState();
-        log(`auto update ${state.autoUpdate ? 'on' : 'off (stage only)'}`); maybeApply();
-        return send(res, 200, status());
-      }
+      if (command(p.slice(5), url, res)) return;
       return send(res, 404, { error: 'unknown command' });
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'GET only' });
@@ -346,6 +378,98 @@ const server = createServer(async (req, res) => {
   }
 });
 
+// ---------- the Kiosk Remote (over Tailscale) ----------
+// Anyone who can reach this address can restart the kiosk, so it listens only on the Tailscale
+// address, answers only Tailscale addresses, and refuses requests that another website could forge.
+const onWindows = process.platform === 'win32';
+const sys32 = (...p) => join(process.env.SystemRoot || 'C:\\Windows', 'System32', ...p);
+const isTailscale = ip => { const m = /^(?:::ffff:)?100\.(\d+)\.\d+\.\d+$/.exec(ip || ''); return !!m && +m[1] >= 64 && +m[1] <= 127; };
+function tailscaleAddress() {
+  if (cfg.remoteHost) return cfg.remoteHost;
+  for (const [name, addrs] of Object.entries(networkInterfaces()))
+    if (/tailscale/i.test(name)) for (const a of addrs) if (a.family === 'IPv4' && isTailscale(a.address)) return a.address;
+  return null;
+}
+// Off Windows (testing) the restarts are only logged.
+function run(exe, args) {
+  if (!onWindows) { log(`(not Windows) would run: ${exe} ${args.join(' ')}`); return 0; }
+  const r = spawnSync(sys32(exe), args, { encoding: 'utf8', windowsHide: true, timeout: 20000 });
+  if (r.status !== 0) log(`${exe} ${args.join(' ')}: exit ${r.status} ${(r.stderr || r.error?.message || '').trim()}`);
+  return r.status;
+}
+function remoteStatus() {
+  let freeGB = null;
+  try { const d = statfsSync(cfg.root); freeGB = Math.round(d.bavail * d.bsize / 1e9); } catch {}
+  return { ...status(), now: Date.now(), bootedAt: Math.round(Date.now() - uptime() * 1000), agentStartedAt: startedAt,
+    lastBeatAt: page.lastBeat || null, checking, canRollBack: haveRelease(state.previous), freeGB };
+}
+function recentLog() {
+  const names = readdirSync(LOG_DIR).filter(n => /^agent-\d{4}-\d\d-\d\d\.log$/.test(n)).sort().slice(-2);
+  const lines = names.flatMap(n => readFileSync(join(LOG_DIR, n), 'utf8').split('\n').filter(Boolean));
+  return lines.slice(-40).reverse();
+}
+function trustedRequest(req) {
+  // The Host check stops a website from pointing its own name at this address (DNS rebinding).
+  const host = (req.headers.host || '').replace(/:\d+$/, '').toLowerCase();
+  const hostOk = /^[\d.]+$/.test(host) || /^[a-z0-9-]+$/.test(host) || host.endsWith('.ts.net');
+  return hostOk && (cfg.remoteHost ? true : isTailscale(req.socket.remoteAddress));
+}
+const remote = createServer((req, res) => {
+  try {
+    if (!trustedRequest(req)) return send(res, 403, { error: 'not allowed' });
+    const url = new URL(req.url, 'http://localhost'), p = url.pathname;
+    if (req.method === 'GET') {
+      if (p === '/') return send(res, 200, readFileSync(join(HERE, 'remote.html'), 'utf8'), TYPES['.html']);
+      if (p === '/icon.png') { res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'no-cache' }); return res.end(readFileSync(join(HERE, 'remote-icon.png'))); }
+      if (p === '/app.webmanifest') return send(res, 200, { name: 'Kiosk Remote', short_name: 'Kiosk Remote', start_url: '/', display: 'standalone',
+        background_color: '#eef4fc', theme_color: '#eef4fc', icons: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }] }, 'application/manifest+json');
+      if (p === '/api/status') return send(res, 200, remoteStatus());
+      if (p === '/api/log') return send(res, 200, { lines: recentLog() });
+      return send(res, 404, { error: 'not found' });
+    }
+    // Another site's page can't add this header without permission, which is never given.
+    if (req.method !== 'POST' || req.headers['x-kiosk-remote'] !== '1') return send(res, 403, { error: 'not allowed' });
+    const name = p.replace(/^\/api\//, '');
+    log(`remote: ${name}${url.search} from ${req.socket.remoteAddress}`);
+    if (name === 'restart-touchscreen') {
+      // start-kiosk.ps1 opens Chrome again about 3 seconds after it closes.
+      const code = run('taskkill.exe', ['/F', '/T', '/IM', 'chrome.exe']);
+      if (code === 128) return send(res, 409, { error: "The touchscreen isn't open on the NUC. Restart the NUC instead." });
+      return code === 0 ? send(res, 202, { at: Date.now() }) : send(res, 500, { error: "Windows wouldn't close the touchscreen. Restart the NUC instead." });
+    }
+    if (name === 'restart-nuc') {
+      const code = run('shutdown.exe', ['/r', '/f', '/t', '3', '/c', 'Restart from the Kiosk Remote']);
+      return code === 0 ? send(res, 202, { at: Date.now() }) : send(res, 500, { error: "Windows wouldn't restart." });
+    }
+    if (name === 'restart-agent') {   // run-agent.ps1 starts it again in 3 seconds
+      send(res, 202, { at: Date.now() }); setTimeout(() => process.exit(0), 300); return;
+    }
+    if (command(name, url, res)) return;
+    send(res, 404, { error: 'unknown command' });
+  } catch (e) {
+    log(`remote error: ${e.message}`);
+    if (!res.headersSent) send(res, 500, { error: 'server error' }); else res.end();
+  }
+});
+// Tailscale can come up after the agent, or change address, so keep looking.
+let remoteOn = null, firewallSet = false;
+remote.on('error', e => { log(`remote: ${e.message}`); remoteOn = null; });
+function keepRemoteUp() {
+  if (!cfg.remotePort) return;
+  const addr = tailscaleAddress();
+  if (!addr || (addr === remoteOn && remote.listening)) return;
+  if (!firewallSet) {
+    // Before listening, so Windows never shows its "allow access" pop-up on the touchscreen.
+    const rule = 'name=TWC Kiosk Remote';
+    if (onWindows) spawnSync(sys32('netsh.exe'), ['advfirewall', 'firewall', 'delete', 'rule', rule], { windowsHide: true, timeout: 20000 });
+    firewallSet = run('netsh.exe', ['advfirewall', 'firewall', 'add', 'rule', rule, 'dir=in', 'action=allow', 'protocol=TCP',
+      `localport=${cfg.remotePort}`, 'remoteip=100.64.0.0/10']) === 0;
+    if (!firewallSet) return;
+  }
+  const listen = () => { remoteOn = addr; remote.listen(cfg.remotePort, addr, () => log(`Kiosk Remote on http://${addr}:${cfg.remotePort}`)); };
+  if (remote.listening) { remote.close(listen); remote.closeAllConnections(); } else listen();
+}
+
 // ---------- seed from a folder ----------
 async function seed(folder) {
   const dir = resolve(folder);
@@ -373,7 +497,10 @@ if (cmd === 'seed') {
   every(() => checkForUpdate(), () => cfg.checkMinutes * 60000);
   setInterval(maybeApply, 15000);
   every(ping, () => cfg.pingSeconds * 1000);
+  syncRemote();
   selfUpdate();
+  try { keepRemoteUp(); } catch (e) { log(`remote: ${e.message}`); }
+  setInterval(() => { try { keepRemoteUp(); } catch (e) { log(`remote: ${e.message}`); } }, 20000);
   setInterval(pruneLogs, 6 * 3600000);
   // First install with no internet and no seed: keep serving the "Starting up" page and retrying.
 }
