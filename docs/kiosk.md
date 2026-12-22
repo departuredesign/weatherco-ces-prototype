@@ -30,6 +30,20 @@ starts over from attract (not while a film is playing). Pinch zoom, long-press m
 drag are blocked. Every 30 s it posts `{screen, idleMs, film}` to `/api/heartbeat`; if the agent answers
 `reload: true` (a new release was swapped in) it reloads.
 
+## Getting online at the booth
+
+Ethernet is the default: plug in a cable and it's online, no setup. Without a cable, the install crew can join Wi-Fi from
+a hidden network screen: **tap the top-left corner of the screen 5 times within 3 seconds**. It lists nearby networks,
+takes the password on an on-screen keyboard, and connects (the agent writes a Windows Wi-Fi profile with `netsh`, so
+it reconnects after every restart). It also shows whether the NUC is online, the release it's showing, and whether
+uptime alerts are on. It opens by itself only once per boot: if the PC started in the last 10 minutes and still has no internet 15 seconds
+after the page loads, it offers Wi-Fi with a Skip button and starts the touchscreen on its own after 60 seconds
+untouched, so a nightly reboot or a booth with no internet still ends up on attract. Offline is fine for visitors: it
+only pauses updates and alerts.
+Idle reset and updates wait while it's open, and it closes itself after 2 minutes untouched.
+
+Not supported: Wi-Fi with a sign-in page (captive portal) or company logins (802.1X). Those need ethernet or a hotspot.
+
 ## Updates
 
 - A release is the set of files in `release.json`. Its version is a hash of the files, so a rebuild with nothing
