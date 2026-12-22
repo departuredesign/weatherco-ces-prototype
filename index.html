@@ -1403,8 +1403,9 @@ const CHAN7=[
  ['Search','Paid search',`<span class="m-srch"><em>portable generator near me</em><b>Sponsored</b><i></i><i class="s"></i></span>`],
  ['Social','Social feeds',`<span class="m-soc"><i></i><img src="assets/ads/ad-grillmates.jpg" alt=""></span>`],
  ['Audio','Streaming audio',`<span class="m-aud">${Array.from({length:22},(_,i)=>`<i style="height:${18+Math.round(Math.abs(Math.sin(i*1.7))*54)}px"></i>`).join('')}</span>`]];
+/* Dec 22: Relishing is a generated overcast waterfront (Figma Weave), Ben's pick; the old one was a sunset through a rainy window. */
 /* Dec 18: Enduring re-cropped to show her face; Cocooning is a FLORA-generated heat wave street (sweltering heat, not a resort). */
-const MINDIMG7={creating:[SKYIMG6.sunny,'center'],relishing:[SKYIMG6.overcast,'center'],enduring:[SKYIMG6.cold,'50% 72%'],cocooning:['sky-gen-heat.jpg','center 60%']};
+const MINDIMG7={creating:[SKYIMG6.sunny,'center'],relishing:['sky-gen-overcast-waterfront.jpg','center'],enduring:[SKYIMG6.cold,'50% 72%'],cocooning:['sky-gen-heat.jpg','center 60%']};
 const MIND7={creating:{opp:'Launch, try and buy. Lead with new products and bold offers.'},relishing:{opp:'Tell the fuller story. Detail-rich creative for considered purchases.'},enduring:{opp:'Comfort and connection. Warm, reassuring messages land.'},cocooning:{opp:'Keep it simple. Fewer words, one clear benefit.'}};
 const WT7=AS+'twc-weather-targeting.mp4',WTP7=AS+'twc-weather-targeting-poster.jpg';
 const UC7={
@@ -1952,7 +1953,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
    const adv=`<p class="t" style="margin-top:12px;font-size:23px;line-height:31px">${MIND7[m].opp}</p>`;
    const top=B7D(96,176,736,0,hd7d(T.hd[0],T.hd[1],1).replace('class="hd br"','class="hd br" style="font-size:72px;line-height:78px"'))+
     T.stats.slice(0,2).map(([v,u,l,so],i)=>B7D([1120,1484][i],176,340,0,`${N7e(v,u,96).replace('<u>','<u style="color:#0043CE">')}<p class="lb" style="color:var(--navy);font-size:24px;line-height:31px;margin-top:14px">${l}</p><span class="so">${so||''}</span>`,'',1+i)).join('');
-   return top+ks.map((k,j)=>`<button class="a e col7" data-act="mind7" data-v="${k}" aria-pressed="${k===m}" data-fl="${k}" style="left:${96+272*j+(j>n?664:0)}px;width:${j===n?440:248}px;--i:${3+j}"><i style="${pic(k)};background-position:${{creating:'47% 30%',relishing:'66% 60%',enduring:'34% 62%',cocooning:'23% 60%'}[k]||'center'}"></i><b>${ML7[k]}</b><span>${lab(k)}</span></button>`).join('')+
+   return top+ks.map((k,j)=>`<button class="a e col7" data-act="mind7" data-v="${k}" aria-pressed="${k===m}" data-fl="${k}" style="left:${96+272*j+(j>n?664:0)}px;width:${j===n?440:248}px;--i:${3+j}"><i style="${pic(k)};background-position:${{creating:'47% 30%',relishing:'50% 50%',enduring:'34% 62%',cocooning:'23% 60%'}[k]||'center'}"></i><b>${ML7[k]}</b><span>${lab(k)}</span></button>`).join('')+
     `<div class="a e" style="left:${576+272*n}px;top:472px;width:400px;--i:5" data-k="m1" data-d="640">${line}<div style="margin-top:26px">${res(112)}${adv}</div></div>`},
   audience:()=>{const u=UC7[S.uc],T=T7.act,[top,...oth]=u.mk,g=nb7d,E=Object.entries(UC7);
    return B7D(96,196,660,0,hd7d(T.hd[0],T.hd[1],1).replace('class="hd br"','class="hd br" style="font-size:62px;line-height:70px"'))+B7D(96,360,600,0,`<p class="t" style="font-size:27px;line-height:38px">${T.intro}</p>`,'',1)+
