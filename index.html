@@ -352,7 +352,7 @@ button.ph{cursor:pointer}
 @keyframes in7{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes grow7{from{width:0}}
 .filt7{display:flex;gap:12px}
-.cases7{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cases7{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:20px}
 .case7{position:relative;height:640px;border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;padding:0;background:#000b2b;text-align:left;color:#fff;display:flex;flex-direction:column}
 .case7 .ph7{height:300px;background-size:cover;background-position:center;filter:saturate(.8);position:relative}
 .case7 .bd{flex:1;display:flex;flex-direction:column;gap:14px;padding:24px 28px}
@@ -437,6 +437,19 @@ button.ph{cursor:pointer}
 .off7{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .off7 div{display:flex;flex-direction:column;gap:12px;padding:28px;min-height:250px;border:2px solid var(--line-soft);border-radius:12px;background:rgba(0,17,65,.55)}
 .off7 b{font:600 34px/1.1 var(--font-sans);color:#fff}.off7 span{font:400 24px/1.3 var(--font-sans);color:var(--ink-soft)}
+.pts7 .lb,.pts7 .so,.pts7 .n,.pts7 b{display:block}
+.fix7,.turn7,.p7,.idx7{position:absolute}
+.p7{opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .25s,visibility 0s .25s,transform 0s .25s}.p7.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s .22s,visibility 0s .22s,transform .7s .22s cubic-bezier(.2,.8,.2,1)}
+.idx7{display:grid;grid-template-columns:repeat(var(--n),1fr)}.idx7 button{border:0;background:none;cursor:pointer;font-family:var(--font-sans);white-space:nowrap}
+.d7c .wa7 .pts7 b{font:500 200px/.95 var(--font-sans);letter-spacing:-.03em;color:var(--navy);white-space:nowrap}.d7c .wa7 .pts7 b u{text-decoration:none;font-weight:300;font-size:.42em;color:var(--blue);margin-left:12px}
+.d7c .pts7 .lb{font-size:34px;line-height:44px;color:var(--navy);margin-top:36px}.d7c .pts7 .so{font:500 20px/28px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin-top:10px}
+.d7c .fix7{left:0;top:128px;width:600px;padding-top:40px}.d7c .turn7{left:704px;top:128px;width:1024px;height:580px}
+.d7c .fix7::before,.d7c .turn7::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(15,98,254,.30)}
+.d7c .wa7 .pts7 .fix7 b{color:var(--royal);margin-left:-8px}.d7c .fix7 .lb{font-size:44px;line-height:54px;text-wrap:balance}
+.d7c .p7{left:0;right:0;top:40px}
+.d7c .idx7{left:0;right:0;bottom:0;height:96px}.d7c .idx7 .groove{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(15,98,254,.30)}
+.d7c .idx7 .knob{position:absolute;left:calc(100%*var(--on)/var(--n));top:-1px;width:calc(100%/var(--n));height:4px;border-radius:2px;background:var(--blue);transition:left .6s cubic-bezier(.3,.9,.3,1)}
+.d7c .idx7 button{height:96px;text-align:left;padding:0;font-size:28px;font-weight:400;color:var(--ink-muted)}.d7c .idx7 button[aria-pressed=true]{font-weight:600;color:var(--navy)}
 .wa7 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 64px;margin-top:48px}.wa7 .g3 .bs b{font-size:96px}.wa7 .g3 .bs b u{font-size:48px}.wa7 .g3 .bs span{font-size:30px}
 @media (prefers-reduced-motion: reduce){.wa7 .sc.on .bg,.wa7 .sc.on .in{animation:none;opacity:1;transform:none}}
 /* ---------- D7c round 2: airy glass (art director's plan-r2, Dec 11). Scoped to .d7c; Day tokens via data-theme on the stage ---------- */
@@ -809,13 +822,15 @@ button.ph{cursor:pointer}
 .d7e .filmov7 .fr{border-radius:12px}
 .d7e .big7 .hd{font-size:84px;line-height:94px}
 .d7e .prog7 button:focus-visible{outline:none}
-.d7e .pan7{top:384px;height:500px;overflow:hidden;color:var(--navy);transition:left .9s cubic-bezier(.65,0,.35,1),width .9s cubic-bezier(.65,0,.35,1)}
-.d7e .pan7 .pk{position:absolute;left:0;top:0;width:300px;height:500px;display:grid;place-items:center;opacity:.62;transition:opacity .5s .4s}
-.d7e .pan7 .op{position:absolute;left:0;top:0;width:1080px;height:500px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-content:center;padding:0 40px 0 64px;opacity:0;transform:translateX(24px);transition:opacity .25s,transform .25s}
-.d7e .pan7 .cl{display:block}.d7e .pan7 .cl .n{display:block;white-space:nowrap}
-.d7e .pan7 .cl .lb{display:block;font-size:31px;line-height:40px;color:var(--navy);margin-top:36px;max-width:430px;text-wrap:balance}.d7e .pan7 .cl .so{display:block;margin-top:8px}
-.d7e .pan7[aria-pressed=true] .pk{opacity:0;transition:opacity .2s}
-.d7e .pan7[aria-pressed=true] .op{opacity:1;transform:none;transition:opacity .6s .45s,transform .8s .4s var(--ez)}
+.d7e .fix7{left:96px;top:372px;width:640px}.d7e .turn7{left:784px;top:372px;width:1040px;height:520px}
+.d7e .fix7 .n{color:var(--royal);margin-left:-10px}
+.d7e .fix7 .lb{font-size:44px;line-height:54px;color:var(--navy);margin-top:32px;text-wrap:balance}
+.d7e .p7{left:64px;right:64px;top:40px}.d7e .p7 .lb{font-size:36px;line-height:46px;color:var(--navy);margin-top:34px;max-width:none}
+.d7e .pts7 .so{margin-top:8px}
+.d7e .idx7{left:40px;right:40px;bottom:16px;height:104px}
+.d7e .idx7 button{height:104px;padding-bottom:30px;text-align:center;font-size:27px;color:var(--navy);transition:color .3s}.d7e .idx7 button[aria-pressed=true]{font-weight:600;color:var(--royal)}
+.d7e .idx7 .groove{left:calc(50%/var(--n));right:calc(50%/var(--n));top:79px;height:2px}
+.d7e .idx7 .knob{left:calc(100%*(var(--on) + .5)/var(--n) - 14px);top:66px;width:28px;height:28px;transition:left .6s cubic-bezier(.3,.9,.3,1)}
 /* the film grows from its card to the whole screen (1280x720 to 1920x1080) and the controls step back */
 .d7e .film{transition:scale 1.2s cubic-bezier(.65,0,.2,1),translate 1.2s cubic-bezier(.65,0,.2,1),border-radius 1.2s}
 .d7e .full7 .film{scale:1.5;translate:0 -24px;border-radius:0}
@@ -851,7 +866,8 @@ const $=s=>document.querySelector(s);
 const stage=$('#stage');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Content from Sanity (content.js, written at build time by scripts/build-content.mjs). Null means use the built-in copy below. */
-const CMS=window.TWC_CONTENT||null;
+// ?builtin shows the built-in copy, to preview wording and layouts before the matching content is published in Sanity
+const CMS=new URLSearchParams(location.search).has('builtin')?null:window.TWC_CONTENT||null;
 let SCALE=1, LAST={}, TIMERS=[];
 
 /* ---------- content (from copy.md and the Figma R1 test pages) ---------- */
@@ -935,7 +951,7 @@ const img=(x,y,w,h,f,sc='rgba(0,17,65,.72)',cls='',extra='')=>`<div class="img a
 const wlogo=(f,h,op=1,alt='')=>`<img class="wlogo" src="${AS}${f}" alt="${alt}" style="height:${h}px;width:auto;opacity:${op}">`;
 const plogo=(f,h,alt='')=>`<span class="lplate"><img src="${AS}${f}" alt="${alt}" style="height:${h}px;max-width:${h*3.5}px;object-fit:contain"></span>`;
 const SKYIMG={cold:'vertical-woman-stretch-snow-GettyImages_1359167778.jpg',overcast:'rain-window-sunset-GettyImages-904479214.jpg',heat:'thumb-vacation-palmtrees-sun-shutterstock_2364559479.jpg'};
-const CASEIMG={ecoflow:['Eco-flow-RM-TWCo-1.jpg','Ecoflow_BW-2-e1732128560694-t.png'],mccormick:['thumb-grilling-outdoors-mccormick-shutterstock_1394835290.jpg','McCormick-Color-Padded-t.png'],elf:['Powdering_face.jpg','elf-logo-black-sized-t.png'],chloraseptic:['Chloraseptic-RM-TWCo-1.jpg','Chloraseptic_orig-t.png'],off:['AdobeStock_204814719-scaled.jpeg','Off_BW-t.png']};
+const CASEIMG={ecoflow:['Eco-flow-RM-TWCo-1.jpg','Ecoflow_BW-2-e1732128560694-t.png'],mccormick:['thumb-grilling-outdoors-mccormick-shutterstock_1394835290.jpg','McCormick-Color-Padded-t.png'],elf:['Powdering_face.jpg','elf-logo-black-sized-t.png'],chloraseptic:['Chloraseptic-RM-TWCo-1.jpg','Chloraseptic_orig-t.png'],off:['AdobeStock_204814719-scaled.jpeg','Off_BW-t.png'],coffee:['coffee-beans.jpg','coffee-cup.svg']};
 const SIGIMG={purchase:'thumb-grilling-outdoors-mccormick-shutterstock_1394835290.jpg',emotion:'thumb-vacation-palmtrees-sun-shutterstock_2364559479.jpg',health:'Chloraseptic-RM-TWCo-1.jpg',activity:'AdobeStock_204814719-scaled.jpeg',relative:'rain-window-sunset-GettyImages-904479214.jpg',absolute:'hero-storm-powerlines-utilities-shutterstock_1161956662.jpg'};
 const fmt=(v,d=0)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
 const lc=s=>s[0].toLowerCase()+s.slice(1);
@@ -1351,7 +1367,8 @@ const FMT7={
 /* Proven results pulled from Who We Are per Jeff (Dec 13): too distracting for his leadership meeting; new data may follow.
    Set SHOW_RESULTS7=true to restore it in 7 (tab) and 7b/7c (loop). */
 const SHOW_RESULTS7=CMS?CMS.who.showResults:true; /* Dec 18: back on as Proof points (TWC feedback doc). Demographics from Audience Key Demographics still to add. */
-const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 2021–2024'],['4','x','nearly 4x more accurate than our next closest competitor','ForecastWatch, 2021–2024'],['#6','','most trusted brand in America','Morning Consult'],['40','+','years of scientific progress',''],['25','+','years of AI innovation',''],['#1','','Weather is the largest factor influencing consumer demand','NRF']];
+/* The last claim stays on screen, large, while the others take turns (Ben, Dec 22) */
+const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 2021–2024'],['4','x','nearly 4x more accurate than our next closest competitor','ForecastWatch, 2021–2024'],['Top 10','','most trusted brand in America','Morning Consult'],['100','TB','of data daily',''],['25','B+','daily forecasts',''],['2.2','B','locations spanned by our data',''],['#1','','Weather is the largest factor influencing consumer demand','NRF']];
 const SZ7=AS+'twc-gtm-sizzle.mp4',SZP7=AS+'twc-gtm-sizzle-poster.jpg';
 const VID7=[{l:'Advertising portfolio',poster:'twc-gtm-sizzle-poster.jpg',src:'twc-gtm-sizzle.mp4'}];
 /* Interactive Marquee showcase: full-screen app recordings from TWC (Dec 21 selects; Moana 2 left out at Disney's request). Sanity's Interactive Marquee creative list replaces these. */
@@ -1397,8 +1414,8 @@ const UC7={
  pharma:{l:'Pharma',k:'Health',seg:'Cold and flu sufferers',on:'1,530 ZIPs, pre-spike',hold:'35% of ZIPs, mild',ask:'We have cold and flu sufferers. Where will relief demand spike first?',idx:'Cold and Flu Wellness index',mk:[['Chicago',88],['Detroit',85],['Columbus',80]],aud:'1,530 ZIPs',when:'Next 15 days, ahead of the spike',mind:'enduring',ch:'Search · Display',ad:'ad-chloraseptic.jpg',brand:'Chloraseptic'}
 };
 const ML7={creating:'Creating',relishing:'Relishing',enduring:'Enduring',cocooning:'Cocooning'};
-const CIND7={mccormick:'Food',elf:'Beauty',ecoflow:'Energy',chloraseptic:'Health'};
-const CSTAT7={ecoflow:['8.1','x','average ROI, hurricane season 2023'],mccormick:['+15.7','%','unaided awareness, 4.8x the CPG benchmark'],elf:['17.3','%','more purchase intent on sunny-day creative'],chloraseptic:['+51','%','conversion rate']};
+const CIND7={coffee:'Coffee',mccormick:'Food',elf:'Beauty',ecoflow:'Energy',chloraseptic:'Health'};
+const CSTAT7={ecoflow:['8.1','x','average ROI, hurricane season 2023'],mccormick:['+15.7','%','unaided awareness, 4.8x the CPG benchmark'],elf:['17.3','%','more purchase intent on sunny-day creative'],chloraseptic:['+51','%','conversion rate'],coffee:['$1.67','M','in incremental sales']};
 /* ---------- Prototype 7 content: built-in copy, replaced by Sanity content when content.js has it ---------- */
 const T7={
  work:{ey:'How to work with us',
@@ -1414,8 +1431,10 @@ const WHO7={
  usage:{l:'Usage',ey:'Usage',hd:['Not just a visit.','A daily habit.'],stats:[['43','%','of days each month, our active app audience engages with us directly','Amplitude'],['3','x','visits a day, on average','The Weather Company']]},
  results:{l:'Proof points',ey:'Proof points',hd:['The forecast','the world trusts.'],stats:CLAIMS7}
 };
-const CASE_ROT7=[...CASE_ROT];
-const CSTORY7={ecoflow:{val:8.1,dec:1,pre:'',unit:'x',label:'average ROI, hurricane season 2023',src:'EcoFlow case, 2023',note:null}};
+/* An unnamed brand (TWC case study, fall 2026), so a coffee cup stands in for the logo (Ben, Dec 22) */
+CASES.coffee={brand:'CPG coffee brand',head:['Cooler days','warmed up coffee sales.'],support:'Cozy, fall-favorite creative switched on when the weather turned cool or unsettled. Every $1 spent returned $7.39.'};
+const CASE_ROT7=[...CASE_ROT,'coffee'];
+const CSTORY7={coffee:{val:1.67,dec:2,pre:'$',unit:'M',label:'in incremental sales',src:'DISQO, Oct 2026. Return: PEQ, Oct–Nov 2026',note:null},ecoflow:{val:8.1,dec:1,pre:'',unit:'x',label:'average ROI, hurricane season 2023',src:'EcoFlow case, 2023',note:null}};
 const swap=(arr,next)=>{arr.splice(0,arr.length,...next)};
 if(CMS){
  CMS.tabs.forEach((l,i)=>{if(l&&TABS7[i]&&l!==TABS7[i][1].replace('<br>',' '))TABS7[i][1]=l});
@@ -1446,7 +1465,7 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
   attract:()=>{const y=SHOW_RESULTS7?-36:110,y2=SHOW_RESULTS7?-70:110;/* without the results row, drop the block toward the middle */return A(96,232+y,864,grp('Monthly active users')+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${WHO7.users.stats.slice(0,2).map(([v,u,l,src])=>k7(v,u,l,src,'big')).join('')}</div>`)+
    A(96,548+y2,864,grp('Usage')+(([a,b])=>`<div style="display:grid;grid-template-columns:1fr 268px;gap:16px"><div class="k7 hz"><b>${a[0]}<u>${a[1]}</u></b><span>${a[2]}.<i style="display:block;margin-top:10px">${a[3]}</i></span></div>${b?k7(b[0],b[1],b[2],b[3]):''}</div>`)(WHO7.usage.stats))+
    A(1008,232+y,816,grp('Watch')+`<div class="reel7" id="reel7"><div class="poster" style="background-image:url('${AS}${VID7[S.vid].poster}')"></div><button class="play" data-act="play7" aria-label="Play the video"><span><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>${VID7.length>1?`<div class="vsel7">${VID7.map((v,k)=>`<button data-act="vid7" data-v="${k}" aria-pressed="${S.vid===k}">${v.l}</button>`).join('')}</div>`:''}</div>`)+
-   (SHOW_RESULTS7?A(96,792,1728,grp(WHO7.results.l)+`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">${CLAIMS7.map(([v,u,l,src])=>k7(v,u,l,src,'s c')).join('')}</div>`):'')},
+   (SHOW_RESULTS7?A(96,792,1728,grp(WHO7.results.l)+`<div style="display:grid;grid-template-columns:repeat(${CLAIMS7.length},1fr);gap:16px">${CLAIMS7.map(([v,u,l,src])=>k7(v,u,l,src,'s c')).join('')}</div>`):'')},
   work:()=>{const w=S.wk;return A(96,216,1000,eb(T7.work.ey)+`<h2 class="twc-headline headline-2">${T7.work[w].hd}</h2>`)+
    R(96,232,`<div class="sub7">${['on','off','data'].map(k=>[k,T7.work[k].btn]).map(([k,l])=>`<button data-act="wk7" data-v="${k}" aria-pressed="${w===k}">${l}</button>`).join('')}</div>`)+
    (w==='on'?A(96,376,600,`<p class="tb" style="margin:0 0 28px;font-size:26px;color:var(--ink)">${T7.work.on.intro}</p><div class="fmt7 g2">${Object.entries(FMT7).filter(([,f])=>!f.hide).map(([k,f])=>`<button data-act="fmt7" data-v="${k}" aria-pressed="${S.fmt===k}"${f.wide?' style="grid-column:1/-1"':''}>${f.l}${f.tag?`<small>${f.tag}</small>`:''}</button>`).join('')}</div><p class="tb" style="margin-top:24px;font-size:24px">${FMT7[S.fmt].s}</p>`)+
@@ -1467,7 +1486,7 @@ const D7={id:'d7',name:'Five tabs (TWC)',grid:true,
     <div class="res7"><div class="main">${grp(u.idx+' · top markets')}<div class="mk7">${u.mk.map(([c,s])=>`<div><span>${c}</span><i style="--w:${s}%"></i><em>${s}</em></div>`).join('')}</div><div class="facts7"><div><small>Your audience</small><span>${u.seg}</span></div><div><small>Switch on</small><span>${u.on}</span></div><div><small>Hold spend</small><span>${u.hold}</span></div><div><small>Creative</small><span>${ML7[u.mind]} mindset</span></div></div></div>
     <div class="cr7"><div class="im">${u.ad?`<img src="assets/ads/${u.ad}" alt="${u.brand} ad">`:`<div class="gen" style="background-image:url('${AS}${u.img}')"><small>${u.k}</small><b style="font-weight:300">${u.line}</b></div>`}</div><p>Runs on ${u.ch}</p></div></div></div>`)},
   success:()=>A(96,216,1100,eb(T7.succ.ey)+hl(T7.succ.hd[0],T7.succ.hd[1]))+
-   A(96,400,1728,`<div class="cases7">${CASE_ROT7.map(k=>{const c=CASES[k],[v,u,l]=CSTAT7[k],off=S.filt!=='All'&&CIND7[k]!==S.filt;return `<button class="case7${off?' dim':''}" data-act="story7" data-v="${k}" aria-label="${c.brand}"><span class="ph7" style="background-image:url('${AS}${CASEIMG[k][0]}')"><span class="lp">${plogo(CASEIMG[k][1],36,c.brand)}</span></span><span class="bd"><small style="margin:0;color:var(--ink-muted)">${CIND7[k]}</small><b>${v}<u>${u}</u></b><span>${l}</span><small>Read the story ›</small></span></button>`}).join('')}</div>`),
+   A(96,400,1728,`<div class="cases7" style="--n:${CASE_ROT7.length}">${CASE_ROT7.map(k=>{const c=CASES[k],[v,u,l]=CSTAT7[k],off=S.filt!=='All'&&CIND7[k]!==S.filt;return `<button class="case7${off?' dim':''}" data-act="story7" data-v="${k}" aria-label="${c.brand}"><span class="ph7" style="background-image:url('${AS}${CASEIMG[k][0]}')"><span class="lp">${plogo(CASEIMG[k][1],36,c.brand)}</span></span><span class="bd"><small style="margin:0;color:var(--ink-muted)">${CIND7[k]}</small><b>${v}<u>${u}</u></b><span>${l}</span><small>Read the story ›</small></span></button>`}).join('')}</div>`),
   story:()=>{const c=cs();return A(96,216,0,`<button class="back7" data-go="success">‹ All stories</button>`)+
    img(96,336,760,560,CASEIMG[S.caseId][0],'rgba(0,17,65,.30)','desat')+
    A(920,336,904,`<div style="height:64px;display:flex;align-items:center">${plogo(CASEIMG[S.caseId][1],44,c.brand)}</div><div class="mt2">${eb('Success story · '+CIND7[S.caseId])}</div>`+hl(c.head[0],c.head[1])+
@@ -1489,11 +1508,21 @@ const WA7=[
  {k:'reel',l:'Watch',dur:95800}
 ].filter(s=>s.k!=='results'||SHOW_RESULTS7);
 const W7={i:0,paused:false,t:null};
+/* Proof points in 7c and 7e: one claim holds the left side while the rest take turns on the right. P7.i is the one showing */
+const P7={i:0,root:null,on:false,t:null},STEP7=3600;
+const proof7=()=>{const c=WHO7.results.stats;return c.length>2?{fix:c[c.length-1],pts:c.slice(0,-1)}:{fix:null,pts:c}};
+const durP7=()=>proof7().pts.length*STEP7-60;
+const show7=()=>document.querySelectorAll('.pts7').forEach(r=>{r.style.setProperty('--on',P7.i);r.querySelectorAll('.p7').forEach((e,i)=>{e.classList.toggle('on',i===P7.i);e.setAttribute('aria-hidden',i!==P7.i)});r.querySelectorAll('[data-act=pt7]').forEach((e,i)=>e.setAttribute('aria-pressed',i===P7.i))});
+function turn7(){clearTimeout(P7.t);const root=$('#wa7'),on=WA7[W7.i].k==='results';if(on&&(!P7.on||P7.root!==root))P7.i=0;P7.on=on;P7.root=root;if(!on)return;show7();
+ const n=proof7().pts.length,next=()=>{P7.t=setTimeout(()=>{if(!root.isConnected)return;P7.i=(P7.i+1)%n;show7();next()},STEP7)};if(!W7.paused&&!RM&&n>1)next()}
+/* num(value, unit, size) draws a number in the look of the version */
+const pts7=(num,big,mid)=>{const {fix,pts}=proof7(),txt=([v,u,l,so],n,c='')=>`${num(v,u,n)}<span class="lb${c}">${l}</span>${so?`<span class="so">${so}</span>`:''}`;
+ return `<div class="pts7" style="--n:${pts.length};--on:${P7.i}">${fix?`<div class="fix7 in" style="animation-delay:.3s">${txt(fix,big)}</div>`:''}<div class="turn7 in" style="animation-delay:.45s">${pts.map((p,i)=>`<div class="p7${i===P7.i?' on':''}" aria-hidden="${i!==P7.i}">${txt(p,mid)}</div>`).join('')}<div class="idx7"><i class="groove"></i><i class="knob"></i>${pts.map(([v,u,l],i)=>`<button data-act="pt7" data-v="${i}" aria-pressed="${i===P7.i}" aria-label="${v}${u} ${l}">${v}${u}</button>`).join('')}</div></div></div>`};
 /* a direction can hold a slide longer (durs) */
 const dur7=j=>(D().durs||{})[WA7[j].k]||WA7[j].dur;
 function wa7(){const root=$('#wa7');if(!root)return;clearTimeout(W7.t);
  const scs=[...root.querySelectorAll('.sc')],bs=[...document.querySelectorAll('.prog7 button')],pr=document.querySelector('.prog7');
- root.dataset.sc=W7.i;if(D().onLoop)D().onLoop();scs.forEach((s,j)=>s.classList.toggle('on',j===W7.i));
+ root.dataset.sc=W7.i;turn7();if(D().onLoop)D().onLoop();scs.forEach((s,j)=>s.classList.toggle('on',j===W7.i));
  bs.forEach((b,j)=>{b.classList.toggle('on',j===W7.i);b.classList.toggle('done',j<W7.i);b.style.setProperty('--dur',dur7(j)+'ms');const i=b.querySelector('i');i.replaceWith(i.cloneNode())});
  pr.classList.toggle('paused',W7.paused);const pb=$('#pause7');if(pb){if(D().pauseIcon){pb.innerHTML=D().pauseIcon(W7.paused);pb.setAttribute('aria-label',W7.paused?'Play':'Pause')}else pb.textContent=W7.paused?'Play':'Pause'}
  scs.forEach((sc,j)=>{const v=sc.querySelector('video.szv');if(!v)return;if(j===W7.i&&!W7.paused){if(!sc.dataset.cur){v.currentTime=0;sc.dataset.cur=1}v.play().catch(()=>{})}else{v.pause();if(j!==W7.i)delete sc.dataset.cur}});
@@ -1527,6 +1556,7 @@ const RING7C=(()=>{const P=Math.max(0,Math.min(1,(parseFloat(WHO7.usage.stats[0]
   <path d="M110,190 A202,202 0 0 1 450,190" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
   </svg><div class="num"><span>${WHO7.usage.stats[0]?.[0]??43}<u>${U}</u></span><em>of days each month</em></div></div>`})();
 const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tabs, light',grid:false,cls:'d7c',theme:'day',
+ durs:{results:durP7()},
  after:{attract(){W7.i=0;W7.paused=false;wa7();sky7c()}},
  screens:[['attract','1 Who we are · animated',1],...D7.screens.slice(1)],
  frame:(inner,sec)=>`${inner}${A(96,48,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:104px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer"><img src="${AS}brand-2ink.svg" alt="The Weather Company" style="height:88px;width:auto;display:block"></button>`,'z-index:2')}${tabs7(TABS7[sec-1][0])}`,
@@ -1535,7 +1565,7 @@ const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tab
   attract:()=>`<div class="wa7" id="wa7" data-sc="0">
     ${WA7.map((s,i)=>s.k==='reel'
    ?`<div class="sc"><div class="reel in" style="animation-delay:.3s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`
-   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" data-sky="${AS}sky-gen-cumulus.jpg" data-fy=".2" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" data-sky="${AS}${s.img}" data-fy=".3" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p><div class="${s.grid?'g3':'row7'}">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${s.k==='usage'&&j===0?'Our active app audience engages with us directly<br>on 43% of days each month.':l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div></div></div>`).join('')}</div>`+
+   :`<div class="sc s${i}">${s.k==='users'?`<div class="bg" data-sky="${AS}sky-gen-cumulus.jpg" data-fy=".2" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>`:s.k==='usage'?`<div class="bg" data-sky="${AS}${s.img}" data-fy=".3" style="background-image:url('${AS}${s.img}')"></div><div class="sw"></div>${RING7C}`:''}<div class="tx"><p class="ey in" style="animation-delay:.2s">${s.ey}</p><p class="hd in" style="animation-delay:.4s">${HD7C[s.k][0]} <strong>${HD7C[s.k][1]}</strong></p>${s.k==='results'?pts7((v,u,z)=>`<b style="font-size:${z}px">${v}${u?`<u>${u}</u>`:''}</b>`,300,200):`<div class="row7">${s.stats.map(([v,u,l,src,c],j)=>`<div class="bs in${s.m?' m':''}${c?' '+c:''}" style="animation-delay:${.8+j*.25}s"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${s.k==='usage'&&j===0?'Our active app audience engages with us directly<br>on 43% of days each month.':l}</span>${src?`<i>${src}</i>`:''}</div>`).join('')}</div>`}</div></div>`).join('')}</div>`+
    `<button class="pause7" id="pause7" data-act="pause7">Pause</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`
  }
 };
@@ -1825,16 +1855,13 @@ const scene7e=()=>panes7e();
 const U7E={back:[1040,176,784,424,26,.20],front:[912,548,556,336,26,.26]};
 /* Usage: where the two dials' round sheets start */
 const U7DIAL=[700,1284];
-/* Proof points: three panels, one open at a time. Each holds two claims; P7E.i is the open one */
-const P7E={i:0,on:null,t:null},PAN7E=5500;
-const proof7e=()=>{const c=WHO7.results.stats;return c.length===6?[[c[0],c[1]],[c[3],c[4]],[c[2],c[5]]]:[0,1,2].map(i=>c.slice(i*2,i*2+2)).filter(a=>a.length)};
+const P7E={on:null};
 /* TEST (Ben, Dec 21), may be reverted: the Watch film grows to fill the screen. Set FILL7E to false to keep it a card.
    A tap brings the menu back; another tap fills the screen again. */
 const FILL7E=true,F7E={t:null,held:false};
 const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on)};
-const pan7e=()=>{const n=proof7e().length,g=24,s=300,o=1728-(n-1)*(s+g);let x=96;return Array.from({length:n},(_,i)=>{const w=i===P7E.i?o:s,q=[x,w];x+=w+g;return q})};
 const panes7e=()=>{const k=S.screen;
- if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?(WHO7.usage.stats.length>1?U7DIAL:U7DIAL.slice(1)).map(x=>[x,270,540,540,270,.26]):s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.26:.14]):[]]}
+ if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?(WHO7.usage.stats.length>1?U7DIAL:U7DIAL.slice(1)).map(x=>[x,270,540,540,270,.26]):s==='results'?[[...(proof7().fix?[784,372,1040]:[96,372,1728]),520,26,.26]]:[]]}
  if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.26]]]:S.wk==='off'?[SC7E.off,[[840,332,984,448,26,.26]]]:[SC7E.data,[[912,332,912,664,26,.26]]];
  if(k==='wired'){const m=S.mind7,n=Object.keys(MIND7).indexOf(m);
   return [SC7E.wired,[[496+272*n,424,512,480,26,.26]]]}
@@ -1865,14 +1892,12 @@ const pickV=(act,items,on,x,y,w,h,i=2)=>{const n=items.findIndex(a=>a[0]===on),k
 const pickH=(act,items,on,x,y,w,i=1)=>{const n=items.findIndex(a=>a[0]===on),c=w/items.length,k=28;return `<div class="a e sel7e h" data-knob="${act}" style="left:${x}px;top:${y}px;width:${w}px;height:104px;--i:${i}"><i class="groove" style="left:${c/2}px;top:79px;width:${c*(items.length-1)}px;height:2px"></i><i class="knob" style="left:${c*n+c/2-k/2}px;top:${80-k/2}px;width:${k}px;height:${k}px"></i>${items.map(([v,l],j)=>`<button data-act="${act}" data-v="${v}" aria-pressed="${v===on}" style="left:${j*c}px;width:${c}px">${l}</button>`).join('')}</div>`};
 const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tabs, depth',cls:'d7d d7e',
  after:{attract(){W7.i=0;W7.paused=false;wa7()}},
- durs:{results:PAN7E*3},
+ durs:{results:durP7()},
  onLoop(){const b=[...document.querySelectorAll('.prog7 button')];b.forEach((x,j)=>x.setAttribute('aria-pressed',j===W7.i));
-  const k=WA7[W7.i].k,root=document.querySelector('#wa7'),n=proof7e().length;clearTimeout(P7E.t);
-  if(P7E.on!==k||P7E.root!==root){P7E.on=k;P7E.root=root;if(k==='results')P7E.i=0;if(k==='users')this.count(root);if(k==='usage')this.sweep(root,350);F7E.held=false}
+  const k=WA7[W7.i].k,root=document.querySelector('#wa7');
+  if(P7E.on!==k||P7E.root!==root){P7E.on=k;P7E.root=root;if(k==='users')this.count(root);if(k==='usage')this.sweep(root,350);F7E.held=false}
   clearTimeout(F7E.t);if(k!=='reel'||W7.paused)fill7e(false);else if(FILL7E&&!F7E.held&&!RM)F7E.t=setTimeout(()=>{if(root.isConnected)fill7e(true)},1600);
-  const show=()=>{const q=pan7e();document.querySelectorAll('.pan7').forEach((e,i)=>{e.style.left=q[i][0]+'px';e.style.width=q[i][1]+'px';e.setAttribute('aria-pressed',i===P7E.i)});SKY7E.set(...scene7e())};show();
-  const next=()=>{P7E.t=setTimeout(()=>{if(!root.isConnected||P7E.i>=n-1)return;P7E.i++;show();next()},PAN7E)};
-  if(k==='results'&&!W7.paused&&!RM)next()},
+  SKY7E.set(...scene7e())},
  /* the monthly numbers run up as the screen arrives */
  count(root){if(RM)return;root.querySelectorAll('[data-cu]').forEach(e=>{const to=+e.dataset.cu,t0=performance.now()+250;if(!to)return;const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1500));e.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1&&e.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)})},
  /* every dial fills clockwise from empty, each time its screen or its value arrives (Ben, Dec 22) */
@@ -1902,7 +1927,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
    if(s.k==='usage'){const a=G.stats[0]||['43','%'],b=G.stats[1],[x1,x2]=U7DIAL,k=b?Math.max(1,Math.min(12,Math.round(parseFloat(b[0])||1))):0,
      face=(v,u,l)=>`${N7e(v,u,184)}<span class="lb" style="margin-top:16px;max-width:330px;color:var(--navy);font-size:26px;line-height:34px;text-wrap:balance">${l}</span>`,src=(x,t)=>t?`<span class="so a" style="left:${x}px;top:828px;width:540px;text-align:center">${t}</span>`:'';
     return `<div class="sc">${In(96,410,600,.1,hd7d(G.hd[0],G.hd[1],1))}${In(96,622,500,.3,`<p class="t" style="font-size:29px;line-height:40px;color:var(--navy)">Our active app audience engages with us directly on ${a[0]}${a[1]} of days each month.</p>`)}<div class="a in" style="left:0;top:0;animation-delay:.15s">${b?dial7e(x1+63,333,414,Math.min(1,(parseFloat(a[0])||0)/100),face(a[0],a[1],'of days each month'),'u7',30)+src(x1,a[3])+dial7e(x2+63,333,414,1,face(b[0],b[1],b[2]),'v7',24,k)+src(x2,b[3]):dial7e(x2+63,333,414,Math.min(1,(parseFloat(a[0])||0)/100),face(a[0],a[1],'of days each month'),'u7',30)+src(x2,a[3])}</div></div>`}
-   if(s.k==='results'){const q=pan7e();return `<div class="sc">${In(96,216,1700,.1,hd7d(C.hd[0],C.hd[1]))}${proof7e().map((g,i)=>`<button class="a pan7" data-act="pan7" data-v="${i}" aria-pressed="${i===P7E.i}" aria-label="${g.map(c=>c[0]+(c[1]||'')+' '+c[2].replace(/<[^>]+>/g,' ')).join('. ')}" style="left:${q[i][0]}px;width:${q[i][1]}px"><span class="pk">${N7e(g[0][0],g[0][1],104)}</span><span class="op">${g.map(([v,u,l,so])=>`<span class="cl">${N7e(v,u,200)}<span class="lb">${l}</span><span class="so">${so||''}</span></span>`).join('')}</span></button>`).join('')}</div>`}
+   if(s.k==='results')return `<div class="sc">${In(96,216,1700,.1,hd7d(C.hd[0],C.hd[1]))}${pts7((v,u,z)=>N7e(v,u,z),320,220)}</div>`;
    return `<div class="sc"><div class="a film in"${FILL7E?' data-act="fill7"':''} style="animation-delay:.2s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`}).join('')}</div>
    ${FILL7E?'<button class="a rnd shr7" data-act="fill7" aria-label="Make the film smaller and show the menu"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#002D9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8H4M18 26v-8h8M12 12 4 4M18 18l8 8"/></svg></button>':''}<button class="a rnd pz" id="pause7" data-act="pause7" aria-label="Pause">${IC7D.pause}</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`},
   work:()=>{const w=S.wk,T=T7.work,[h1,h2]=split7d(T[w].hd),f=FMT7[S.fmt],c=IMADS[S.imi%IMADS.length]||IMADS[0],F=Object.entries(FMT7).filter(([,x])=>!x.hide);
@@ -1941,8 +1966,8 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
     <div class="a" style="left:56px;top:694px;width:950px;display:flex;gap:30px" data-k="fx" data-d="160">${[['Your audience',u.seg],['Switch on',u.on],['Hold spend',u.hold],['Creative',ML7[u.mind]+' mindset']].map(([a,b])=>`<div><p class="lb2" style="color:var(--royal)">${a}</p><p style="font:400 24px/34px var(--font-sans);color:var(--navy);white-space:nowrap;margin-top:2px">${g(b)}</p></div>`).join('')}</div>
     <div class="a" style="left:700px;top:330px;width:284px" data-k="cr" data-d="80">${u.ad?`<img class="cre" src="assets/ads/${u.ad}" alt="${u.brand} ad" style="display:block;width:284px;height:auto;max-height:310px;object-fit:cover;border-radius:18px">`:`<div class="cre" style="height:310px;position:relative;border-radius:18px;background-position:50% 74%;background-image:linear-gradient(180deg,rgba(0,17,65,0) 45%,rgba(0,17,65,.72)),url('${AS}${u.img}')"><p style="position:absolute;left:28px;right:20px;bottom:24px;color:#fff;font:300 32px/38px var(--font-sans);letter-spacing:-.015em;text-wrap:balance">${u.line}</p></div>`}<p class="lb2" style="margin-top:16px;font-size:20.5px;white-space:nowrap">Runs on ${u.ch}</p></div></div>`},
   /* one sheet for all four; the photos stand up out of its top edge */
-  success:()=>{const n=CASE_ROT7.length,g=40,w=(1728-48*2-g*(n-1))/n;return B7D(96,200,1500,0,hd7d(T7.succ.hd[0],T7.succ.hd[1]))+
-   CASE_ROT7.map((k,i)=>{const [v,u,l]=CSTAT7[k];return `<button class="a e pl7" style="left:${144+i*(w+g)}px;top:332px;width:${w}px;height:656px;--i:${i+1}" data-act="story7" data-v="${k}" aria-label="${CASES[k].brand}. Read the story"><span class="ph" style="background-image:url('${AS}${CASEIMG[k][0]}');background-position:${/elf/.test(k)?'62% 40%':'center'}"></span><span class="a" style="left:0;top:308px;height:56px;display:flex;align-items:center">${logo7d(k,44,150)}</span><span class="a" style="left:0;top:384px;white-space:nowrap">${N7e(v,u,92)}</span><span class="a lb" style="left:0;right:0;top:488px;color:var(--navy);font-size:24px;line-height:31px">${l}</span><span class="a" style="left:0;bottom:22px;font:600 24px/32px var(--font-sans);color:var(--royal)">Read the story</span></button>`}).join('')},
+  success:()=>{const n=CASE_ROT7.length,g=n>4?32:40,w=(1728-48*2-g*(n-1))/n;return B7D(96,200,1500,0,hd7d(T7.succ.hd[0],T7.succ.hd[1]))+
+   CASE_ROT7.map((k,i)=>{const [v,u,l]=CSTAT7[k];return `<button class="a e pl7" style="left:${144+i*(w+g)}px;top:332px;width:${w}px;height:656px;--i:${i+1}" data-act="story7" data-v="${k}" aria-label="${CASES[k].brand}. Read the story"><span class="ph" style="background-image:url('${AS}${CASEIMG[k][0]}');background-position:${/elf/.test(k)?'62% 40%':'center'}"></span><span class="a" style="left:0;top:308px;height:56px;display:flex;align-items:center">${logo7d(k,44,150)}</span><span class="a" style="left:0;top:384px;white-space:nowrap">${N7e(v,u,n>4?84:92)}</span><span class="a lb" style="left:0;right:0;top:488px;color:var(--navy);font-size:24px;line-height:31px">${l}</span><span class="a" style="left:0;bottom:22px;font:600 24px/32px var(--font-sans);color:var(--royal)">Read the story</span></button>`}).join('')},
   /* the photo is a window on the sky, so nothing but sky runs under the menu */
   story:()=>{const k=S.caseId,c={...cs(),...(CSTORY7[k]||{})};return `<div class="a e win7" style="left:96px;top:176px;width:890px;height:832px" data-k="ph"><i style="background-image:url('${AS}${CASEIMG[k][0]}')"></i></div><button class="a e" style="left:1088px;top:176px;height:92px;display:flex;align-items:center;gap:22px;font-size:27px;font-weight:500;color:var(--royal);--i:1" data-go="success"><span class="rnd">${IC7D.l}</span>All stories</button><button class="a e rnd" style="left:1616px;top:176px;--i:1" data-act="prevcase" aria-label="Previous story">${IC7D.l}</button><button class="a e rnd" style="left:1732px;top:176px;--i:1" data-act="nextcase" aria-label="Next story">${IC7D.r}</button>`+
    B7D(1088,322,736,0,`<div data-k="st"><div style="height:56px;display:flex;align-items:center">${logo7d(k,56,220)}</div><h2 class="hd" style="font-size:60px;line-height:68px;margin-top:22px">${c.head[0]}${c.head[1]?` <strong>${c.head[1]}</strong>`:''}</h2><div style="margin-top:34px">${c.val==null?'':N7e(c.pre+num(c.val,c.dec,'case'),c.unit,200)}</div><p class="t" style="font-size:29px;color:var(--navy);margin-top:26px">${c.label}</p><span class="so">${c.src||''}</span><p class="t" style="margin-top:26px">${c.support}</p></div>`,'',2)}
@@ -2045,7 +2070,7 @@ function act(a,v){
   case 'play7':{const r=$('#reel7');if(!r)return;r.querySelector('.play').style.display='none';const sv=VID7[S.vid].src;if(sv){const vd=document.createElement('video');vd.src=AS+sv;vd.controls=true;vd.muted=true;vd.playsInline=true;vd.autoplay=true;r.querySelector('.poster').replaceWith(vd);vd.play().catch(()=>{})}else r.querySelector('.poster').style.backgroundImage=`url('${AS}proximity-slider-16x9-1920w.gif')`;return}
   case 'wa7':W7.i=+v;return wa7();
   case 'fill7':if(FILL7E&&S.screen==='attract'){clearTimeout(F7E.t);const f=!document.querySelector('#h7e').classList.contains('full7');F7E.held=!f;fill7e(f)}return;
-  case 'pan7':P7E.i=+v;return wa7();
+  case 'pt7':P7.i=+v;return wa7();
   case 'pause7':W7.paused=!W7.paused;return wa7();
   case 'reset6':Object.assign(S,DEF,{dir:'d6'});Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false});return go('attract');
  }
