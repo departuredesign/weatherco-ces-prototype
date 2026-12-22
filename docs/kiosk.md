@@ -26,7 +26,7 @@ Sanity publish -> Vercel build -> release.json + files        (public, same URL 
 ## What `?kiosk` changes in the page
 
 Only Prototype 7c, no bar, no cursor. Idle reset is on: after 45 s untouched, a "Still here?" card counts down 10 s and
-starts over from attract (not while a film is playing). Pinch zoom, long-press menus, right-click, text selection and
+starts over from attract (not while a film is playing; the looping IM examples don't count as one). Pinch zoom, long-press menus, right-click, text selection and
 drag are blocked. Every 30 s it posts `{screen, idleMs, film}` to `/api/heartbeat`; if the agent answers
 `reload: true` (a new release was swapped in) it reloads.
 
@@ -60,6 +60,26 @@ restart the NUC, check for, show, hold and undo updates, and show recent activit
   `Get-Process node | Stop-Process -Force`, then look at `C:\Kiosk\logs`.
 - A rollback by hand changes what visitors see but keeps the current agent, so the remote stays available. The previous
   agent is `C:\Kiosk\bin\kiosk-agent.mjs.prev`.
+
+## Visitor log
+
+The touchscreen keeps an anonymous log of how it's used, on the NUC only, so it works offline. To see it, open Kiosk
+Remote and choose *See results* (or go to `http://<the NUC's Tailscale address>:8090/visitors`): visits, typical length,
+busiest hours, visits per day, films, and what people opened. *Download spreadsheet* gives one row per visit;
+*Print or save PDF* makes a copy to share.
+
+- **What a visit is.** First touch until 55 s untouched (the same moment idle reset starts over). A film someone started
+  counts as activity while it plays. Length runs from the first touch to the last touch or film. People who use the screen
+  back to back count as one visit. It records no names, images or anything else about the person.
+- **Testing stays out of the show numbers.** Only visits on the show days count (`showStart` to `showEnd` in
+  `kiosk/settings.json`, Las Vegas time). Everything else is under *Testing*. On a show day, *Start testing* on the results
+  page keeps the next 30 minutes out, then counting resumes by itself. A visit that opens the hidden network screen is
+  always testing. Nothing is deleted, so changing the dates re-sorts past visits.
+- **Where it lives.** `C:\Kiosk\visitors\visits.jsonl`, one event per line, never pruned, not touched by updates or
+  rollbacks. This repo and the site are public, so never commit or upload it. It's the only copy: download the
+  spreadsheet at the end of each show day, and before the NUC is wiped or shipped.
+- **In the code.** The page side is in the `?kiosk` block at the bottom of `index.html` and covers every five-tab design.
+  A new kind of button needs a line in `PICK` there to be logged.
 
 ## Updates
 
@@ -115,7 +135,7 @@ Restart-Computer -Force
 Most settings travel with the release, so they change without touching the NUC: edit `kiosk/settings.json`,
 merge, and the NUC applies it the next time it reads `release.json` (within `checkMinutes`), even while updates are
 held. Allowed keys: `healthcheckUrl`, `autoUpdate`, `checkMinutes`, `idleSeconds` (untouched time before a swap),
-`pingSeconds`, `staleSeconds`, `keep`. `/api/status` lists which ones came from the release.
+`pingSeconds`, `staleSeconds`, `keep`, `showStart`, `showEnd`. `/api/status` lists which ones came from the release.
 
 The repo is public and `release.json` is served publicly, so the Healthchecks ping URL is visible. The worst anyone can
 do with it is send fake pings; if that ever matters, make a new check and change the URL here.

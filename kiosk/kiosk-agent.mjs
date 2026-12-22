@@ -46,6 +46,9 @@ const DEFAULTS = {
   pingSeconds: 60,
   staleSeconds: 90,                  // no heartbeat for this long = page is not alive
   remotePort: 8090,                  // the Kiosk Remote page, on the Tailscale address only; 0 = off
+  showStart: '2027-01-06',           // visits on these days count; every other day is testing
+  showEnd: '2027-01-09',
+  timeZone: 'America/Los_Angeles',   // days and hours in the visitor results are Las Vegas time
   remoteHost: '',                    // leave empty to find the Tailscale address (set only for testing)
 };
 const local = existsSync(CONFIG_PATH) ? JSON.parse(readFileSync(CONFIG_PATH, 'utf8')) : {};
@@ -54,7 +57,7 @@ const local = existsSync(CONFIG_PATH) ? JSON.parse(readFileSync(CONFIG_PATH, 'ut
 // so holding updates or adding the uptime URL works without touching the machine.
 // root, port, updateUrl and the remote's address are local only: a bad value there could cut the NUC off.
 const REMOTE_KEYS = { healthcheckUrl: 'string', autoUpdate: 'boolean', checkMinutes: 'number', idleSeconds: 'number',
-  pingSeconds: 'number', staleSeconds: 'number', keep: 'number' };
+  pingSeconds: 'number', staleSeconds: 'number', keep: 'number', showStart: 'string', showEnd: 'string' };
 const cfg = { ...DEFAULTS, ...local };
 const REL_DIR = join(cfg.root, 'releases');
 const LOG_DIR = join(cfg.root, 'logs');
@@ -203,6 +206,7 @@ function applyRemoteSettings(raw) {
     if (typeof v !== t) continue;
     if (t === 'number' && !(v > 0 && v < 100000)) continue;
     if (k === 'healthcheckUrl' && v && !/^https:\/\/[^\s]+$/.test(v)) continue;
+    if (/^show/.test(k) && !/^\d{4}-\d\d-\d\d$/.test(v)) continue;
     next[k] = v;
   }
   const prev = state.remoteSettings || {};
@@ -241,7 +245,7 @@ function selfUpdate() {
 
 // The Kiosk Remote's page and icon also ride along in the release. They're kept next to this file,
 // so the remote still opens when the release showing is older than the remote or missing.
-const REMOTE_FILES = ['remote.html', 'remote-icon.png'];
+const REMOTE_FILES = ['remote.html', 'visitors.html', 'remote-icon.png'];
 function syncRemote() {
   if (!state.current || state.rolledBack) return;
   for (const n of REMOTE_FILES) {
@@ -265,6 +269,96 @@ function pageIdle() {
 function maybeApply() {
   if (!state.staged || !state.autoUpdate || !haveRelease(state.staged)) return;
   if (pageIdle()) activate(state.staged, 'auto update at idle');
+}
+
+// ---------- visitor log ----------
+// The page sends anonymous events (docs/kiosk.md, "Visitor log"). They're appended to visitors\visits.jsonl on this PC,
+// one JSON object per line, and never pruned or uploaded. Totals are worked out when someone opens the results page.
+const VISIT_DIR = join(cfg.root, 'visitors'), VISIT_LOG = join(VISIT_DIR, 'visits.jsonl');
+const PICKS = ['section', 'way', 'format', 'creative', 'mindset', 'brief', 'story'];
+const EVENTS = new Set([...PICKS, 'start', 'end', 'film', 'filmend', 'staff']);
+const testing = () => (state.testUntil || 0) > Date.now();
+function saveVisits(list) {
+  if (!Array.isArray(list)) throw new Error('visits: not a list');
+  const text = v => (typeof v === 'string' ? v.slice(0, 80) : undefined), int = v => (Number.isFinite(v) ? Math.max(0, Math.round(v)) : undefined);
+  const lines = list.slice(0, 200).filter(e => e && EVENTS.has(e.e) && /^\w{6,40}$/.test(e.v) && Number.isInteger(e.i) && Number.isFinite(e.t))
+    .map(e => JSON.stringify({ v: e.v, i: e.i, t: e.t, e: e.e, k: text(e.k), n: text(e.n), d: text(e.d), s: int(e.s), taps: int(e.taps),
+      done: e.done ? 1 : undefined, first: e.first ? 1 : undefined, test: testing() ? 1 : undefined }) + '\n');
+  if (!lines.length) return;
+  mkdirSync(VISIT_DIR, { recursive: true });
+  // Start on a fresh line, so a line cut short by a power loss doesn't spoil the next one.
+  appendFileSync(VISIT_LOG, '\n' + lines.join(''));
+}
+const clock = new Intl.DateTimeFormat('en-CA', { timeZone: cfg.timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit' });
+function localTime(t) {
+  const p = Object.fromEntries(clock.formatToParts(t).map(x => [x.type, x.value]));
+  return { day: `${p.year}-${p.month}-${p.day}`, hour: +p.hour, time: `${p.hour}:${p.minute}:${p.second}` };
+}
+function readVisits() {
+  const visits = new Map(), seen = new Set();
+  const raw = existsSync(VISIT_LOG) ? readFileSync(VISIT_LOG, 'utf8').split('\n') : [];
+  for (const line of raw) {
+    if (!line) continue;
+    let e; try { e = JSON.parse(line); } catch { continue; }
+    if (seen.has(e.v + '.' + e.i)) continue;   // sent twice because the first answer got lost
+    seen.add(e.v + '.' + e.i);
+    let v = visits.get(e.v);
+    if (!v) visits.set(e.v, v = { t: e.t, last: e.t, secs: null, taps: null, design: null, test: false, picks: [], films: [] });
+    v.t = Math.min(v.t, e.t); v.last = Math.max(v.last, e.t);
+    if (e.test || e.e === 'staff') v.test = true;
+    if (e.e === 'start') v.design = e.d;
+    else if (e.e === 'end') { v.secs = e.s; v.taps = e.taps; }
+    else if (e.e === 'film') v.films.push({ k: e.k, n: e.n, done: false });
+    else if (e.e === 'filmend') { const f = v.films.findLast(x => x.k === e.k); if (f && e.done) f.done = true; }
+    else if (PICKS.includes(e.e)) v.picks.push({ kind: e.e, k: e.k, n: e.n, first: !!e.first });
+  }
+  return [...visits.values()].sort((a, b) => a.t - b.t).map(v => {
+    const at = localTime(v.t);
+    // No end event: still going, or the page was reloaded mid-visit. Then the last event is the best estimate.
+    return { ...v, ...at, live: v.secs == null && Date.now() - v.last < 180000, secs: v.secs ?? Math.round((v.last - v.t) / 1000),
+      counts: !v.test && at.day >= cfg.showStart && at.day <= cfg.showEnd };
+  });
+}
+function visitorResults(view) {
+  const all = readVisits(), show = all.filter(v => v.counts), today = localTime(Date.now()).day;
+  const days = {};
+  for (const v of show) days[v.day] = (days[v.day] || 0) + 1;
+  if (!view) view = show.length || today >= cfg.showStart ? 'show' : 'test';
+  const list = view === 'show' ? show : view === 'test' ? all.filter(v => !v.counts) : show.filter(v => v.day === view);
+  // A single touch is often someone brushing past, so it doesn't pull the typical visit down.
+  const done = list.filter(v => !v.live && v.taps !== 1).map(v => v.secs).sort((a, b) => a - b), mid = done.length >> 1;
+  const hours = Array(24).fill(0);
+  const picks = Object.fromEntries(PICKS.map(k => [k, new Map()])), films = new Map();
+  for (const v of list) {
+    hours[v.hour]++;
+    const once = new Set();
+    for (const p of v.picks) {
+      const m = picks[p.kind];
+      if (!m.has(p.k)) m.set(p.k, { name: p.n || p.k, visits: 0, first: false });
+      const x = m.get(p.k);
+      x.name = p.n || x.name;
+      if (p.first) { x.first = true; continue; }
+      if (!once.has(p.kind + '|' + p.k)) { once.add(p.kind + '|' + p.k); x.visits++; }
+    }
+    for (const f of v.films) {
+      if (!films.has(f.k)) films.set(f.k, { name: f.n || f.k, plays: 0, finished: 0 });
+      const x = films.get(f.k); x.name = f.n || x.name; x.plays++; if (f.done) x.finished++;
+    }
+  }
+  const ranked = m => [...m.values()].sort((a, b) => b.visits - a.visits || a.name.localeCompare(b.name));
+  return { view, showStart: cfg.showStart, showEnd: cfg.showEnd, showDay: today >= cfg.showStart && today <= cfg.showEnd, testUntil: testing() ? state.testUntil : null,
+    days, showVisits: show.length, testVisits: all.length - show.length, visits: list.length, oneTouch: list.filter(v => v.taps === 1).length,
+    typicalSecs: done.length ? (done.length % 2 ? done[mid] : Math.round((done[mid - 1] + done[mid]) / 2)) : null,
+    totalSecs: list.reduce((s, v) => s + v.secs, 0), hours, picks: Object.fromEntries(PICKS.map(k => [k, ranked(picks[k])])), films: [...films.values()].sort((a, b) => b.plays - a.plays) };
+}
+function visitsCsv() {
+  const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const names = (v, kind) => [...new Set(v.picks.filter(p => p.kind === kind && !p.first).map(p => p.n))].join('; ');
+  const rows = readVisits().map(v => [v.day, v.time, v.counts ? 'Show' : 'Testing', v.secs, v.taps, v.design, ...PICKS.map(k => names(v, k)),
+    [...new Set(v.films.map(f => f.n))].join('; '), [...new Set(v.films.filter(f => f.done).map(f => f.n))].join('; ')]);
+  return '\ufeff' + [['Date', 'Start time (Las Vegas)', 'Counted as', 'Seconds', 'Touches', 'Design', 'Sections opened', 'Ways to work', 'Ad formats', 'IM examples',
+    'Mindsets', 'Audience briefs', 'Success stories', 'Films played', 'Films finished'], ...rows].map(x => x.map(cell).join(',')).join('\r\n') + '\r\n';
 }
 
 // ---------- the page's heartbeat ----------
@@ -420,6 +514,12 @@ const server = createServer(async (req, res) => {
         const reload = page.reload; page.reload = false;
         return send(res, 200, { reload, version: state.current });
       }
+      if (p === '/api/visits') {
+        let list;
+        try { list = JSON.parse(await readBody(req)); } catch { return send(res, 400, { error: 'bad visits' }); }
+        saveVisits(list);
+        return send(res, 200, { ok: true });
+      }
       if (p === '/api/prompted') {
         // within a minute either way, so a clock nudge doesn't bring the prompt back
         if (Math.abs((state.promptedBoot || 0) - bootId) > 1) { state.promptedBoot = bootId; saveState(); }
@@ -505,6 +605,12 @@ const remote = createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost'), p = url.pathname;
     if (req.method === 'GET') {
       if (p === '/') return send(res, 200, readFileSync(join(HERE, 'remote.html'), 'utf8'), TYPES['.html']);
+      if (p === '/visitors') return send(res, 200, readFileSync(join(HERE, 'visitors.html'), 'utf8'), TYPES['.html']);
+      if (p === '/api/visitors') return send(res, 200, visitorResults(url.searchParams.get('view')));
+      if (p === '/visits.csv') {
+        res.setHeader('content-disposition', `attachment; filename="kiosk-visits-${localTime(Date.now()).day}.csv"`);
+        return send(res, 200, visitsCsv(), 'text/csv; charset=utf-8');
+      }
       if (p === '/icon.png') { res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'no-cache' }); return res.end(readFileSync(join(HERE, 'remote-icon.png'))); }
       if (p === '/app.webmanifest') return send(res, 200, { name: 'Kiosk Remote', short_name: 'Kiosk Remote', start_url: '/', display: 'standalone',
         background_color: '#eef4fc', theme_color: '#eef4fc', icons: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }] }, 'application/manifest+json');
@@ -528,6 +634,10 @@ const remote = createServer((req, res) => {
     }
     if (name === 'restart-agent') {   // run-agent.ps1 starts it again in 3 seconds
       send(res, 202, { at: Date.now() }); setTimeout(() => process.exit(0), 300); return;
+    }
+    if (name === 'testing') {   // visits in the next 30 minutes are kept as testing; it ends by itself so nobody forgets
+      state.testUntil = url.searchParams.get('on') === '0' ? 0 : Date.now() + 30 * 60000; saveState();
+      return send(res, 200, { testUntil: state.testUntil || null });
     }
     if (command(name, url, res)) return;
     send(res, 404, { error: 'unknown command' });

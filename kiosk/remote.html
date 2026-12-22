@@ -40,6 +40,7 @@ dt{color:var(--soft)}dd{margin:0;text-align:right;overflow-wrap:anywhere;font-va
 b{font-weight:600}
 button{font:inherit;color:inherit}
 button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--quiet);font-weight:600;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--quiet);color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:none}
 button.main{background:var(--blue);color:var(--blue-ink)}
 button.danger{background:var(--bad);color:var(--card)}
 button:disabled{opacity:.5;cursor:default}
@@ -64,6 +65,11 @@ dialog div{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   <dl id="facts" hidden></dl>
  </section>
  <p id="note" role="alert" hidden></p>
+
+ <section>
+  <h2>Visitors</h2>
+  <div class="row"><div><b>How people use the touchscreen</b><p>Visits, busiest hours, and what they opened.</p></div><a class="go" href="/visitors">See results</a></div>
+ </section>
 
  <section>
   <h2>Restart</h2>

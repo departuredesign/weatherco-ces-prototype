@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Touchscreen visitors</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<meta name="theme-color" content="#eef4fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071433" media="(prefers-color-scheme: dark)">
+<style>
+/* Part of the Kiosk Remote (docs/kiosk.md, "Visitor log"). Same colors as remote.html. No outside files. */
+:root{color-scheme:light dark;--bg:#eef4fc;--card:#fff;--ink:#0a1c44;--soft:#4c5c7d;--line:#d9e3f1;--blue:#0f62fe;--quiet:#e8eff9;--bad:#c4222d}
+@media (prefers-color-scheme:dark){:root{--bg:#071433;--card:#0f2048;--ink:#f1f6ff;--soft:#a9b9d8;--line:#23376a;--blue:#4589ff;--quiet:#1a2e5e;--bad:#ff8a90}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ padding:max(20px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+section{background:var(--card);border-radius:16px;padding:20px;min-width:0}
+h1{font-size:26px;line-height:1.2;font-weight:600;margin:0;letter-spacing:-.01em}
+h2{font-size:17px;font-weight:600;margin:0}
+p{margin:0;color:var(--soft)}
+a{color:inherit}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:4px}
+.top a{display:inline-flex;align-items:center;min-height:32px}
+select,button,.btn{font:inherit;font-weight:600;color:var(--ink);min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--card);cursor:pointer;touch-action:manipulation}
+section button,section .btn{background:var(--quiet);display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tiles b{display:block;font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.tiles span{font-size:14px;color:var(--soft)}.tiles div>span:first-child{color:var(--ink);font-weight:600}
+.sub{font-size:14px;margin-top:2px}
+.cols{display:flex;height:150px;margin-top:28px;border-bottom:1px solid var(--line)}
+.cols button{all:unset;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:default;position:relative}
+.cols button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cols i{display:block;width:min(24px,calc(100% - 4px));background:var(--blue);border-radius:4px 4px 0 0}
+.cols em{font-style:normal;font-size:13px;font-weight:600;line-height:20px}
+.cols button:hover i,.bar:hover i{opacity:.8}
+.cols .tip{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:8px;padding:4px 10px;font-size:13px;white-space:nowrap;visibility:hidden;pointer-events:none;z-index:1}
+.cols button:hover .tip,.cols button:focus .tip{visibility:visible}
+.cols button:first-child .tip{left:0;transform:none}.cols button:last-child .tip{left:auto;right:0;transform:none}
+.xs{display:flex;font-size:12px;color:var(--soft);margin-top:6px}.xs span{flex:1;min-width:0;text-align:center;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.bar{margin-top:14px}
+.bar div{display:flex;justify-content:space-between;gap:12px}
+.bar small{font-size:13px;color:var(--soft)}
+.bar b,td{font-variant-numeric:tabular-nums}.bar b{font-weight:600}
+.bar s{display:block;height:8px;margin-top:5px;border-radius:0 4px 4px 0;background:var(--quiet)}
+.bar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--blue)}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+th{font-size:13px;font-weight:400;color:var(--soft);text-align:right;padding:4px 0 4px 12px}td{text-align:right;padding:9px 0 9px 12px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+summary{cursor:pointer;font-size:14px;color:var(--soft);margin-top:14px;min-height:24px}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}.row p{flex:1 1 260px;font-size:14px}
+.row:not([hidden])+.row{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+#err{color:var(--bad);background:var(--quiet);border-radius:12px;padding:12px 16px}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.tiles b{font-size:26px}}
+@media print{:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#0a1c44;--soft:#4c5c7d;--line:#d9e3f1;--blue:#0f62fe;--quiet:#e8eff9}
+ body{padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}section{padding:12px 0;break-inside:avoid}.bar{margin-top:9px}#out{display:block!important}.two{display:block;columns:2;column-gap:32px}.noprint,details{display:none!important}select{appearance:none;padding:0}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div><a class="noprint" href="/">‹ Kiosk Remote</a><h1>Touchscreen visitors</h1></div><select id="view" aria-label="Which visits to show"><option>Loading…</option></select></div>
+ <p id="err" role="alert" hidden></p>
+ <div id="out" hidden style="display:grid;grid-template-columns:minmax(0,1fr);gap:14px"></div>
+ <section id="tools" class="noprint" hidden>
+  <div class="row" id="testRow"><p id="testP"></p><button id="testB"></button></div>
+  <div class="row"><p>Everything here is stored only on the NUC. Download a copy at the end of each show day.</p><a class="btn" href="/visits.csv" download>Download spreadsheet</a><button id="print">Print or save PDF</button></div>
+ </section>
+ <p class="sub" style="padding:0 4px">A visit runs from the first touch until nobody has touched the screen for about a minute, so people who use it back to back count as one visit. These are close estimates, not a headcount. Nothing personal is recorded. Times are Las Vegas time.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let view='',drawn='';
+// Names come from the CMS, so everything is set as text, never as HTML.
+const el=(tag,props,...kids)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(props||{}))k==='style'?e.style.cssText=v:k in e?e[k]=v:e.setAttribute(k,v);e.append(...kids.filter(k=>k!=null));return e};
+const num=n=>n.toLocaleString('en-US'),plural=(n,w)=>num(n)+' '+w+(n===1?'':'s');
+const span=s=>s==null?'–':s<60?s+' sec':s<3600?Math.floor(s/60)+' min'+(s<600&&s%60?' '+s%60+' sec':''):(s/3600).toFixed(1)+' hr';
+const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',o||{weekday:'long',month:'short',day:'numeric'});
+const hour=h=>(h%12||12)+(h<12?' AM':' PM');
+const card=(title,sub,...kids)=>el('section',null,el('h2',{textContent:title}),sub?el('p',{className:'sub',textContent:sub}):null,...kids);
+const bars=(rows,max)=>rows.map(r=>el('div',{className:'bar',title:r.tip||''},
+ el('div',null,el('span',null,r.name,r.note?el('small',{textContent:'  '+r.note}):null),el('b',{textContent:num(r.n)})),el('s',null,el('i',{style:`width:${max?r.n/max*100:0}%`}))));
+
+function hoursCard(R){
+ const used=R.hours.map((n,h)=>n?h:-1).filter(h=>h>=0),a=Math.min(9,...used),b=Math.max(17,...used),max=Math.max(...R.hours),top=R.hours.indexOf(max),hs=[];
+ for(let h=a;h<=b;h++)hs.push(h);
+ const range=h=>hour(h)+' to '+hour((h+1)%24),step=hs.length>12?3:2;
+ return card('Busiest hours',`Visits by the hour they started. The busiest was ${range(top)}.`,
+  el('div',{className:'cols'},...hs.map(h=>el('button',{type:'button','aria-label':`${range(h)}: ${plural(R.hours[h],'visit')}`},
+   el('span',{className:'tip',textContent:`${range(h)}: ${plural(R.hours[h],'visit')}`}),h===top?el('em',{textContent:num(max)}):null,el('i',{style:`height:${R.hours[h]/max*110}px`})))),
+  el('div',{className:'xs','aria-hidden':'true'},...hs.map((h,i)=>el('span',{textContent:i%step?'':hour(h)}))),
+  el('details',null,el('summary',{textContent:'Show as a table'}),el('table',null,el('tr',null,el('th',{textContent:'Hour'}),el('th',{textContent:'Visits'})),
+   ...hs.map(h=>el('tr',null,el('td',{textContent:range(h)}),el('td',{textContent:num(R.hours[h])}))))));
+}
+function pickCard(R,kind,title,sub){
+ const rows=R.picks[kind];if(!rows.length)return null;
+ return card(title,sub,...bars(rows.map(r=>({name:r.name,n:r.visits,note:r.first?'already open':'',tip:`${Math.round(r.visits/R.visits*100)}% of visits`})),R.visits));
+}
+function draw(R){
+ const opts=[['show',`Whole show (${num(R.showVisits)})`],...Object.keys(R.days).sort().map(d=>[d,`${day(d)} (${num(R.days[d])})`]),['test',`Testing (${num(R.testVisits)})`]];
+ if(!opts.some(o=>o[0]===R.view))opts.push([R.view,day(R.view)]);
+ $('view').replaceChildren(...opts.map(([v,l])=>el('option',{value:v,textContent:l})));$('view').value=view=R.view;
+ const dates=day(R.showStart,{month:'short',day:'numeric'})+' to '+day(R.showEnd,{month:'short',day:'numeric'}),out=[];
+ if(R.view==='test')out.push(el('p',{style:'padding:0 4px',textContent:`Testing is everything outside the show days (${dates}), plus anything you marked as testing. It never counts toward the show.`}));
+ if(!R.visits)out.push(card('No visits yet',R.view==='show'?`Visits from ${dates} will appear here.`:'Touch the screen a few times and they will appear here.'));
+ else{
+  const peak=R.hours.indexOf(Math.max(...R.hours));
+  out.push(el('section',null,el('div',{className:'tiles'},...[['Visits',num(R.visits),R.oneTouch?`${num(R.oneTouch)} ${R.oneTouch===1?'was':'were'} a single touch`:''],
+   ['Typical visit',span(R.typicalSecs),R.oneTouch?'leaving out single touches':''],['Total time in use',span(R.totalSecs),'']].map(([a,b,c])=>el('div',null,el('span',{textContent:a}),el('b',{textContent:b}),el('span',{textContent:c}))))));
+  out.push(hoursCard(R));
+  const ds=Object.keys(R.days).sort();
+  if(R.view==='show'&&ds.length>1)out.push(card('By day','Visits each show day.',...bars(ds.map(d=>({name:day(d),n:R.days[d]})),Math.max(...ds.map(d=>R.days[d])))));
+  const f=R.films.length?card('Films','Only films a visitor started. The opening loop playing by itself is left out.',el('table',null,el('tr',null,el('th',{textContent:'Film'}),el('th',{textContent:'Plays'}),el('th',{textContent:'Watched to the end'})),
+   ...R.films.map(x=>el('tr',null,el('td',{textContent:x.name}),el('td',{textContent:num(x.plays)}),el('td',{textContent:num(x.finished)}))))):null;
+  const two=[pickCard(R,'section','Sections','Visits that opened each one.'),pickCard(R,'brief','Audience briefs','Visits that tapped each one.'),pickCard(R,'story','Success stories','Visits that opened each one.'),
+   pickCard(R,'mindset','Weather mindsets','Visits that tapped each one.'),pickCard(R,'way','How to work with us','Visits that tapped each one.'),pickCard(R,'format','Ad formats','Visits that tapped each one.'),
+   pickCard(R,'creative','IM unit examples','Visits that moved to each one with the arrows.')].filter(Boolean);
+  if(f)out.push(f);
+  if(two.length)out.push(el('div',{className:'two'},...two));
+  if(two.some(c=>c.textContent.includes('already open')))out.push(el('p',{className:'sub',style:'padding:0 4px',textContent:'“Already open” choices are on screen when a section loads, so fewer people tap them. Don’t read a low number there as low interest.'}));
+ }
+ $('out').replaceChildren(...out);$('out').hidden=false;$('tools').hidden=false;
+ $('testRow').hidden=!R.showDay;
+ const till=R.testUntil&&new Date(R.testUntil).toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'});
+ $('testP').textContent=till?`Testing until ${till}. Visits aren't counting toward the show.`:'About to test on the booth screen? Keep the next 30 minutes out of the show numbers.';
+ $('testB').textContent=till?'Count visits again':'Start testing';$('testB').dataset.on=till?'0':'1';
+}
+async function load(){
+ try{
+  const want=view,r=await fetch('/api/visitors'+(want?'?view='+want:''),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;
+  const text=await r.text();if(want!==view)return;
+  $('err').hidden=true;if(text!==drawn){draw(JSON.parse(text));drawn=text} // redraw only on change, so an open table stays open
+ }catch{$('err').textContent="Can't reach the NUC. Check that Tailscale is on here, and that the NUC has power and internet."+(drawn?' These are the last numbers it sent.':'');$('err').hidden=false}
+}
+$('view').addEventListener('change',()=>{view=$('view').value;load()});
+$('print').addEventListener('click',()=>print());
+$('testB').addEventListener('click',async()=>{
+ $('testB').disabled=true;
+ try{const r=await fetch('/api/testing?on='+$('testB').dataset.on,{method:'POST',headers:{'x-kiosk-remote':'1'},signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;await load()}
+ catch{$('err').textContent="The NUC didn't answer, so that didn't change.";$('err').hidden=false}
+ $('testB').disabled=false;
+});
+setInterval(()=>{if(!document.hidden)load()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+load();
+</script>
+</body>
+</html>
