@@ -1,21 +1,17 @@
-/* Sky directions for Prototype 7e, round 2 (Ben, Dec 22: the first three "felt less like sky or weather and more like
-   topography or oil on water"). These start from how a real sky works. Sunlight scatters through air, haze and ozone, so the
-   color of every point follows from where the sun is. Any cloud is lit by that same sun and fades into the same haze.
-   All of them keep 7e's rules: one day runs through the kiosk (DAY7E), and a brief's own weather (wx7e) takes over in
-   Weather in action. Gradients and light lead; cloud is an accent; no rain or snow.
+/* The sky behind Prototype 7e: High cirrus (Ben's pick, Dec 22, "with more subtle movement"; overcast should be "more foglike").
+   It starts from how a real sky works. Sunlight scatters through air, haze and ozone, so the color of every point follows from
+   where the sun is. Thin ice cloud streams overhead, lit by that same sun. An overcast brief turns the sky to drifting fog.
+   It keeps 7e's rules: one day runs through the kiosk (DAY7E), and a brief's own weather (wx7e) takes over in Weather in action.
+   Gradients and light lead; cloud is an accent; no rain or snow.
 
-   Motion is time-lapse. Clouds drift all the time, and when you change section the hours run by: the sun travels and the
-   clouds race with it (cloud time depends on the hour, see `clock` in SKY7E).
-
-   How it draws: a sky is a shader drawn into a texture (the "sky pass"). SKY7E in index.html puts that texture behind the
+   How it draws: the sky is a shader drawn into a texture (the "sky pass"). SKY7E in index.html puts that texture behind the
    glass and blurs it inside the glass. Falls back by itself: if frames arrive late it lowers the sky's resolution, then
-   returns to the current sky. Without WebGL2, SKY7E shows a plain gradient. */
-/* res: the share of full resolution each sky needs. Skies are soft, so they look the same at half size */
+   returns to the plain gradient sky drawn in SKY7E ('now'). Without WebGL2, SKY7E shows a still gradient.
+   How fast the clouds move is `clock` in SKY7E. How much fog a brief brings is the last number in its wx7e(). */
+/* res: the share of full resolution the sky needs. It is soft, so it looks the same at two thirds */
 const LOOKS7E=[
- {id:'now',name:'Current',res:1},
- {id:'clear',name:'Clear light',res:.5},
  {id:'cirrus',name:'High cirrus',res:.66},
- {id:'distant',name:'Distant clouds',res:.5}];
+ {id:'now',name:'Simple gradient (fallback)',res:1}];
 
 const SKYFS7E=(()=>{
  const noise=`#version 300 es
@@ -55,10 +51,23 @@ vec3 atmo(vec3 rd,vec3 s,float mie){float c=dot(rd,s),L=min(60./max(rd.y,.02),42
   return sum;}
 vec3 expose(vec3 c,float low){return pow(1.-exp(-c*mix(21.,36.,low)),vec3(1./2.2));}
 `;
- /* shared by the three: air first, then what is in it, then the sun's glare over everything */
+ /* air first, then the cloud in it, then the sun's glare, then fog over everything */
  const main=body=>head+body+`
+// fog: an even pale veil, with soft banks at four depths sliding past each other. Near banks are lighter, larger and
+// quicker. It is thickest low down, and the sun is only a pale brightness behind it
+vec3 mist(vec3 c,vec2 q,float r,float fog){ // r: distance to the sun on screen
+  vec3 far=mix(vec3(.70,.765,.855),uG[2].rgb,.15),near=vec3(.968,.975,.982);
+  c=mix(c,mix(far,near,.12+.40*smoothstep(0.,1.,q.y)),fog*.80);float thin=1.;
+  for(int i=0;i<4;i++){float k=float(i),z=mix(.34,.13,k/3.);vec2 p=vec2(q.x*z+uH*(.0011+.0010*k)*(i==2?-.6:1.)+k*.37,q.y*z*2.1-uH*.0004+k*.21);
+    p+=(textureLod(uN,p*.7+uH*.0005,3.5).rg-.5)*.16;
+    float n=textureLod(uN,p,2.6).r*.62+textureLod(uN,p*2.3+.4,2.2).g*.38;
+    float d=smoothstep(.40,.62,n+.10*(q.y-.45))*mix(.55,1.,smoothstep(-.1,.95,q.y));
+    c=mix(c,mix(far,near,.40+.20*k),d*fog*.55);thin*=1.-.45*d;}
+  float seen=mix(1.,.35+.65*thin,fog);
+  c=1.-(1.-c)*(1.-vec3(1.,.985,.95)*fog*seen*(.34*exp(-r*r*6.)+.22*exp(-r*r*45.)));
+  return c;}
 void main(){vec2 uv=vec2(gl_FragCoord.x/uR.x,1.-gl_FragCoord.y/uR.y),q=uv*vec2(1.7778,1.),l=sun();vec3 rd=dir(q),s=dir(l);
-  float dull=uG[3].w,mie=mix(.0045,.012,dull)+.004*smoothstep(.5,.1,s.y);
+  float dull=uG[3].w,fog=smoothstep(.15,.50,dull),mie=mix(.0045,.012,dull)+.004*smoothstep(.5,.1,s.y);
   vec3 air=atmo(rd,s,mie),S=sunlight(s,2.,mie);
   vec3 c=expose(air,smoothstep(.45,.10,s.y));
   // stay close to the approved colors of the hour, and light enough for navy text
@@ -66,29 +75,22 @@ void main(){vec2 uv=vec2(gl_FragCoord.x/uR.x,1.-gl_FragCoord.y/uR.y),q=uv*vec2(1
   // never darker than the current sky, so small navy and gray text stays readable. Cloud and glare only add light to this
   float low=smoothstep(.45,.10,s.y);c=mix(c,vec3(1.),.64*smoothstep(mix(.47,.62,low),mix(.20,.26,low),dot(c*c,vec3(.2126,.7152,.0722))));
   float mu=dot(rd,s);vec3 warm=mix(vec3(1.),pow(S/max(S.r,1e-3),vec3(.45)),.8);
-  vec4 cl=cloud(q,rd,s,mu,S,c,warm);c=c*(1.-cl.a)+cl.rgb;
-  float g=uG[1].w*(1.-.55*dull)*(1.-.35*cl.a),r=acos(clamp(mu,-1.,1.));
+  vec4 cl=cloud(q,rd,s,mu,S,c,warm);cl*=1.-.95*fog;c=c*(1.-cl.a)+cl.rgb;
+  float g=uG[1].w*(1.-.75*fog)*(1.-.35*cl.a),r=acos(clamp(mu,-1.,1.));
   // the sun: a wide glow in the haze, then the glare around the disc. It breathes very slightly
   g*=.97+.03*sin(uT*.31);
   c=1.-(1.-c)*(1.-mix(vec3(1.),warm,.8)*g*mix(1.,.72,smoothstep(.40,.10,s.y))*(.42*exp(-r*2.6)+.34*exp(-r*r*7.)));c=lit(c,vec3(1.,.995,.97),g*(exp(-r*r*150.)*.75+exp(-r*17.)*.55));
+  if(fog>0.)c=mist(c,q,length(q-l),fog);
   c=clamp(c,0.,1.);
   o=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*.003,1.);}`;
  return {
  noise2:noise+`uniform vec2 uR;void main(){vec3 p=vec3(gl_FragCoord.xy/uR,.0);
   o=vec4(.5+.75*pf(p+vec3(0.,0.,.37),4,1,7),.5+.75*pf(p+vec3(0.,0.,.11),4,20,7),wf(p+vec3(0.,0.,.2),6,40),.5+.8*pf(p+vec3(0.,0.,.7),8,60,6));}`,
- /* Clear light: no cloud. Only air, haze and the sun. Banks of haze slide along the horizon and long beams turn slowly */
- clear:main(`vec4 cloud(vec2 q,vec3 rd,vec3 s,float mu,vec3 S,vec3 sky,vec3 warm){
-  float e=rd.y/rd.z,x=rd.x/rd.z;float n=texture(uN,vec2(x*.10+uH*.004,e*.55)).r*.6+texture(uN,vec2(x*.23-uH*.006,e*1.1+.4)).g*.4;
-  float bank=smoothstep(.40,.66,n)*exp(-e*3.6);
-  vec2 l=sun(),d=q-l,m=normalize(vec2(.889,.50)-l);float an=atan(m.x*d.y-m.y*d.x,dot(m,d));
-  float b=texture(uN,vec2(an*.16+uT*.0010,.13+uT*.0014)).r*.65+texture(uN,vec2(an*.37-uT*.0013,.71)).g*.35;
-  float beam=smoothstep(.44,.66,b)*exp(-length(d)*1.25)*smoothstep(.04,.30,length(d))*uG[3].z*.70*smoothstep(3.0,1.9,abs(an));
-  float a=clamp(bank*.75+beam,0.,.8);return vec4(mix(vec3(.99,.985,.98),warm,.35)*a,a);}`),
  /* High cirrus: thin ice cloud far up, combed out by the wind and streaming toward the horizon in true perspective */
  cirrus:main(`float dens(vec2 p){
   vec2 w=mat2(.88,-.47,.47,.88)*p;
-  vec2 k=texture(uN,w*.045+uH*.0006).rg-.5,k2=texture(uN,w*.16+.3).rg-.5;w+=k*2.4+k2*.55;
-  float cover=smoothstep(.34,.66,texture(uN,w*vec2(.030,.052)+vec2(.2,.6)+uH*.0004).r+uG[3].w*.10);
+  vec2 k=texture(uN,w*.045+uH*.0006).rg-.5,k2=texture(uN,w*.16+.3).rg-.5;w+=k*2.2+k2*.20;
+  float cover=smoothstep(.41,.72,texture(uN,w*vec2(.030,.052)+vec2(.2,.6)+uH*.0004).r);
   float a=texture(uN,w*vec2(.045,.30)).r,b=texture(uN,w*vec2(.11,.95)+.37).g,c=texture(uN,w*vec2(.31,1.9)+.11).a,m=texture(uN,w*.42).r;
   float f=a*.50+b*.27+c*.12+m*.11;return cover*pow(smoothstep(.36-.10*cover,.84,f),1.35);}
 vec4 cloud(vec2 q,vec3 rd,vec3 s,float mu,vec3 S,vec3 sky,vec3 warm){
@@ -99,29 +101,7 @@ vec4 cloud(vec2 q,vec3 rd,vec3 s,float mu,vec3 S,vec3 sky,vec3 warm){
   // thin cloud glows when it is near the sun, and shades itself a little on the far side
   float glow=.80+.9*hg(mu,.55)+.25*clamp(d-ds,-.5,.5);
   vec3 c=mix(vec3(.955,.970,1.),warm,.35+.35*smoothstep(.2,1.,mu))*min(glow,1.06);
-  c=max(mix(sky*.35+.65,c,.75),sky*.70+.30);return vec4(min(c,1.)*a,a);}`),
- /* Distant clouds: long banks of soft cloud lying far off toward the horizon, in layers, under a wide clear sky.
-    The sun lights their edges, and the farthest ones pale into the haze */
- distant:main(`
-const float B=4.2,TP=6.2;
-// a sheet of cloud with real thickness: thick in the middle of each bank, ragged and thin at its edges
-float dens(vec3 p,float lod){float h=(p.y-B)/(TP-B);if(h<0.||h>1.)return 0.;vec2 w=p.xz*vec2(.8,1.25)+vec2(uH*.16,-uH*.10);
-  w+=(textureLod(uN,w*.021,1.).rg-.5)*5.;
-  float cv=textureLod(uN,w*.0085+.31,1.).r;cv=smoothstep(.40,.64,cv+uG[3].w*.09);
-  float n=textureLod(uN,w*.034,lod).g*.55+textureLod(uN,w*.095+p.y*.05,lod).b*.30+textureLod(uN,w*.26-p.y*.09,lod).a*.15;
-  float th=cv*1.15*(n*2.0-.34),up=smoothstep(0.,.10,h)*(1.-smoothstep(max(th-.45,0.),max(th,.02),h));
-  return clamp(th*1.4,0.,1.)*up;}
-vec4 cloud(vec2 q,vec3 rd,vec3 s,float mu,vec3 S,vec3 sky,vec3 warm){
-  float y=max(rd.y,1e-3);if(y>.42)return vec4(0.);float t0=B/y,t1=TP/y;if(t0>150.)return vec4(0.);
-  const int N=22;float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),T=1.;vec3 L=vec3(0.);
-  vec3 ls=normalize(vec3(s.x,max(s.y,.30),s.z));float dt=(t1-t0)/float(N),lod=clamp(log2(t0*.10),0.,3.);
-  float sil=.62*hg(mu,.60)*3.+.55;vec3 sc=mix(vec3(1.),warm,.85);
-  for(int i=0;i<N;i++){vec3 p=rd*(t0+dt*(float(i)+j));float d=dens(p,lod);if(d<.004)continue;
-    float od=dens(p+ls*.16,lod+.5)*.22+dens(p+ls*.45,lod+1.)*.40+dens(p+ls*1.0,lod+1.)*.6;
-    float lt=max(exp(-od*2.4),.5*exp(-od*.7)),k=exp(-d*min(dt,.55)*2.6);
-    vec3 c=sc*lt*min(sil,1.5)*1.0+mix(vec3(.76,.83,.94),vec3(.96,.98,1.),(p.y-B)/(TP-B))*mix(vec3(1.),warm,.35)*.66;L+=T*(1.-k)*c;T*=k;if(T<.02)break;}
-  float a=1.-T;if(a<.003)return vec4(0.);vec3 c=min(L/a,1.);
-  c=mix(c,sky,1.-exp(-t0/60.));a*=smoothstep(.42,.20,y)*smoothstep(150.,70.,t0);return vec4(c*a,a);}`)};
+  c=max(mix(sky*.35+.65,c,.75),sky*.70+.30);return vec4(min(c,1.)*a,a);}`)};
 })();
 
 /* ---------- the sky pass ---------- */
