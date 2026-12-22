@@ -71,11 +71,11 @@
 
 {
   name: 'imCreative',
-  title: 'IM creative',
+  title: 'Interactive Marquee creative',
   type: 'object',
   fields: [
     { name: 'title', type: 'string', description: 'Brand and campaign, e.g. REI Opt Outside' },
-    { name: 'group', type: 'string', description: 'Shown above the title', options: { list: ['Standard IM', 'Generative animation IM', 'Index IM', 'Entertainment IM'] } },
+    { name: 'group', type: 'string', description: 'Shown above the title', options: { list: ['Standard', 'Generative animation', 'Index', 'Entertainment'] } },
     { name: 'note', type: 'text', rows: 2, description: 'One or two lines on why this one is worth showing' },
     { name: 'video', type: 'file', options: { accept: 'video/mp4' }, description: 'Full-screen recording of the app, MP4, portrait (about 1320 × 2868). Plays muted on a loop.' },
     { name: 'poster', type: 'image', description: 'Optional still shown while the video loads' },
@@ -95,7 +95,7 @@
     { name: 'onPlatformHeadline', type: 'string' },
     { name: 'onPlatformIntro', type: 'text', rows: 3, description: 'Wrap words in **double asterisks** to make them bold.' },
     { name: 'formats', type: 'array', of: [{ type: 'adFormat' }] },
-    { name: 'imCreatives', title: 'IM creative showcase', type: 'array', of: [{ type: 'imCreative' }], description: 'The videos in the IM unit carousel, in order. Leave empty to use the built-in set.' },
+    { name: 'imCreatives', title: 'Interactive Marquee showcase', type: 'array', of: [{ type: 'imCreative' }], description: 'The videos in the Interactive Marquee carousel, in order. Leave empty to use the built-in set.' },
     { name: 'offPlatformButton', type: 'string' },
     { name: 'offPlatformHeadline', type: 'string' },
     { name: 'offPlatformItems', type: 'array', of: [{ type: 'titledItem' }] },
@@ -155,7 +155,7 @@
   type: 'document',
   fields: [
     { name: 'key', type: 'string', description: 'Short id, lowercase, no spaces, e.g. auto' },
-    { name: 'label', type: 'string', description: 'Button label, e.g. T1 Automotive' },
+    { name: 'label', type: 'string', description: 'Button label, e.g. Automotive' },
     { name: 'industry', type: 'string', description: 'Small text above the label, e.g. Automotive' },
     { name: 'question', type: 'text', rows: 2, description: 'The brief, as the client would ask it' },
     { name: 'audience', type: 'string', description: 'e.g. SUV intenders' },
