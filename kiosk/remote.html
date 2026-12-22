@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiosk Remote</title>
+<link rel="manifest" href="/app.webmanifest">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kiosk Remote">
+<meta name="theme-color" content="#eef4fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071433" media="(prefers-color-scheme: dark)">
+<style>
+/* Served by the kiosk agent over Tailscale (docs/kiosk.md, "Kiosk Remote"). No outside files. */
+:root{color-scheme:light dark;
+ --bg:#eef4fc;--card:#fff;--ink:#0a1c44;--soft:#4c5c7d;--line:#d9e3f1;--blue:#0f62fe;--blue-ink:#fff;--quiet:#e8eff9;
+ --good:#0e7a3b;--warn:#8a5300;--bad:#c4222d}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#071433;--card:#0f2048;--ink:#f1f6ff;--soft:#a9b9d8;--line:#23376a;--blue:#4589ff;--blue-ink:#04102b;--quiet:#1a2e5e;
+ --good:#5fd58c;--warn:#f5b95c;--bad:#ff8a90}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ padding:max(20px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:0 auto;display:grid;gap:14px}
+section{background:var(--card);border-radius:16px;padding:20px}
+h1{font-size:26px;line-height:1.2;font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:17px;font-weight:600;margin:0 0 4px}
+p{margin:0;color:var(--soft)}
+.head{display:grid;grid-template-columns:14px 1fr;gap:6px 12px;align-items:center}
+.head p{grid-column:2}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--soft)}
+[data-tone=good] .dot{background:var(--good)}[data-tone=warn] .dot{background:var(--warn)}[data-tone=bad] .dot{background:var(--bad)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:8px}.row:last-child{padding-bottom:0}
+.row>div{min-width:0}.row p{font-size:14px}
+b{font-weight:600}
+button{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--quiet);font-weight:600;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--quiet);color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:none}
+button.main{background:var(--blue);color:var(--blue-ink)}
+button.danger{background:var(--bad);color:var(--card)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:32px;margin:0;border-radius:16px;background:var(--soft);position:relative;cursor:pointer;transition:background .15s}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch:checked{background:var(--blue)}.switch:checked::after{transform:translateX(20px)}
+#note{border-radius:12px;padding:12px 16px;background:var(--quiet)}#note[data-tone=bad]{color:var(--bad)}
+summary{font-weight:600;font-size:17px;cursor:pointer;min-height:28px}
+ol{list-style:none;margin:12px 0 0;padding:0;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--soft);max-height:300px;overflow:auto}
+li{padding:5px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+dialog{border:0;border-radius:16px;padding:22px;max-width:380px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(4,12,34,.55)}
+dialog div{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <section id="status" data-tone="">
+  <div class="head" role="status"><span class="dot"></span><h1 id="title">Connecting…</h1><p id="sub">Looking for the NUC.</p></div>
+  <dl id="facts" hidden></dl>
+ </section>
+ <p id="note" role="alert" hidden></p>
+
+ <section>
+  <h2>Visitors</h2>
+  <div class="row"><div><b>How people use the touchscreen</b><p>Visits, busiest hours, and what they opened.</p></div><a class="go" href="/visitors">See results</a></div>
+ </section>
+
+ <section>
+  <h2>Restart</h2>
+  <div class="row"><div><b>Touchscreen</b><p>Closes and reopens it. About 30 seconds.</p></div><button data-do="restart-touchscreen">Restart</button></div>
+  <div class="row"><div><b>Whole NUC</b><p>The screen goes dark for a minute or two.</p></div><button data-do="restart-nuc">Restart</button></div>
+ </section>
+
+ <section>
+  <h2>Updates</h2>
+  <div class="row"><div><b id="uTitle">Updates</b><p id="uSub"></p></div><button id="uBtn" data-do="check">Check now</button></div>
+  <div class="row"><label for="auto"><b>Update by itself</b><p>Waits until nobody is using the screen.</p></label><input class="switch" type="checkbox" role="switch" id="auto"></div>
+  <div class="row" id="undoRow"><div><b>Go back one version</b><p>Skips the current version until a newer one is published.</p></div><button data-do="rollback">Go back</button></div>
+ </section>
+
+ <section><details id="log">
+  <summary>Recent activity</summary>
+  <ol id="lines"></ol>
+ </details></section>
+</main>
+
+<dialog id="ask" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP"></p><div><button id="no">Cancel</button><button id="yes" class="danger"></button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+let S=null, seenAt=0, waiting=null, noteTimer=0;   // waiting: {kind, at, boot, until}
+const ago=ms=>{const m=Math.round(ms/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');const d=Math.floor(h/24);return d+(d===1?' day ago':' days ago')};
+const SCREENS={attract:'Opening loop',who:'Who we are',work:'How to work with us',wired:'Wired for Weather',audience:'Audiences',success:'Success stories',story:'Success stories'};
+
+async function api(path,body,ms=12000){
+ const post=body!==undefined;
+ const r=await fetch('/api/'+path,{method:post?'POST':'GET',headers:post?{'x-kiosk-remote':'1','content-type':'application/json'}:{},body:post?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(ms)});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(j.error||'The NUC answered with an error.'),{said:true});
+ return j;
+}
+function note(text,bad){clearTimeout(noteTimer);$('note').textContent=text;$('note').dataset.tone=bad?'bad':'';$('note').hidden=!text;if(text&&!bad)noteTimer=setTimeout(()=>note(''),8000)}
+function head(tone,title,sub){const set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};$('status').dataset.tone=tone;set('title',title);set('sub',sub)}
+
+function draw(online){
+ // Has the restart we asked for finished?
+ if(waiting&&online&&S){
+  const done=waiting.kind==='nuc'?Math.abs(S.bootedAt-waiting.boot)>20000&&S.ok&&S.lastBeatAt>S.bootedAt:S.ok&&S.lastBeatAt>waiting.at;
+  if(done){note(waiting.kind==='nuc'?'The NUC restarted and the touchscreen is running.':'The touchscreen restarted.');waiting=null}
+ }
+ if(waiting&&Date.now()>waiting.until)waiting=null;
+ if(waiting)head('warn',waiting.kind==='nuc'?'Restarting the NUC…':'Restarting the touchscreen…',waiting.kind==='nuc'?'It usually takes a minute or two. You can leave this open.':'This takes about 30 seconds.');
+ else if(!online)head('bad',"Can't reach the NUC",'Check that Tailscale is on here, and that the NUC has power and internet.'+(seenAt?' Last seen '+ago(Date.now()-seenAt)+'.':''));
+ else if(S.ok)head('good','Running normally',S.lastError?"The touchscreen is on, but the last update check failed.":'The touchscreen is on and responding.');
+ else head('bad',"The touchscreen isn't responding",S.now-S.agentStartedAt<120000?'The NUC just started. Give it two minutes.':'The NUC is on. Try restarting the touchscreen, then the whole NUC.');
+ document.querySelectorAll('[data-do],#auto').forEach(b=>b.disabled=!online||!!waiting||b.dataset.busy==='1');
+ if(!S)return;
+ const f=[];
+ if(S.ok&&online){f.push(['Showing',SCREENS[S.page.screen]||S.page.screen||'Unknown']);f.push(['Last touched',ago(S.page.idleSeconds*1000)])}
+ f.push(['NUC started',ago(S.now-S.bootedAt)],['Version',S.current||'None yet'],['Uptime alerts',S.healthcheck==='set'?'On':'Off']);
+ if(S.freeGB!=null)f.push(['Free space',S.freeGB+' GB']);
+ $('facts').replaceChildren(...f.flatMap(([k,v])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=k;d.textContent=v;return [t,d]}));
+ $('facts').hidden=!online;
+ const st=!!S.staged;
+ $('uTitle').textContent=S.checking?'Checking…':st?'An update is ready':S.lastError?"Couldn't check for updates":'Up to date';
+ $('uSub').textContent=S.checking?'Downloading anything new.':st?(S.autoUpdate?'It will appear when the screen is idle.':'Waiting for you to show it.'):S.lastError?'It will keep trying.':S.lastCheck?'Checked '+ago(S.now-Date.parse(S.lastCheck))+'.':'Not checked yet.';
+ $('uBtn').dataset.do=st?'apply':'check';$('uBtn').textContent=st?'Show it now':'Check now';$('uBtn').className=st?'main':'';
+ if($('auto').dataset.busy!=='1')$('auto').checked=S.autoUpdate;
+ $('undoRow').hidden=!S.canRollBack;
+}
+let polling=false;
+async function poll(){
+ if(polling)return;polling=true;
+ try{S=await api('status',undefined,5000);seenAt=Date.now();draw(true)}catch{draw(false)}
+ polling=false;
+}
+setInterval(()=>{if(!document.hidden)poll()},4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+poll();
+
+const ASK={
+ 'restart-touchscreen':['Restart the touchscreen?','Anyone using it right now will be interrupted.','Restart'],
+ 'restart-nuc':['Restart the whole NUC?','The booth screen goes dark for a minute or two, then starts by itself.','Restart NUC'],
+ apply:['Show the update now?','The screen reloads within 30 seconds, even if someone is using it.','Show it now'],
+ rollback:['Go back one version?','The screen reloads within 30 seconds, even if someone is using it.','Go back']};
+function ask(k){const [t,p,y]=ASK[k];$('askT').textContent=t;$('askP').textContent=p;$('yes').textContent=y;$('ask').returnValue='';$('ask').showModal();$('no').focus();
+ return new Promise(ok=>$('ask').addEventListener('close',()=>ok($('ask').returnValue==='yes'),{once:true}))}
+$('no').onclick=()=>$('ask').close('no');$('yes').onclick=()=>$('ask').close('yes');
+
+document.querySelectorAll('[data-do]').forEach(b=>b.addEventListener('click',async()=>{
+ const k=b.dataset.do;
+ if(ASK[k]&&!await ask(k))return;
+ note('');b.dataset.busy='1';b.disabled=true;
+ try{
+  const boot=S&&S.bootedAt,r=await api(k,{});
+  if(k==='restart-nuc')waiting={kind:'nuc',boot,until:Date.now()+300000};
+  else if(k==='restart-touchscreen')waiting={kind:'screen',at:r.at,until:Date.now()+150000};
+  else if(k==='apply')note('Done. The screen will reload within 30 seconds.');
+  else if(k==='rollback')note('Went back one version. The screen will reload within 30 seconds.');
+ }catch(e){note(e.said?e.message:"The NUC didn't answer. Check the status above before trying again.",true)}
+ b.dataset.busy='';poll();
+}));
+$('auto').addEventListener('change',async()=>{
+ const on=$('auto').checked;$('auto').dataset.busy='1';
+ try{await api('auto?on='+(on?1:0),{});note(on?'Updates will appear when the screen is idle.':'Updates will wait until you show them.')}catch(e){note(e.said?e.message:"The NUC didn't answer, so that may not have changed.",true)}
+ $('auto').dataset.busy='';poll();
+});
+
+$('log').addEventListener('toggle',async()=>{
+ if(!$('log').open)return;
+ try{const {lines}=await api('log');$('lines').replaceChildren(...lines.map(l=>{const li=document.createElement('li'),i=l.indexOf(' ');const d=new Date(l.slice(0,i));li.textContent=(isNaN(d)?'':d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'  ')+l.slice(i+1);return li}))}
+ catch{$('lines').textContent="Couldn't load it."}
+});
+</script>
+</body>
+</html>

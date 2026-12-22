@@ -2073,7 +2073,7 @@ stage.addEventListener('click',e=>{
 let idleOn=false,idleT=null,idleCd=null;
 function poke(){clearTimeout(idleT);if(idleOn)idleT=setTimeout(showIdle,45000)}
 function showIdle(){
- if(S.screen==='attract'||[...stage.querySelectorAll('video')].some(v=>!v.paused&&!v.ended)){poke();return}
+ if(S.screen==='attract'||[...stage.querySelectorAll('video')].some(v=>!v.paused&&!v.ended&&!v.loop)){poke();return} /* a film; the looping IM examples don't count */
  const o=document.createElement('div');o.className='idle';o.id='idleov';
  o.innerHTML=`<div class="twc-card idlecard"><p class="headline-2" style="margin:0">Still here?</p><p class="tb">Tap anywhere to keep going.</p><p class="twc-source" id="icd">Starting over in 10</p><div>${btn('Keep going','data-act="keep"')}</div></div>`;
  o.dataset.act='keep';stage.appendChild(o);let n=10;
@@ -2139,6 +2139,52 @@ if(KIOSK){
    body:JSON.stringify({screen:NET.open?'network':S.screen,dir:S.dir,idleMs:Date.now()-lastTouch,film:!!S.film7})})
   .then(r=>r.ok?r.json():null).then(j=>{if(j&&j.reload)location.replace('/?kiosk')}).catch(()=>{});
  setInterval(beat,30000);setTimeout(beat,2000);
+
+ /* Anonymous visitor log (docs/kiosk.md, "Visitor log"). A visit runs from the first touch until the screen has been
+    untouched for 55 s, the same as idle reset. Each event goes straight to the local agent, which keeps it on this PC, so
+    it works offline. Works for any five-tab design: it reads what was tapped and what the page shows afterwards. */
+ let visit=null,sending=false;const outbox=[];
+ const plain=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+ const logEv=(e,k,n,x)=>{outbox.push({v:visit.id,i:visit.i++,t:Date.now(),e,k:k||undefined,n:n?plain(n):undefined,...x});if(outbox.length>2000)outbox.shift();sendLog()};
+ const sendLog=()=>{if(sending||!outbox.length)return;sending=true;const b=outbox.slice(0,50);
+  fetch('/api/visits',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout(8000)})
+   .then(r=>{sending=false;if(r.ok){b.forEach(x=>{const i=outbox.indexOf(x);if(i>=0)outbox.splice(i,1)});sendLog()}}).catch(()=>{sending=false})};
+ const endVisit=()=>{stopFilm();logEv('end','','',{s:Math.round((visit.last-visit.t0)/1000),taps:visit.taps});visit=null};
+ /* Films: only ones a visitor started. The opening loop plays by itself, so it doesn't count until someone taps Watch. */
+ const startFilm=(k,n,el)=>{if(!el||(visit.film&&visit.film.el===el))return;stopFilm();const f=visit.film={k,n,el,s:0},v=visit;logEv('film',k,n);
+  el.addEventListener('ended',()=>{if(visit!==v||v.film!==f)return;f.s=el.duration||f.s;f.done=1;v.last=Date.now();stopFilm()},{once:true})};
+ const stopFilm=()=>{const f=visit.film;if(!f)return;visit.film=null;logEv('filmend',f.k,f.n,{s:Math.round(f.s),done:f.done})};
+ const pick=(kind,k,n,first)=>{if(first){if(visit.first[kind])return;visit.first[kind]=1}logEv(kind,k,n,first?{first:1}:undefined)};
+ const PICK={wk7:v=>['way',v,T7.work[v].btn],fmt7:v=>['format',v,FMT7[v].l],mind7:v=>['mindset',v,ML7[v]],uc7:v=>['brief',v,UC7[v].l],
+  im7:()=>['creative',IMADS[S.imi].t,IMADS[S.imi].t]};
+ const seeStory=()=>{if(S.screen!=='story')visit.story=null;else if(visit.story!==S.caseId){visit.story=S.caseId;pick('story',S.caseId,CASES[S.caseId].brand)}};
+ stage.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||NET.open)return;
+  if(!visit){visit={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),i:0,t0:Date.now(),taps:0,first:{}};logEv('start','','',{d:S.dir})}
+  visit.taps++;visit.last=Date.now();
+ },true);
+ stage.addEventListener('pointerup',()=>{if(visit)seeStory()}); /* stories can be swiped */
+ stage.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act],[data-go]');if(!t||!visit)return;const a=t.dataset.act,v=t.dataset.v;
+  if(a==='keep')return;if(a==='home'){visit.sec=null;return}
+  const sec=S.screen==='story'?'success':S.screen,tab=TABS7.find(x=>x[0]===sec);
+  if(tab&&visit.sec!==sec){visit.sec=sec;logEv('section',sec,tab[1])}
+  if(PICK[a])pick(...PICK[a](v));
+  /* what's already open when a section loads, so the results can say so instead of showing it as unpopular */
+  if(sec==='work'){pick(...PICK.wk7(DEF.wk),true);pick(...PICK.fmt7(DEF.fmt),true)}
+  if(sec==='wired')pick(...PICK.mind7(DEF.mind7),true);
+  if(sec==='audience')pick(...PICK.uc7(DEF.uc),true);
+  seeStory();
+  if(a==='film7')startFilm('weather-targeting','Weather Targeting',$('#filmov7 video'));
+  if(a==='playwt7')startFilm('weather-targeting','Weather Targeting',$('#wt7 video'));
+  if(a==='wa7'&&WA7[+v].k==='reel')startFilm('portfolio',VID7[0].l,$('#wa7 .sc.on video.szv'));
+ });
+ setInterval(()=>{sendLog();if(!visit)return;const f=visit.film;
+  if(f){const off=!f.el.isConnected||(f.k==='portfolio'&&!f.el.closest('.sc').classList.contains('on'));
+   if(off)stopFilm();else{f.s=Math.max(f.s,f.el.currentTime);if(!f.el.paused)visit.last=Date.now()}}
+  /* Five corner taps opened the network screen: that was us, not a visitor. (boot: it opened by itself.) */
+  if(NET.open){if(!boot)logEv('staff');endVisit()}else if(Date.now()-visit.last>55000)endVisit();
+ },1000);
 
  /* Hidden network screen for the install crew: 5 taps in the top-left corner within 3 seconds.
     Lists Wi-Fi networks from the local agent, takes the password on an on-screen keyboard,

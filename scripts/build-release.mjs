@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 // Everything the page loads. Keep in step with index.html if it starts loading new folders.
-// kiosk/kiosk-agent.mjs rides along so the NUC's agent updates itself.
-const INCLUDE = ['index.html', 'content.js', 'twc-primitives.css', 'twc-tokens.css', 'fonts', 'assets', 'kiosk/kiosk-agent.mjs'];
+// kiosk/kiosk-agent.mjs and the Kiosk Remote page ride along so the NUC's agent updates itself.
+const INCLUDE = ['index.html', 'content.js', 'twc-primitives.css', 'twc-tokens.css', 'fonts', 'assets', 'kiosk/kiosk-agent.mjs',
+  'kiosk/remote.html', 'kiosk/visitors.html', 'kiosk/remote-icon.png'];
 const SKIP = /(^|\/)(\.|Thumbs\.db$|desktop\.ini$)|\.csv$/;
 
 function walk(p, out) {
