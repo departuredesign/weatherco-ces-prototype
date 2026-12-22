@@ -747,8 +747,7 @@ button.ph{cursor:pointer}
 .d7e .nav7e{position:absolute;left:560px;top:28px;height:80px;display:grid;grid-template-columns:194px 292px 268px 262px 240px}
 .d7e .nav7e button{position:relative;z-index:1;height:80px;padding:0;text-align:center;white-space:nowrap;font-size:27px;font-weight:400;color:var(--navy);transition:color .3s}
 .d7e .nav7e button[aria-current]{font-weight:600}
-/* the light under the section you are in: it lives on the bottom edge of the glass */
-/* the active tab is pressed softly into the bar: shade gathers along its top, light along its bottom, with no hard lip */
+/* the section you are in is a raised, see-through pill; the glass panels in SKY7E use the same material */
 .d7e .nav7e::before{content:"";position:absolute;left:-8px;top:-4px;width:1272px;height:88px;border-radius:44px;background:rgba(0,45,120,.085)}
 .d7e .lit{position:absolute;top:2px;height:76px;pointer-events:none}
 .d7e .lit::before{content:"";position:absolute;inset:0 4px;border-radius:38px;background:rgba(255,255,255,.26);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1.5px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.45),0 4px 12px rgba(0,30,90,.10)}
@@ -1681,7 +1680,7 @@ const D7D={...D7B,id:'d7d',name:'Five tabs, clear glass',label:'Prototype 7d: Fi
 };
 /* ---------- Prototype 7e, "Depth" (Ben, Dec 21) ----------
    Same structure, content, actions and CMS fields as 7c. What changes: one living scene runs behind every section,
-   glass is drawn in that scene (so it blurs and bends the real sky), and the controls are raised knobs and dials.
+   glass is drawn in that scene (so it blurs the real sky), and the controls are raised knobs and dials.
    SKY7E draws the photo or sky, its light (1 sun, 2 overcast, 3 cold haze, 4 heat) and up to eight sheets of glass.
    Skies are gradients and light drawn in the shader, with no clouds (Ben, Dec 22); see DAY7E. Photos sit on the sky as page elements. */
 const SKY7E=(()=>{
@@ -1747,41 +1746,21 @@ vec3 pic(sampler2D S,sampler2D F,vec2 Z,vec4 B,vec4 V,vec4 W,vec4 G[4],vec2 p,fl
 vec3 sc(vec2 p,float g){
   if(uMix<=0.)return pic(aS,aF,aZ,aB,aV,aW,aG,p,g);if(uMix>=1.)return pic(bS,bF,bZ,bB,bV,bW,bG,p,g);
   return mix(pic(aS,aF,aZ,aB,aV,aW,aG,p,g),pic(bS,bF,bZ,bB,bV,bW,bG,p,g),uMix);}
-vec2 lamp(float w,vec4 G[4]){return G[0].w>.5?G[3].xy: w>.5&&w<1.5?vec2(1500.,-260.):vec2(300.,-300.);}
 float rb(vec2 p,vec4 b,float r){vec2 e=b.zw*.5,q=abs(p-b.xy-e)-e+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,1080.*uK-gl_FragCoord.y)/uK;
-  // one light for the whole scene: the sun where there is one, otherwise high on the left
-  vec2 lp=mix(lamp(aV.w,aG),lamp(bV.w,bG),uMix);
   int hit=-1;float hd=1e4,sh=0.,os=0.;
   for(int i=0;i<${N};i++){if(uQ[i].y<.01)continue;float d=rb(p,uP[i],uQ[i].x);if(d<1.){hit=i;hd=d;os=0.;}
-    vec2 aw=normalize(uP[i].xy+uP[i].zw*.5-lp);float s=rb(p-aw*20.,uP[i],uQ[i].x);float a=uQ[i].y*.13*smoothstep(38.,-14.,s)*step(0.,d);sh=max(sh,a);if(i>hit)os=max(os,a);}
+    float s=rb(p-vec2(0.,7.),uP[i],uQ[i].x);float a=uQ[i].y*.15*smoothstep(20.,-14.,s)*step(0.,d);sh=max(sh,a);if(i>hit)os=max(os,a);}
   vec3 c;
   if(hit<0||hd>-1.){c=sc(p,0.);c*=mix(vec3(1.),vec3(.40,.54,.80),sh);}
   if(hit>=0){vec4 P=uP[hit],Q=uQ[hit];vec2 e=vec2(1.5,0.);
     vec2 n=vec2(rb(p+e.xy,P,Q.x)-rb(p-e.xy,P,Q.x),rb(p+e.yx,P,Q.x)-rb(p-e.yx,P,Q.x))/3.;
-    float rim=exp(min(hd,0.)/6.);
-    vec3 g=sc(p-n*rim*rim*18.,1.);
-    // frosted face: the scene's own color, lifted
-    // clear glass: a light tint, a little stronger over the dark parts of a photo so text still reads
-    g=mix(g,vec3(.975,.988,1.),min(1.,Q.z+.26*pow(1.-dot(g,vec3(.2126,.7152,.0722)),1.6)));
-    // light lands on the face nearest the lamp and rakes across it, falling off with distance
-    vec2 to=lp-p,ld=normalize(to),q=(p-clamp(lp,P.xy,P.xy+P.zw))/vec2(760.,520.);
-    float pool=exp(-dot(q,q)*1.5),an=atan(to.x,-to.y);
-    float ray=smoothstep(.25,.8,vn(vec2(an*7.+uT*.035,3.))*.65+vn(vec2(an*19.-uT*.03,8.))*.35);
-    g=mix(g,vec3(1.,.997,.985),pool*(.08+.36*ray));
-    // the far side of the sheet sits in its own shade
-    g*=1.-.025*(1.-pool)*smoothstep(.2,1.3,length(q));
-    // frost grain shows only where the light rakes it
-    g+=(h(floor(p))-.5)*(.006+.026*pool*ray);
-    // smooth polished edge: every term fades continuously from the rim inward, so no bevel line forms
-    float li=dot(n,ld),near=exp(-length(p-clamp(lp,P.xy,P.xy+P.zw))/900.);
-    float gli=pow(max(li,0.),1.4)*(.45+.55*near),ed=exp(min(hd,0.)/2.2);
-    g=mix(g,sc(p-n*24.,1.)*.88,ed*.40*smoothstep(.15,-.8,li));
-    g=mix(g,vec3(1.),ed*(.20+.75*gli));
-    // light soaking in from the near edge, and gathering softly along the far one
-    g=mix(g,vec3(1.),exp(min(hd,0.)/11.)*.26*gli);
-    g=mix(g,vec3(.86,.95,1.),exp(min(hd,0.)/13.)*.22*max(-li,0.));
+    // the same material as the selected item in the menu (Ben, Dec 22): one even, see-through white with a fine
+    // bright line around it, strongest along the top. A little more white over dark parts of a photo so text still reads
+    vec3 g=sc(p,1.);
+    g=mix(g,vec3(1.),min(1.,Q.z+.26*pow(1.-dot(g,vec3(.2126,.7152,.0722)),1.6)));
+    g=mix(g,vec3(1.),smoothstep(-2.6,-1.4,hd)*(.45+.5*max(-n.y,0.)+.3*max(n.y,0.)));
     c=mix(hit>=0&&hd>-1.?c:g,g,smoothstep(1.,-1.,hd)*Q.y);
     if(Q.y<.999&&hd<=-1.)c=mix(sc(p,0.),g,Q.y);
     c*=mix(vec3(1.),vec3(.40,.54,.80),os*1.3);
@@ -1844,7 +1823,7 @@ const SC7E={
  success:at7e(18)};
 const scene7e=()=>panes7e();
 /* Monthly users: two overlapping sheets on the right, global behind and US in front */
-const U7E={back:[1040,176,784,424,26,.14],front:[912,548,556,336,26,.30]};
+const U7E={back:[1040,176,784,424,26,.20],front:[912,548,556,336,26,.26]};
 /* Proof points: three panels, one open at a time. Each holds two claims; P7E.i is the open one */
 const P7E={i:0,on:null,t:null},PAN7E=5500;
 const proof7e=()=>{const c=WHO7.results.stats;return c.length===6?[[c[0],c[1]],[c[3],c[4]],[c[2],c[5]]]:[0,1,2].map(i=>c.slice(i*2,i*2+2)).filter(a=>a.length)};
@@ -1854,12 +1833,12 @@ const FILL7E=true,F7E={t:null,held:false};
 const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on)};
 const pan7e=()=>{const n=proof7e().length,g=24,s=300,o=1728-(n-1)*(s+g);let x=96;return Array.from({length:n},(_,i)=>{const w=i===P7E.i?o:s,q=[x,w];x+=w+g;return q})};
 const panes7e=()=>{const k=S.screen;
- if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?[[1148,272,600,600,300,.18]]:s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.26:.10]):[]]}
- if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.18]]]:S.wk==='off'?[SC7E.off,[[840,332,984,448,26,.20]]]:[SC7E.data,[[912,332,912,664,26,.26]]];
+ if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?[[1148,272,600,600,300,.26]]:s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.26:.14]):[]]}
+ if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.26]]]:S.wk==='off'?[SC7E.off,[[840,332,984,448,26,.26]]]:[SC7E.data,[[912,332,912,664,26,.26]]];
  if(k==='wired'){const m=S.mind7,n=Object.keys(MIND7).indexOf(m);
-  return [SC7E.wired,[[496+272*n,424,512,480,26,.24]]]}
- if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[[784,196,1040,808,26,.22]]];
- if(k==='success')return [SC7E.success,[[96,452,1728,556,26,.20]]];
+  return [SC7E.wired,[[496+272*n,424,512,480,26,.26]]]}
+ if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[[784,196,1040,808,26,.26]]];
+ if(k==='success')return [SC7E.success,[[96,452,1728,556,26,.26]]];
  return [SC7E.success,[]]};
 const N7e=(v,u,sz,st='')=>`<span class="n" style="font-size:${sz}px;${st}">${v}${u?`<u>${u}</u>`:''}</span>`;
 /* Machined dial: a flat disc with a raised lip, set in a recessed channel. Blue fills the channel to the score and a small marker sits at the value.
