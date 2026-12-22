@@ -379,7 +379,7 @@ function visitsCsv() {
   const names = (v, kind) => [...new Set(v.picks.filter(p => p.kind === kind && !p.first).map(p => p.n))].join('; ');
   const rows = readVisits().map(v => [v.day, v.time, v.counts ? 'Show' : 'Testing', v.secs, v.taps, v.design, ...PICKS.map(k => names(v, k)),
     [...new Set(v.films.map(f => f.n))].join('; '), [...new Set(v.films.filter(f => f.done).map(f => f.n))].join('; ')]);
-  return '\ufeff' + [['Date', 'Start time (Las Vegas)', 'Counted as', 'Seconds', 'Touches', 'Design', 'Sections opened', 'Ways to work', 'Ad formats', 'IM examples',
+  return '\ufeff' + [['Date', 'Start time (Las Vegas)', 'Counted as', 'Seconds', 'Touches', 'Design', 'Sections opened', 'Ways to work', 'Ad formats', 'Interactive Marquee examples',
     'Mindsets', 'Audience briefs', 'Success stories', 'Films played', 'Films finished'], ...rows].map(x => x.map(cell).join(',')).join('\r\n') + '\r\n';
 }
 

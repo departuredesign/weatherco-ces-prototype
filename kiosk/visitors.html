@@ -116,7 +116,7 @@ function draw(R){
    ...R.films.map(x=>el('tr',null,el('td',{textContent:x.name}),el('td',{textContent:num(x.plays)}),el('td',{textContent:num(x.finished)}))))):null;
   const two=[pickCard(R,'section','Sections','Visits that opened each one.'),pickCard(R,'brief','Audience briefs','Visits that tapped each one.'),pickCard(R,'story','Success stories','Visits that opened each one.'),
    pickCard(R,'mindset','Weather mindsets','Visits that tapped each one.'),pickCard(R,'way','How to work with us','Visits that tapped each one.'),pickCard(R,'format','Ad formats','Visits that tapped each one.'),
-   pickCard(R,'creative','IM unit examples','Visits that moved to each one with the arrows.')].filter(Boolean);
+   pickCard(R,'creative','Interactive Marquee examples','Visits that moved to each one with the arrows.')].filter(Boolean);
   if(f)out.push(f);
   if(two.length)out.push(el('div',{className:'two'},...two));
   if(two.some(c=>c.textContent.includes('already open')))out.push(el('p',{className:'sub',style:'padding:0 4px',textContent:'“Already open” choices are on screen when a section loads, so fewer people tap them. Don’t read a low number there as low interest.'}));
