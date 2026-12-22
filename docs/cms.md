@@ -26,7 +26,7 @@ Set `CMS_OPTIONAL=1` to build anyway with whatever `content.js` is already there
 | 2. How to work with us | On platform intro and ad formats (show/hide, label, description), the Interactive Marquee showcase (videos, title, group, note), off platform items, data partnerships, partner logos |
 | 3. Wired for Weather | Headline, the two Neuro-Insight stats, the four mindsets (weather, headline, stat, opportunity, photo) |
 | 4. Weather in action | Headline, intro, footnote, and the ordered list of use cases |
-| Use case | One brief for the Weather Agent: question, audience, index, top markets, switch on, hold spend, mindset, channels, creative |
+| Use case | One brief for the Weather Agent: question, audience, three weather conditions (value, unit, label, ring fill), top DMAs, switch on, mindset, channels, creative |
 | 5. Success stories | Headline and the ordered list of stories |
 | Success story | Brand, industry, headlines, card stat, story stat, summary, photo, logo |
 
@@ -37,6 +37,9 @@ built-in copy in `index.html`.
 
 Fixed in code on purpose: layout and animation, the phone mockups for each ad format (formats are matched by `key`),
 the four mindset colours (matched by `key`), the sizzle and Weather Targeting films, and Prototypes 1 to 6.
+
+A use case with no weather conditions in Sanity shows its built-in prompt, audience and dials, so copy written for the old
+city scores never lands on the dial layout. Once conditions are published, everything comes from Sanity.
 
 Editing tips: wrap words in `**double asterisks**` for bold in the intro and data points. Logos for success stories keep
 their colour; partner logos should be white on transparent (the light theme turns them navy).

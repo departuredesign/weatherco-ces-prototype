@@ -83,8 +83,9 @@ function transform(r) {
   for (const u of (act.useCases || []).filter(Boolean)) {
     if (!u.key) continue;
     const isAd = u.creativeType === 'ad';
-    uc[u.key] = { l: esc(u.label), k: esc(u.industry), seg: esc(u.audience), on: esc(u.switchOn), hold: esc(u.holdSpend), ask: esc(u.question),
+    uc[u.key] = { l: esc(u.label), k: esc(u.industry), seg: esc(u.audience), on: esc(u.switchOn), ask: esc(u.question),
       idx: esc(u.indexName), mk: (u.topMarkets || []).map((m) => [esc(m.city), Math.max(0, Math.min(100, +m.score || 0))]),
+      cond: (u.conditions || []).map((c) => [esc(c.value), esc(c.unit), esc(c.label), Math.max(0, Math.min(100, +c.fill || 0))]),
       mind: u.mindset || 'creating', ch: esc(u.channels),
       ...(isAd ? { ad: asset(u.creative, 'ads'), brand: esc(u.brand) } : { img: asset(u.creative), line: esc(u.line) }) };
   }

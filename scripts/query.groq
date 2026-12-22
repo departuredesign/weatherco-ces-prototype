@@ -13,7 +13,7 @@
     stats[]{value, unit, label, source},
     mindsets[]{key, name, weather, headline, statPrefix, statValue, statUnit, statLabel, opportunity, "image": image.asset->url, "hotspot": image.hotspot}},
   "act": *[_id == "weatherInAction"][0]{tabLabel, eyebrow, headline, headlineBold, intro, footnote,
-    useCases[]->{key, label, industry, question, audience, indexName, topMarkets[]{city, score}, switchOn, holdSpend, mindset, channels, creativeType, "creative": creative.asset->url, brand, line}},
+    useCases[]->{key, label, industry, question, audience, indexName, topMarkets[]{city, score}, conditions[]{value, unit, label, fill}, switchOn, mindset, channels, creativeType, "creative": creative.asset->url, brand, line}},
   "succ": *[_id == "successStories"][0]{tabLabel, eyebrow, headline, headlineBold,
     stories[]->{key, brand, industry, headline, headlineBold, cardStat{value, unit, label}, storyPrefix, storyValue, storyUnit, storyLabel, storySource, summary, "photo": photo.asset->url, "logo": logo.asset->url}}
 }
