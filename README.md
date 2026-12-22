@@ -22,4 +22,4 @@ It opens by default. Press D to flip between it and the original (7c) on the sam
 
 ## New sky directions for 7e (in review, Dec 22)
 
-Three WebGL skies to compare with the current one: Ice halo, Moving air and Pressure. They are in `skies7e.js`; the current sky stays the default. Add `?skies` to the URL for a switcher, or press S to step through them and F to check how smoothly this computer runs them (both keys also work in the kiosk). Once Ben picks one, make it the starting value of `look` in `SKY7E` and remove the others, the switcher (`SKYUI7E`) and the two keys.
+Three WebGL skies to compare with the current one: Clear light, High cirrus and Distant clouds (round 2; Ben turned down Ice halo, Moving air and Pressure because they looked like topography or oil on water). They are in `skies7e.js`; the current sky stays the default. Add `?skies` to the URL for a switcher, or press S to step through them and F to check how smoothly this computer runs them (both keys also work in the kiosk). Once Ben picks one, make it the starting value of `look` in `SKY7E` and remove the others, the switcher (`SKYUI7E`) and the two keys.
