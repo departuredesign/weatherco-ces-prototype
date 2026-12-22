@@ -150,6 +150,7 @@ function activate(version, why, byHand = false) {
   log(`now showing ${version} (${why}); previous ${state.previous}`);
   prune();
   syncRemote();
+  syncScripts();
   selfUpdate();
 }
 
@@ -256,6 +257,27 @@ function syncRemote() {
       if (existsSync(to) && sha256(a) === sha256(readFileSync(to))) continue;
       writeFileSync(to + '.tmp', a);
       renameSync(to + '.tmp', to);
+    } catch (e) { log(`couldn't update ${n}: ${e.message}`); }
+  }
+}
+
+// The Windows scripts ride along too. run-agent.ps1 takes effect at the next boot. A new
+// start-kiosk.ps1 restarts the "TWC Kiosk Browser" task, so Chrome comes back under the new script
+// (this only happens when a release is applied, which waits for the screen to be idle).
+const SCRIPT_FILES = ['start-kiosk.ps1', 'run-agent.ps1'];
+function syncScripts() {
+  if (!state.current || state.rolledBack) return;
+  for (const n of SCRIPT_FILES) {
+    const from = join(relPath(state.current), 'kiosk', 'windows', n), to = join(HERE, n);
+    try {
+      if (!existsSync(from) || !existsSync(to) || resolve(from) === resolve(to)) continue;
+      const a = readFileSync(from);
+      if (sha256(a) === sha256(readFileSync(to))) continue;
+      writeFileSync(to + '.prev', readFileSync(to));
+      writeFileSync(to + '.tmp', a);
+      renameSync(to + '.tmp', to);
+      log(`${n} updated from release ${state.current}`);
+      if (n === 'start-kiosk.ps1') { run('schtasks.exe', ['/End', '/TN', 'TWC Kiosk Browser']); run('schtasks.exe', ['/Run', '/TN', 'TWC Kiosk Browser']); }
     } catch (e) { log(`couldn't update ${n}: ${e.message}`); }
   }
 }
@@ -693,6 +715,7 @@ if (cmd === 'seed') {
   setInterval(maybeApply, 15000);
   every(ping, () => cfg.pingSeconds * 1000);
   syncRemote();
+  syncScripts();
   selfUpdate();
   try { keepRemoteUp(); } catch (e) { log(`remote: ${e.message}`); }
   setInterval(() => { try { keepRemoteUp(); } catch (e) { log(`remote: ${e.message}`); } }, 20000);
