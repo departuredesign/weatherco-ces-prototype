@@ -35,6 +35,37 @@ $chromeArgs = @('--kiosk', $url, "--user-data-dir=$profileDir", '--no-first-run'
   '--disable-features=Translate,TranslateUI,OverscrollHistoryNavigation,TouchpadOverscrollHistoryNavigation',
   '--check-for-update-interval=31536000', '--password-store=basic')
 
+# Bring Chrome to the front. Windows won't let a background process (this script) hand focus to a
+# window it starts, so after a relaunch Chrome sat behind the taskbar until someone tapped it.
+# Pressing and releasing Alt first is the standard way to lift that lock; then show and focus.
+Add-Type -Namespace Kiosk -Name Win -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
+[DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr h);
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+[DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
+'@
+function Get-ChromeWindow {
+  Get-Process chrome -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } |
+    Select-Object -First 1 -ExpandProperty MainWindowHandle
+}
+function Test-ChromeInFront {
+  $fg = [Kiosk.Win]::GetForegroundWindow(); [uint32]$fgPid = 0
+  [void][Kiosk.Win]::GetWindowThreadProcessId($fg, [ref]$fgPid)
+  try { return (Get-Process -Id $fgPid -ErrorAction Stop).ProcessName -eq 'chrome' } catch { return $false }
+}
+function Focus-Chrome {
+  $h = Get-ChromeWindow
+  if (-not $h) { return $false }
+  [Kiosk.Win]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)   # Alt down
+  [Kiosk.Win]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)   # Alt up
+  [void][Kiosk.Win]::ShowWindow($h, 5)                    # SW_SHOW
+  [void][Kiosk.Win]::BringWindowToTop($h)
+  [void][Kiosk.Win]::SetForegroundWindow($h)
+  return $true
+}
+
 function Get-Status { try { Invoke-RestMethod "http://127.0.0.1:$port/api/status" -TimeoutSec 5 } catch { $null } }
 
 while ($true) {
@@ -50,8 +81,14 @@ while ($true) {
   Log "starting Chrome on $url"
   $p = Start-Process -FilePath $chrome -ArgumentList $chromeArgs -PassThru
   $started = Get-Date; $silent = 0
+  # Wait for its window (up to 30 s), then put it in front of the taskbar.
+  for ($i = 0; $i -lt 30 -and -not (Get-ChromeWindow); $i++) { Start-Sleep -Seconds 1 }
+  Start-Sleep -Seconds 2
+  if (Focus-Chrome) { Log 'Chrome brought to the front' }
   while (-not $p.HasExited) {
     Start-Sleep -Seconds 15
+    # Anything that pops over the kiosk (a Windows notice, Explorer) loses to Chrome again.
+    if (-not (Test-ChromeInFront)) { if (Focus-Chrome) { Log 'Chrome was not in front, focused it again' } }
     $s = Get-Status
     if ($s -and -not $s.ok -and ((Get-Date) - $started).TotalSeconds -gt 120) { $silent++ } else { $silent = 0 }
     if ($silent -ge 3) { Log 'page has stopped reporting, restarting Chrome'; break }
