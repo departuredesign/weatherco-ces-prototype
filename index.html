@@ -739,6 +739,8 @@ button.ph{cursor:pointer}
 .d7e .n{font-weight:300}
 .d7e .n u{color:var(--blue);font-weight:300;margin-left:.02em}
 .d7e .t{color:var(--mute)}
+/* clear glass over a photo: darker small text, so it reads without whitening the glass */
+.d7e .ph7 .t,.d7e .ph7 .so{color:#1F2D4A}.d7e .ph7 .n u{color:#0043CE}
 .d7e button{padding:0;background:none;text-align:left}
 .d7e button:active{transform:none}
 .d7e .hdr7e{position:absolute;left:0;top:0;width:1920px;height:136px;z-index:4}
@@ -748,7 +750,7 @@ button.ph{cursor:pointer}
 .d7e .nav7e button[aria-current]{font-weight:600;color:var(--royal)}
 /* the light under the section you are in: it lives on the bottom edge of the glass */
 /* the active tab is pressed softly into the bar: shade gathers along its top, light along its bottom, with no hard lip */
-.d7e .lit{position:absolute;top:4px;height:72px;border-radius:36px;background:linear-gradient(180deg,#ccdbee,#e4edf8);box-shadow:inset 0 5px 14px -3px rgba(0,45,120,.24),inset 0 -5px 12px -4px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.7);pointer-events:none}
+.d7e .lit{position:absolute;top:4px;height:72px;border-radius:36px;background:linear-gradient(180deg,rgba(60,112,190,.17),rgba(255,255,255,.42));box-shadow:inset 0 5px 14px -3px rgba(0,45,120,.26),inset 0 -5px 12px -4px rgba(255,255,255,.7),0 1px 2px rgba(255,255,255,.5);pointer-events:none}
 
 
 /* raised knob: white face, light escaping underneath */
@@ -1763,18 +1765,19 @@ void main(){
     vec3 g=sc(p-n*rim*rim*18.,1.);
     if(Q.w>.5){
       // the menu bar: a pale raised pill, a bright line along its top edge, a fainter one below
-      g=mix(sc(p,1.),vec3(.965,.978,.995),Q.z)*(1.-.035*smoothstep(P.y,P.y+P.w,p.y));
+      g=sc(p,1.);g=mix(g,vec3(.965,.978,.995),min(1.,Q.z+.26*pow(1.-dot(g,vec3(.2126,.7152,.0722)),1.6)))*(1.-.035*smoothstep(P.y,P.y+P.w,p.y));
       g=mix(g,vec3(1.),exp(min(hd,0.)/1.8)*(.40+.60*max(-n.y,0.)));
       if(hd>-1.)g=mix(c,g,smoothstep(1.,-1.,hd)*Q.y);
       o=vec4(g+(h(gl_FragCoord.xy)-.5)*.008,1.);return;
     }
     // frosted face: the scene's own color, lifted
-    g=mix(g,vec3(.975,.988,1.),Q.z);
+    // clear glass: a light tint, a little stronger over the dark parts of a photo so text still reads
+    g=mix(g,vec3(.975,.988,1.),min(1.,Q.z+.26*pow(1.-dot(g,vec3(.2126,.7152,.0722)),1.6)));
     // light lands on the face nearest the lamp and rakes across it, falling off with distance
     vec2 to=lp-p,ld=normalize(to),q=(p-clamp(lp,P.xy,P.xy+P.zw))/vec2(760.,520.);
     float pool=exp(-dot(q,q)*1.5),an=atan(to.x,-to.y);
     float ray=smoothstep(.25,.8,vn(vec2(an*7.+uT*.035,3.))*.65+vn(vec2(an*19.-uT*.03,8.))*.35);
-    g=mix(g,vec3(1.,.997,.985),pool*(.16+.46*ray));
+    g=mix(g,vec3(1.,.997,.985),pool*(.08+.36*ray));
     // the far side of the sheet sits in its own shade
     g*=1.-.025*(1.-pool)*smoothstep(.2,1.3,length(q));
     // frost grain shows only where the light rakes it
@@ -1801,7 +1804,7 @@ void main(){
   ['aS','aF','bS','bF'].forEach((n,i)=>g.uniform1i(L(n),i));
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();tex={};u={}});cv.addEventListener('webglcontextrestored',()=>{const s=st.b||st.a,p=st.to||st.p;cv.remove();init();const h=stage.querySelector('#h7e');if(h)h.before(cv);st.a=st.b=null;set(s,p)})}
  const up=im=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.MIRRORED_REPEAT));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);return t};
- const load=f=>f===SKYPX?tex[f]||(tex[f]=(()=>{const c=document.createElement('canvas');c.width=c.height=1;const t=up(c);return {s:t,f:t,z:[1,1]}})()):tex[f]||(tex[f]=new Promise((yes,no)=>{const i=new Image();if(/^https?:/.test(f))i.crossOrigin='anonymous';i.onload=()=>{const w=360,k=w/i.naturalWidth,c=document.createElement('canvas');c.width=w;c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.filter='blur(9px) saturate(1.2)';x.drawImage(i,-18,-18,c.width+36,c.height+36);const r={s:up(i),f:up(c),z:[i.naturalWidth,i.naturalHeight]};tex[f]=r;yes(r)};i.onerror=()=>{delete tex[f];no(new Error('Could not load '+f))};i.src=/^https?:/.test(f)?f:AS+f}));
+ const load=f=>f===SKYPX?tex[f]||(tex[f]=(()=>{const c=document.createElement('canvas');c.width=c.height=1;const t=up(c);return {s:t,f:t,z:[1,1]}})()):tex[f]||(tex[f]=new Promise((yes,no)=>{const i=new Image();if(/^https?:/.test(f))i.crossOrigin='anonymous';i.onload=()=>{const w=360,k=w/i.naturalWidth,c=document.createElement('canvas');c.width=w;c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.filter='blur(5px) saturate(1.15)';x.drawImage(i,-18,-18,c.width+36,c.height+36);const r={s:up(i),f:up(c),z:[i.naturalWidth,i.naturalHeight]};tex[f]=r;yes(r)};i.onerror=()=>{delete tex[f];no(new Error('Could not load '+f))};i.src=/^https?:/.test(f)?f:AS+f}));
  const norm=(p,i)=>p?[p[0],p[1],p[2],p[3],p[4]??40,1,p[5]??.52,p[6]||0]:null;
  const bez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  /* Move to a scene s and a set of glass sheets [x,y,w,h,radius,whiteness]. Sheets glide from where they are. */
@@ -1849,10 +1852,10 @@ const SC7E={
  cpg:wx7e('#55AAF1','#B6DBF9','#FFDFA8',1,960,.8,0),pharma:wx7e('#86AFE2','#CDDDF4','#F6EEF4',.7,760,.3,.35),
  success:at7e(18)};
 /* The menu bar, raised over every scene. The last value marks it as the menu; it lines up with .nav7e */
-const NAV7E=[552,24,1272,88,44,.80,1];
+const NAV7E=[552,24,1272,88,44,.30,1];
 const scene7e=()=>{const [s,p]=panes7e();return [s,[document.querySelector('#h7e.full7')?null:NAV7E,...p]]};
 /* Monthly users: two overlapping sheets on the right, global behind and US in front */
-const U7E={back:[1040,176,784,424,26,.40],front:[912,548,556,336,26,.68]};
+const U7E={back:[1040,176,784,424,26,.14],front:[912,548,556,336,26,.30]};
 /* Proof points: three panels, one open at a time. Each holds two claims; P7E.i is the open one */
 const P7E={i:0,on:null,t:null},PAN7E=5500;
 const proof7e=()=>{const c=WHO7.results.stats;return c.length===6?[[c[0],c[1]],[c[3],c[4]],[c[2],c[5]]]:[0,1,2].map(i=>c.slice(i*2,i*2+2)).filter(a=>a.length)};
@@ -1862,12 +1865,12 @@ const FILL7E=true,F7E={t:null,held:false};
 const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on);SKY7E.set(...scene7e())};
 const pan7e=()=>{const n=proof7e().length,g=24,s=300,o=1728-(n-1)*(s+g);let x=96;return Array.from({length:n},(_,i)=>{const w=i===P7E.i?o:s,q=[x,w];x+=w+g;return q})};
 const panes7e=()=>{const k=S.screen;
- if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?[[1148,272,600,600,300,.42]]:s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.6:.34]):[]]}
- if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.42]]]:S.wk==='off'?[SC7E.off,[[840,332,984,448,26,.46]]]:[SC7E.data,[[912,332,912,664,26,.62]]];
- if(k==='wired'){const m=S.mind7;return [{...(SC7E[m]||SC7E.creating),img:MINDIMG7[m][0],w:[.8,0,.12,0],box:[0,0,1190,1080]},[[96,712,842,292,26,.66],[1034,-60,1000,1200,2,.74]]]}
- if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[[784,196,1040,808,26,.52]]];
- if(k==='success')return [SC7E.success,[[96,452,1728,556,26,.5]]];
- return [{img:CASEIMG[S.caseId][0],v:[.5,.5,0,0],w:[.8,0,0,0],box:[0,0,1190,1080]},[[1034,-60,1000,1200,2,.70]]]};
+ if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?[[1148,272,600,600,300,.18]]:s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.26:.10]):[]]}
+ if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.18]]]:S.wk==='off'?[SC7E.off,[[840,332,984,448,26,.20]]]:[SC7E.data,[[912,332,912,664,26,.26]]];
+ if(k==='wired'){const m=S.mind7;return [{...(SC7E[m]||SC7E.creating),img:MINDIMG7[m][0],w:[.8,0,.12,0],box:[0,0,1190,1080]},[[96,712,842,292,26,.46],[1034,-60,1000,1200,2,.52]]]}
+ if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[[784,196,1040,808,26,.22]]];
+ if(k==='success')return [SC7E.success,[[96,452,1728,556,26,.20]]];
+ return [{img:CASEIMG[S.caseId][0],v:[.5,.5,0,0],w:[.8,0,0,0],box:[0,0,1190,1080]},[[1034,-60,1000,1200,2,.50]]]};
 const N7e=(v,u,sz,st='')=>`<span class="n" style="font-size:${sz}px;${st}">${v}${u?`<u>${u}</u>`:''}</span>`;
 /* Machined dial: a flat disc with a raised lip, set in a recessed channel. Blue fills the channel to the score and a small marker sits at the value.
    ticks: how many scale marks to cut around it (0 for none) */
@@ -1904,7 +1907,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
   const was={},txt={};host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob');was[e.dataset.knob]=[k.offsetLeft,k.offsetTop]});host.querySelectorAll('[data-k]').forEach(e=>txt[e.dataset.k]=e.innerHTML);
   const arcs=[...host.querySelectorAll('.arc')].map(a=>a.getAttribute('stroke-dashoffset')),thm=[...host.querySelectorAll('.thm')].map(a=>+a.dataset.p);
   const lit=stage.querySelector('.lit');stage.querySelectorAll('.nav7e button').forEach(b=>{if(b.dataset.go===cur){b.setAttribute('aria-current','page');const l=b.offsetLeft,w=b.offsetWidth,o=parseFloat(lit.style.left),ow=parseFloat(lit.style.width);lit.style.left=l+'px';lit.style.width=w+'px';if(o>=0&&o!==l&&!RM)lit.animate([{left:o+'px',width:ow+'px'},{left:l+'px',width:w+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.3,1)'})}else b.removeAttribute('aria-current')});
-  host.className='scr'+(isNew?' new':'');host.innerHTML=this.r[S.screen]();
+  host.className='scr'+(isNew?' new':'')+(S.screen!=='attract'&&!scene7e()[0].g?' ph7':'');host.innerHTML=this.r[S.screen]();
   if(S.screen!=='attract')SKY7E.set(...scene7e());if(RM)return;
   host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob'),f=was[e.dataset.knob];if(f&&(f[0]!==k.offsetLeft||f[1]!==k.offsetTop))k.animate([{left:f[0]+'px',top:f[1]+'px'},{left:k.offsetLeft+'px',top:k.offsetTop+'px'}],{duration:480,easing:'cubic-bezier(.3,.9,.3,1)'})});
   host.querySelectorAll('.arc').forEach((a,i)=>{const t=a.getAttribute('stroke-dashoffset'),f=isNew||!arcs[i]?a.getAttribute('stroke-dasharray'):arcs[i];if(f!==t)a.animate([{strokeDashoffset:f},{strokeDashoffset:t}],{duration:1300,delay:isNew?350:0,fill:'backwards',easing:'cubic-bezier(.4,.14,.2,1)'})});
