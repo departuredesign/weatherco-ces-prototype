@@ -19,3 +19,7 @@ Static site. Vercel framework preset: Other. The build step (`npm run build`) on
 ## Prototype 7e, "Depth" (the default since Dec 22)
 
 It opens by default. Press D to flip between it and the original (7c) on the same screen. It keeps 7c's structure, content and Sanity fields. One WebGL scene (`SKY7E` in `index.html`) draws the sky or photo, its changing light and the sheets of glass behind the text. The skies follow one day, from dawn on Who we are to golden hour on Success stories: `SC7E` gives each screen its hour, `DAY7E` holds the colors for the day, and `wx7e()` sets a brief's own weather. `scene7e()` places the glass. Remove the D key before the show.
+
+## New sky directions for 7e (in review, Dec 22)
+
+Three WebGL skies to compare with the current one: Ice halo, Moving air and Pressure. They are in `skies7e.js`; the current sky stays the default. Add `?skies` to the URL for a switcher, or press S to step through them and F to check how smoothly this computer runs them (both keys also work in the kiosk). Once Ben picks one, make it the starting value of `look` in `SKY7E` and remove the others, the switcher (`SKYUI7E`) and the two keys.
