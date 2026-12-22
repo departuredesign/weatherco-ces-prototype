@@ -27,8 +27,8 @@ import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync,
   statSync, statfsSync, writeFileSync, appendFileSync, copyFileSync, linkSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { spawnSync } from 'node:child_process';
-import { networkInterfaces, uptime } from 'node:os';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { networkInterfaces, tmpdir, uptime } from 'node:os';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -291,6 +291,79 @@ async function ping() {
   } catch (e) { /* offline: the monitor's grace period turns silence into an alert */ }
 }
 
+// ---------- network (the hidden Wi-Fi screen in the page) ----------
+// Windows only: uses netsh as SYSTEM. Elsewhere it reports no Wi-Fi, so the screen still opens.
+const WIN = process.platform === 'win32';
+const sh = (cmd, args) => { try { return execFileSync(cmd, args, { encoding: 'utf8', timeout: 20000, windowsHide: true }); } catch (e) { return String(e.stdout || ''); } };
+if (WIN) {
+  // Windows 11 24H2 hides Wi-Fi scans from netsh unless location services are on.
+  for (const k of ['', '\\NonPackaged'])
+    sh('reg', ['add', `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location${k}`, '/v', 'Value', '/t', 'REG_SZ', '/d', 'Allow', '/f']);
+}
+function wifiNetworks() {
+  if (!WIN) return [];
+  const out = sh('netsh', ['wlan', 'show', 'networks', 'mode=bssid']);
+  const nets = new Map();
+  let cur = null;
+  for (const line of out.split(/\r?\n/)) {
+    let m;
+    if ((m = /^SSID \d+\s*:\s*(.*)$/.exec(line))) { cur = { ssid: m[1].trim(), auth: '', signal: 0 }; if (cur.ssid) nets.set(cur.ssid + '#' + nets.size, cur); }
+    else if (cur && (m = /^\s*Authentication\s*:\s*(.*)$/.exec(line))) cur.auth = m[1].trim();
+    else if (cur && (m = /^\s*Signal\s*:\s*(\d+)%/.exec(line))) cur.signal = Math.max(cur.signal, +m[1]);
+  }
+  const best = new Map();
+  for (const n of nets.values()) if (n.ssid && (!best.has(n.ssid) || best.get(n.ssid).signal < n.signal)) best.set(n.ssid, n);
+  return [...best.values()].sort((a, b) => b.signal - a.signal)
+    .map(n => ({ ssid: n.ssid, signal: n.signal, secured: !/^open$/i.test(n.auth), auth: n.auth }));
+}
+function wifiConnected() {
+  if (!WIN) return null;
+  const out = sh('netsh', ['wlan', 'show', 'interfaces']);
+  if (!/^\s*State\s*:\s*connected/m.test(out)) return null;
+  const m = /^\s*SSID\s*:\s*(.*)$/m.exec(out);
+  return m ? m[1].trim() : null;
+}
+function wiredUp() {
+  return Object.entries(networkInterfaces()).some(([name, addrs]) => /ethernet|^en|^eth/i.test(name) && !/wi-?fi|wlan|vethernet|tailscale/i.test(name)
+    && addrs.some(a => a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')));
+}
+async function online() {
+  try { const r = await fetch(`${base}/release.json?t=${Date.now()}`, { method: 'HEAD', signal: AbortSignal.timeout(5000) }); return r.ok; }
+  catch { return false; }
+}
+const xml = v => String(v).replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]);
+async function wifiConnect(ssid, password, auth) {
+  if (!WIN) return { ok: false, error: 'Wi-Fi setup only works on the booth PC.' };
+  if (!ssid || ssid.length > 32) return { ok: false, error: 'Pick a network.' };
+  const open = /^open$/i.test(auth || '');
+  if (!open && (!password || password.length < 8 || password.length > 63)) return { ok: false, error: 'Wi-Fi passwords are 8 to 63 characters.' };
+  const kind = /WPA3/i.test(auth) ? 'WPA3SAE' : /WPA2/i.test(auth) ? 'WPA2PSK' : /WPA/i.test(auth) ? 'WPAPSK' : 'WPA2PSK';
+  const sec = open
+    ? '<authEncryption><authentication>open</authentication><encryption>none</encryption><useOneX>false</useOneX></authEncryption>'
+    : `<authEncryption><authentication>${kind}</authentication><encryption>AES</encryption><useOneX>false</useOneX></authEncryption>`
+      + `<sharedKey><keyType>passPhrase</keyType><protected>false</protected><keyMaterial>${xml(password)}</keyMaterial></sharedKey>`;
+  const profile = `<?xml version="1.0"?><WLANProfile xmlns="http://www.microsoft.com/networking/WLAN/profile/v1"><name>${xml(ssid)}</name>`
+    + `<SSIDConfig><SSID><name>${xml(ssid)}</name></SSID></SSIDConfig><connectionType>ESS</connectionType><connectionMode>auto</connectionMode>`
+    + `<MSM><security>${sec}</security></MSM></WLANProfile>`;
+  const file = join(tmpdir(), `kiosk-wifi-${Date.now()}.xml`);
+  try {
+    writeFileSync(file, profile);
+    const added = sh('netsh', ['wlan', 'add', 'profile', `filename=${file}`, 'user=all']);
+    if (!/added|is added|updated/i.test(added)) return { ok: false, error: 'Windows refused the network settings.' };
+  } finally { rmSync(file, { force: true }); }
+  sh('netsh', ['wlan', 'connect', `name=${ssid}`, `ssid=${ssid}`]);
+  log(`wifi: connecting to ${ssid}`);
+  for (let i = 0; i < 12; i++) {
+    await new Promise(r => setTimeout(r, 2500));
+    if (wifiConnected() === ssid && await online()) { log(`wifi: online through ${ssid}`); checkForUpdate('network up'); return { ok: true, ssid, online: true }; }
+  }
+  const joined = wifiConnected() === ssid;
+  log(`wifi: ${ssid} ${joined ? 'joined but no internet' : 'did not connect'}`);
+  return { ok: joined, ssid, online: false,
+    error: joined ? 'Connected, but this network has no internet (it may need a sign-in page). The screen will keep working offline.'
+                  : 'Couldn\'t connect. Check the password and try again.' };
+}
+
 // ---------- static server ----------
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
@@ -334,6 +407,9 @@ const server = createServer(async (req, res) => {
     const p = url.pathname;
     if (p.startsWith('/api/')) {
       if (p === '/api/status') return send(res, 200, status());
+      // bootPrompt: the PC started less than 10 minutes ago and the page hasn't offered Wi-Fi yet this boot.
+      const bootId = Math.round((Date.now() - uptime() * 1000) / 60000);
+      if (p === '/api/net') return send(res, 200, { bootPrompt: uptime() < 600 && state.promptedBoot !== bootId, online: await online(), wired: wiredUp(), wifi: wifiConnected(), networks: wifiNetworks(), version: state.current, healthcheck: !!cfg.healthcheckUrl });
       if (req.method !== 'POST') return send(res, 405, { error: 'POST only' });
       if (p === '/api/heartbeat') {
         let b = {};
@@ -343,6 +419,16 @@ const server = createServer(async (req, res) => {
         if (state.staged) maybeApply();
         const reload = page.reload; page.reload = false;
         return send(res, 200, { reload, version: state.current });
+      }
+      if (p === '/api/prompted') {
+        // within a minute either way, so a clock nudge doesn't bring the prompt back
+        if (Math.abs((state.promptedBoot || 0) - bootId) > 1) { state.promptedBoot = bootId; saveState(); }
+        return send(res, 200, { ok: true });
+      }
+      if (p === '/api/wifi') {
+        let b = {};
+        try { b = JSON.parse(await readBody(req)); } catch {}
+        return send(res, 200, await wifiConnect(String(b.ssid || ''), String(b.password || ''), String(b.auth || '')));
       }
       if (command(p.slice(5), url, res)) return;
       return send(res, 404, { error: 'unknown command' });
@@ -381,7 +467,6 @@ const server = createServer(async (req, res) => {
 // ---------- the Kiosk Remote (over Tailscale) ----------
 // Anyone who can reach this address can restart the kiosk, so it listens only on the Tailscale
 // address, answers only Tailscale addresses, and refuses requests that another website could forge.
-const onWindows = process.platform === 'win32';
 const sys32 = (...p) => join(process.env.SystemRoot || 'C:\\Windows', 'System32', ...p);
 const isTailscale = ip => { const m = /^(?:::ffff:)?100\.(\d+)\.\d+\.\d+$/.exec(ip || ''); return !!m && +m[1] >= 64 && +m[1] <= 127; };
 function tailscaleAddress() {
@@ -392,7 +477,7 @@ function tailscaleAddress() {
 }
 // Off Windows (testing) the restarts are only logged.
 function run(exe, args) {
-  if (!onWindows) { log(`(not Windows) would run: ${exe} ${args.join(' ')}`); return 0; }
+  if (!WIN) { log(`(not Windows) would run: ${exe} ${args.join(' ')}`); return 0; }
   const r = spawnSync(sys32(exe), args, { encoding: 'utf8', windowsHide: true, timeout: 20000 });
   if (r.status !== 0) log(`${exe} ${args.join(' ')}: exit ${r.status} ${(r.stderr || r.error?.message || '').trim()}`);
   return r.status;
@@ -461,7 +546,7 @@ function keepRemoteUp() {
   if (!firewallSet) {
     // Before listening, so Windows never shows its "allow access" pop-up on the touchscreen.
     const rule = 'name=TWC Kiosk Remote';
-    if (onWindows) spawnSync(sys32('netsh.exe'), ['advfirewall', 'firewall', 'delete', 'rule', rule], { windowsHide: true, timeout: 20000 });
+    if (WIN) spawnSync(sys32('netsh.exe'), ['advfirewall', 'firewall', 'delete', 'rule', rule], { windowsHide: true, timeout: 20000 });
     firewallSet = run('netsh.exe', ['advfirewall', 'firewall', 'add', 'rule', rule, 'dir=in', 'action=allow', 'protocol=TCP',
       `localport=${cfg.remotePort}`, 'remoteip=100.64.0.0/10']) === 0;
     if (!firewallSet) return;
