@@ -100,8 +100,8 @@ vec3 look(vec2 q,vec3 w){
   // sundogs, level with the sun, each with a white tail pointing away from it
   float ax=abs(d.x)-R*1.05,ds=exp(-(ax*ax*620.+d.y*d.y*330.)),tl=exp(-max(ax,0.)*7.)*step(0.,ax)*exp(-d.y*d.y*1500.),p=(.75+.25*sin(t*.4+d.x))*g;
   c=lit(c,mix(vec3(1.),vec3(1.,.80,.55),smoothstep(.02,-.05,ax)),ds*.9*p);c=lit(c,vec3(1.),tl*.55*p*smoothstep(0.,.04,ax));
-  // a touch lights the ice, with a small ring of its own
-  c=lit(c,vec3(1.,.985,.95),w.z*.55);vec3 tw=vec3(exp(-pow((w.z-.30)/.06,2.)),exp(-pow((w.z-.22)/.05,2.)),exp(-pow((w.z-.15)/.04,2.)));c=lit(c,mix(vec3(1.),tw,.25),max(tw.r,max(tw.g,tw.b))*.35);
+  // a touch lights the ice
+  c=lit(c,vec3(1.,.985,.95),smoothstep(0.,1.,w.z)*.70);
   return c;}`,
  /* Moving air: the hour's colors fold over each other like silk in a slow wind, with the sun raking across the folds. */
  air:head+`
