@@ -769,7 +769,6 @@ button.ph{cursor:pointer}
 .d7e .dl svg{position:absolute;inset:-25%;width:150%;height:150%;overflow:visible}
 .d7e .dl .f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .d7e .dl .n{margin:0}
-.d7e .arc{transition:stroke-dashoffset 1.1s var(--ez)}
 .d7e .e{animation:none}
 .d7e .new .e{animation:e7e .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms + 120ms)}
 @keyframes e7e{from{opacity:0;transform:translateY(28px)}}
@@ -1824,6 +1823,8 @@ const SC7E={
 const scene7e=()=>panes7e();
 /* Monthly users: two overlapping sheets on the right, global behind and US in front */
 const U7E={back:[1040,176,784,424,26,.20],front:[912,548,556,336,26,.26]};
+/* Usage: where the two dials' round sheets start */
+const U7DIAL=[700,1284];
 /* Proof points: three panels, one open at a time. Each holds two claims; P7E.i is the open one */
 const P7E={i:0,on:null,t:null},PAN7E=5500;
 const proof7e=()=>{const c=WHO7.results.stats;return c.length===6?[[c[0],c[1]],[c[3],c[4]],[c[2],c[5]]]:[0,1,2].map(i=>c.slice(i*2,i*2+2)).filter(a=>a.length)};
@@ -1833,7 +1834,7 @@ const FILL7E=true,F7E={t:null,held:false};
 const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on)};
 const pan7e=()=>{const n=proof7e().length,g=24,s=300,o=1728-(n-1)*(s+g);let x=96;return Array.from({length:n},(_,i)=>{const w=i===P7E.i?o:s,q=[x,w];x+=w+g;return q})};
 const panes7e=()=>{const k=S.screen;
- if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?[[1148,272,600,600,300,.26]]:s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.26:.14]):[]]}
+ if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?(WHO7.usage.stats.length>1?U7DIAL:U7DIAL.slice(1)).map(x=>[x,270,540,540,270,.26]):s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.26:.14]):[]]}
  if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.26]]]:S.wk==='off'?[SC7E.off,[[840,332,984,448,26,.26]]]:[SC7E.data,[[912,332,912,664,26,.26]]];
  if(k==='wired'){const m=S.mind7,n=Object.keys(MIND7).indexOf(m);
   return [SC7E.wired,[[496+272*n,424,512,480,26,.26]]]}
@@ -1842,8 +1843,13 @@ const panes7e=()=>{const k=S.screen;
  return [SC7E.success,[]]};
 const N7e=(v,u,sz,st='')=>`<span class="n" style="font-size:${sz}px;${st}">${v}${u?`<u>${u}</u>`:''}</span>`;
 /* Machined dial: a flat disc with a raised lip, set in a recessed channel. Blue fills the channel to the score and a small marker sits at the value.
-   ticks: how many scale marks to cut around it (0 for none) */
-const dial7e=(x,y,d,p,html,id,ticks=0)=>{const r=106,c=2*Math.PI*r;return `<div class="dl" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px"><svg viewBox="-150 -150 300 300" aria-hidden="true"><defs>
+   ticks: how many scale marks to cut around it (0 for none)
+   n: for a count instead of a share (3 visits a day), the ring is n separate arcs, each with its own marker */
+const dial7e=(x,y,d,p,html,id,ticks=0,n=0)=>{const r=106,c=2*Math.PI*r,gap=22,seg=360/(n||1)-gap;
+ const ring=n?Array.from({length:n},(_,i)=>{const l=c*seg/360,a=i*360/n+gap/2,t=`data-d="${i*420}" stroke-dasharray="${l} ${2*c}" stroke-dashoffset="0" transform="rotate(${a-90})"`;return `<circle class="arc" r="${r}" stroke-width="9" filter="url(#b${id})" opacity=".16" ${t}/><circle class="arc" r="${r}" stroke-width="7.5" ${t}/>`}).join('')
+  :`<g transform="rotate(-90)"><circle class="arc" r="${r}" stroke-width="9" stroke-dasharray="${c} ${2*c}" stroke-dashoffset="${c*(1-p)}" filter="url(#b${id})" opacity=".16"/><circle class="arc" r="${r}" stroke-width="7.5" stroke-dasharray="${c} ${2*c}" stroke-dashoffset="${c*(1-p)}"/></g>`;
+ const thm=(f,t,d)=>`<g class="thm" data-f="${f}" data-p="${t}" data-d="${d}" style="transform:rotate(${t*360}deg)"><circle cy="${-r}" r="6.4" fill="#fff" stroke="#0F62FE" stroke-width="1.3"/></g>`;
+ return `<div class="dl" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px"><svg viewBox="-150 -150 300 300" aria-hidden="true"><defs>
  <linearGradient id="a${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#33B1FF"/><stop offset="1" stop-color="#0F62FE"/></linearGradient>
  <linearGradient id="f${id}" x1=".4" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#FBFDFF"/><stop offset="1" stop-color="#E8F0F9"/></linearGradient>
  <linearGradient id="l${id}" x1=".12" y1=".05" x2=".85" y2=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E3ECF6"/></linearGradient>
@@ -1851,9 +1857,9 @@ const dial7e=(x,y,d,p,html,id,ticks=0)=>{const r=106,c=2*Math.PI*r;return `<div 
  <filter id="b${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs>
  ${ticks?`<g stroke="#002D9C" stroke-width=".8" stroke-linecap="round">${Array.from({length:ticks},(_,i)=>`<line y1="-118" y2="-123" opacity="${i/ticks<=p?.75:.3}" transform="rotate(${i*360/ticks})"/>`).join('')}</g>`:''}
  <circle r="${r}" fill="none" stroke="url(#g${id})" stroke-width="10"/><circle r="111.2" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/>
- <g transform="rotate(-90)" fill="none" stroke="url(#a${id})" stroke-dasharray="${c}"><circle class="arc" r="${r}" stroke-width="9" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" filter="url(#b${id})" opacity=".16"/><circle class="arc" r="${r}" stroke-width="7.5" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}"/></g>
+ <g fill="none" stroke="url(#a${id})">${ring}</g>
  <circle r="100" cx="2" cy="3" fill="rgba(0,30,95,.13)"/><circle r="100" fill="url(#l${id})"/><circle r="95.5" fill="url(#f${id})"/><circle r="95.5" fill="none" stroke="url(#g${id})" stroke-width=".7"/>
- <g class="thm" data-p="${p}" style="transform:rotate(${p*360}deg)"><circle cy="${-r}" r="6.4" fill="#fff" stroke="#0F62FE" stroke-width="1.3"/></g></svg><div class="f">${html}</div></div>`};
+ ${n?Array.from({length:n},(_,i)=>thm((i*360/n+gap/2)/360,(i*360/n+gap/2+seg)/360,i*420)).join(''):thm(0,p,0)}</svg><div class="f">${html}</div></div>`};
 /* A groove with a raised knob that slides to the choice. items: [value, label, small] */
 const pickV=(act,items,on,x,y,w,h,i=2)=>{const n=items.findIndex(a=>a[0]===on),k=28;return `<div class="a e sel7e v" data-knob="${act}" style="left:${x}px;top:${y}px;width:${w}px;height:${h*items.length}px;--i:${i}"><i class="groove" style="left:${k/2-1}px;top:${h/2}px;width:2px;height:${h*(items.length-1)}px"></i><i class="knob" style="left:0;top:${h*n+h/2-k/2}px;width:${k}px;height:${k}px"></i>${items.map(([v,l,s],j)=>`<button data-act="${act}" data-v="${v}" aria-pressed="${v===on}" style="top:${j*h}px;height:${h}px">${l}${s?`<small>${s}</small>`:''}</button>`).join('')}</div>`};
 const pickH=(act,items,on,x,y,w,i=1)=>{const n=items.findIndex(a=>a[0]===on),c=w/items.length,k=28;return `<div class="a e sel7e h" data-knob="${act}" style="left:${x}px;top:${y}px;width:${w}px;height:104px;--i:${i}"><i class="groove" style="left:${c/2}px;top:79px;width:${c*(items.length-1)}px;height:2px"></i><i class="knob" style="left:${c*n+c/2-k/2}px;top:${80-k/2}px;width:${k}px;height:${k}px"></i>${items.map(([v,l],j)=>`<button data-act="${act}" data-v="${v}" aria-pressed="${v===on}" style="left:${j*c}px;width:${c}px">${l}</button>`).join('')}</div>`};
@@ -1862,27 +1868,29 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
  durs:{results:PAN7E*3},
  onLoop(){const b=[...document.querySelectorAll('.prog7 button')];b.forEach((x,j)=>x.setAttribute('aria-pressed',j===W7.i));
   const k=WA7[W7.i].k,root=document.querySelector('#wa7'),n=proof7e().length;clearTimeout(P7E.t);
-  if(P7E.on!==k||P7E.root!==root){P7E.on=k;P7E.root=root;if(k==='results')P7E.i=0;if(k==='users')this.count(root);F7E.held=false}
+  if(P7E.on!==k||P7E.root!==root){P7E.on=k;P7E.root=root;if(k==='results')P7E.i=0;if(k==='users')this.count(root);if(k==='usage')this.sweep(root,350);F7E.held=false}
   clearTimeout(F7E.t);if(k!=='reel'||W7.paused)fill7e(false);else if(FILL7E&&!F7E.held&&!RM)F7E.t=setTimeout(()=>{if(root.isConnected)fill7e(true)},1600);
   const show=()=>{const q=pan7e();document.querySelectorAll('.pan7').forEach((e,i)=>{e.style.left=q[i][0]+'px';e.style.width=q[i][1]+'px';e.setAttribute('aria-pressed',i===P7E.i)});SKY7E.set(...scene7e())};show();
   const next=()=>{P7E.t=setTimeout(()=>{if(!root.isConnected||P7E.i>=n-1)return;P7E.i++;show();next()},PAN7E)};
   if(k==='results'&&!W7.paused&&!RM)next()},
  /* the monthly numbers run up as the screen arrives */
  count(root){if(RM)return;root.querySelectorAll('[data-cu]').forEach(e=>{const to=+e.dataset.cu,t0=performance.now()+250;if(!to)return;const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1500));e.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1&&e.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)})},
+ /* every dial fills clockwise from empty, each time its screen or its value arrives (Ben, Dec 22) */
+ sweep(host,wait){if(RM)return;const o=a=>({duration:1300,delay:wait+(+a.dataset.d||0),fill:'backwards',easing:'cubic-bezier(.4,.14,.2,1)'});
+  host.querySelectorAll('.arc').forEach(a=>a.animate([{strokeDashoffset:parseFloat(a.getAttribute('stroke-dasharray'))+1},{strokeDashoffset:+a.getAttribute('stroke-dashoffset')}],o(a)));
+  host.querySelectorAll('.thm').forEach(a=>a.animate([{transform:`rotate(${a.dataset.f*360}deg)`},{transform:`rotate(${a.dataset.p*360}deg)`}],o(a)))},
  mount(isNew,scr){
   const cur=TABS7[scr[2]-1][0];let host=stage.querySelector('#h7e');
   if(!host){stage.innerHTML=`<div class="scr" id="h7e"></div><header class="hdr7e"><button class="home" data-act="home" aria-label="The Weather Company, start over"><img src="${AS}brand-2ink.svg" alt="The Weather Company"></button><nav class="nav7e" aria-label="Sections">${TABS7.map(([id,l])=>`<button data-go="${id}">${l.replace(/<br>/g,' ')}</button>`).join('')}<i class="lit"></i></nav></header>`;host=stage.querySelector('#h7e');host.before(SKY7E.mount())}
   const ov=stage.querySelector('#idleov');if(ov)ov.remove();
   const was={},txt={},fl={};host.querySelectorAll('[data-fl]').forEach(e=>fl[e.dataset.fl]=[e.offsetLeft,e.offsetWidth]);host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob');was[e.dataset.knob]=[k.offsetLeft,k.offsetTop]});host.querySelectorAll('[data-k]').forEach(e=>txt[e.dataset.k]=e.innerHTML);
-  const arcs=[...host.querySelectorAll('.arc')].map(a=>a.getAttribute('stroke-dashoffset')),thm=[...host.querySelectorAll('.thm')].map(a=>+a.dataset.p);
   const lit=stage.querySelector('.lit');stage.querySelectorAll('.nav7e button').forEach(b=>{if(b.dataset.go===cur){b.setAttribute('aria-current','page');const l=b.offsetLeft,w=b.offsetWidth,o=parseFloat(lit.style.left),ow=parseFloat(lit.style.width);lit.style.left=l+'px';lit.style.width=w+'px';if(o>=0&&o!==l&&!RM)lit.animate([{left:o+'px',width:ow+'px'},{left:l+'px',width:w+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.3,1)'})}else b.removeAttribute('aria-current')});
   host.className='scr'+(isNew?' new':'');host.innerHTML=this.r[S.screen]();
   if(S.screen!=='attract')SKY7E.set(...scene7e());if(RM)return;
   host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob'),f=was[e.dataset.knob];if(f&&(f[0]!==k.offsetLeft||f[1]!==k.offsetTop))k.animate([{left:f[0]+'px',top:f[1]+'px'},{left:k.offsetLeft+'px',top:k.offsetTop+'px'}],{duration:480,easing:'cubic-bezier(.3,.9,.3,1)'})});
   /* photos that widen or slide glide with the glass (same curve and time as the sheets) */
   if(!isNew){host.querySelectorAll('[data-fl]').forEach(e=>{const f=fl[e.dataset.fl];if(f&&(f[0]!==e.offsetLeft||f[1]!==e.offsetWidth))e.animate([{left:f[0]+'px',width:f[1]+'px'},{left:e.offsetLeft+'px',width:e.offsetWidth+'px'}],{duration:900,easing:'cubic-bezier(.65,0,.35,1)'})});}
-  host.querySelectorAll('.arc').forEach((a,i)=>{const t=a.getAttribute('stroke-dashoffset'),f=isNew||!arcs[i]?a.getAttribute('stroke-dasharray'):arcs[i];if(f!==t)a.animate([{strokeDashoffset:f},{strokeDashoffset:t}],{duration:1300,delay:isNew?350:0,fill:'backwards',easing:'cubic-bezier(.4,.14,.2,1)'})});
-  host.querySelectorAll('.thm').forEach((a,i)=>{const t=+a.dataset.p,f=isNew||thm[i]==null?0:thm[i];if(f!==t)a.animate([{transform:`rotate(${f*360}deg)`},{transform:`rotate(${t*360}deg)`}],{duration:1300,delay:isNew?350:0,fill:'backwards',easing:'cubic-bezier(.4,.14,.2,1)'})});
+  this.sweep(host,isNew?350:0);
   if(!isNew)host.querySelectorAll('[data-k]').forEach(e=>{if(txt[e.dataset.k]!==e.innerHTML)e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:620,delay:+(e.dataset.d||0),fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'})});
  },
  r:{...D7D.r,
@@ -1890,7 +1898,10 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
    if(s.k==='users'){const [us,gl]=U.stats.length>1?U.stats:[null,U.stats[0]],cu=v=>/^\d+$/.test(v)?`<span data-cu="${v}">${v}</span>`:v;
     const st=([v,u,l,so],z)=>`${N7e(cu(v),u,z)}<p class="lb" style="font-size:30px;line-height:38px;color:var(--navy);margin-top:${z>200?30:24}px">${l}</p><span class="so" style="margin-top:4px">${so||''}</span>`;
     return `<div class="sc">${In(96,500,790,.1,`<div class="big7">${hd7d(U.hd[0],U.hd[1],1)}</div>`)}${gl?In(1100,226,680,.3,st(gl,232)):''}${us?In(968,596,470,.5,st(us,160)):''}</div>`}
-   if(s.k==='usage'){const a=G.stats[0]||['43','%'],b=G.stats[1];return `<div class="sc">${In(96,470,980,.1,hd7d(G.hd[0],G.hd[1],1))}${In(96,690,520,.3,`<p class="t" style="font-size:29px;line-height:40px;color:var(--navy)">Our active app audience engages with us directly on ${a[0]}${a[1]} of days each month.</p><span class="so" style="margin-top:6px">${a[3]||''}</span>`)}${b?In(700,672,340,.42,`${N7e(b[0],b[1],150)}<p class="t" style="color:var(--navy);margin-top:16px">${b[2]}</p><span class="so" style="margin-top:4px">${b[3]||''}</span>`):''}<div class="a in" style="left:0;top:0;animation-delay:.15s">${dial7e(1218,342,460,Math.min(1,(parseFloat(a[0])||0)/100),`${N7e(a[0],a[1],196)}<span class="lb" style="margin-top:20px;color:var(--navy);font-size:27px">of days each month</span>`,'u7',30)}</div></div>`}
+   /* two equal dials: a share of the month, and a count of visits in the day (24 marks, one arc a visit) */
+   if(s.k==='usage'){const a=G.stats[0]||['43','%'],b=G.stats[1],[x1,x2]=U7DIAL,k=b?Math.max(1,Math.min(12,Math.round(parseFloat(b[0])||1))):0,
+     face=(v,u,l)=>`${N7e(v,u,184)}<span class="lb" style="margin-top:16px;max-width:330px;color:var(--navy);font-size:26px;line-height:34px;text-wrap:balance">${l}</span>`,src=(x,t)=>t?`<span class="so a" style="left:${x}px;top:828px;width:540px;text-align:center">${t}</span>`:'';
+    return `<div class="sc">${In(96,410,600,.1,hd7d(G.hd[0],G.hd[1],1))}${In(96,622,500,.3,`<p class="t" style="font-size:29px;line-height:40px;color:var(--navy)">Our active app audience engages with us directly on ${a[0]}${a[1]} of days each month.</p>`)}<div class="a in" style="left:0;top:0;animation-delay:.15s">${b?dial7e(x1+63,333,414,Math.min(1,(parseFloat(a[0])||0)/100),face(a[0],a[1],'of days each month'),'u7',30)+src(x1,a[3])+dial7e(x2+63,333,414,1,face(b[0],b[1],b[2]),'v7',24,k)+src(x2,b[3]):dial7e(x2+63,333,414,Math.min(1,(parseFloat(a[0])||0)/100),face(a[0],a[1],'of days each month'),'u7',30)+src(x2,a[3])}</div></div>`}
    if(s.k==='results'){const q=pan7e();return `<div class="sc">${In(96,216,1700,.1,hd7d(C.hd[0],C.hd[1]))}${proof7e().map((g,i)=>`<button class="a pan7" data-act="pan7" data-v="${i}" aria-pressed="${i===P7E.i}" aria-label="${g.map(c=>c[0]+(c[1]||'')+' '+c[2].replace(/<[^>]+>/g,' ')).join('. ')}" style="left:${q[i][0]}px;width:${q[i][1]}px"><span class="pk">${N7e(g[0][0],g[0][1],104)}</span><span class="op">${g.map(([v,u,l,so])=>`<span class="cl">${N7e(v,u,200)}<span class="lb">${l}</span><span class="so">${so||''}</span></span>`).join('')}</span></button>`).join('')}</div>`}
    return `<div class="sc"><div class="a film in"${FILL7E?' data-act="fill7"':''} style="animation-delay:.2s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`}).join('')}</div>
    ${FILL7E?'<button class="a rnd shr7" data-act="fill7" aria-label="Make the film smaller and show the menu"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#002D9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8H4M18 26v-8h8M12 12 4 4M18 18l8 8"/></svg></button>':''}<button class="a rnd pz" id="pause7" data-act="pause7" aria-label="Pause">${IC7D.pause}</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`},
