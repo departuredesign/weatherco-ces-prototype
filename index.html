@@ -807,9 +807,6 @@ button.ph{cursor:pointer}
 .d7e .ph7{gap:20px 24px}.d7e .ph7 img{height:174px;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 16px 28px -16px rgba(0,17,65,.34)}.d7e .ph7 p{padding-left:2px;margin-top:8px}.d7e .ph7 b{font-size:30px}.d7e .ph7 small{font-size:23px;color:#1F2D4A}
 .d7e [data-act=mind7][aria-pressed=true] b{font-weight:600;color:var(--royal)}
 .d7e .cre{box-shadow:0 0 0 1px rgba(255,255,255,.7),8px 12px 24px -10px rgba(0,17,65,.22)}
-.d7e .stp7{list-style:none;margin:0;padding:0}.d7e .stp7 li{display:flex;gap:16px;align-items:center;font:400 23px/36px var(--font-sans);color:var(--mute)}
-.d7e .stp7 li::before{content:"";width:6px;height:6px;border-radius:50%;background:#0F62FE;flex:none}
-.d7e .new .stp7 li,.d7e .chg .stp7 li{animation:e7e .7s cubic-bezier(.2,.8,.2,1) both}
 .d7e .pl7{position:absolute}
 .d7e .pl7 .ph{position:absolute;left:0;right:0;top:0;height:284px;border-radius:18px;background-size:cover;box-shadow:0 0 0 1px rgba(255,255,255,.7),8px 12px 24px -10px rgba(0,17,65,.22)}
 .d7e .chg [data-k]{animation:e7e .6s cubic-bezier(.2,.8,.2,1) both}
@@ -826,6 +823,7 @@ button.ph{cursor:pointer}
 .d7e .idx7 .groove{left:calc(50%/var(--n));right:calc(50%/var(--n));top:79px;height:2px}
 .d7e .idx7 .knob{left:calc(100%*(var(--on) + .5)/var(--n) - 14px);top:66px;width:28px;height:28px;transition:left .6s cubic-bezier(.3,.9,.3,1)}
 /* the film grows from its card to the whole screen (1280x720 to 1920x1080) and the controls step back */
+.d7e .wx7 .cl7{font-size:25px}.d7e .wx7 .un7{font-size:25px}
 .d7e .film{transition:scale 1.2s cubic-bezier(.65,0,.2,1),translate 1.2s cubic-bezier(.65,0,.2,1),border-radius 1.2s}
 .d7e .full7 .film{scale:1.5;translate:0 -24px;border-radius:0}
 .d7e .hdr7e,.d7e .prog7,.d7e .pz{transition:opacity .6s}
@@ -1409,8 +1407,8 @@ const UC7={
 /* the three lines under a brief, its bottom row and one dial's number, shared by every version */
 const steps7=u=>{const c=u.cond.map(x=>x[2].toLowerCase());return [`Mapping ${u.seg.replace(/^([A-Z])(?=[a-z])/,c=>c.toLowerCase())} across 40K+ US ZIPs`,c.length?`Reading ${c.length>1?c.slice(0,-1).join(', ')+' and '+c[c.length-1]:c[0]}, 15 days out`:'Reading the forecast, 15 days out','Finding the top DMAs and when to switch on']};
 const facts7=u=>[['Your audience',u.seg],['Switch on',u.on],['Top DMAs',u.mk.map(m=>m[0]).join(', ')],['Creative',ML7[u.mind]+' mindset']];
-const cond7=(u,x,y,d,step,sz)=>u.cond.slice(0,3).map(([v,un,l,f],i)=>{const n=/^-?\d+(\.\d+)?$/.test(v)?num(+v,(v.split('.')[1]||'').length,'c7'+i):v,sfx=/^[°%]/.test(un);
- return dial7e(x+i*step,y,d,Math.max(0,Math.min(100,f))/100,`<span class="n" style="font-size:${sz}px">${n}${sfx?`<u>${un}</u>`:''}</span>${sfx||!un?'':`<span class="un7">${un}</span>`}`,'c'+i)+`<span class="cl7" style="left:${x+i*step+d/2-step/2}px;top:${y+d*1.11}px;width:${step}px">${l}</span>`}).join('');
+const cond7=(u,x,y,d,step,sz,ex=.11)=>u.cond.slice(0,3).map(([v,un,l,f],i)=>{const n=/^-?\d+(\.\d+)?$/.test(v)?num(+v,(v.split('.')[1]||'').length,'c7'+i):v,sfx=/^[°%]/.test(un);
+ return dial7e(x+i*step,y,d,Math.max(0,Math.min(100,f))/100,`<span class="n" style="font-size:${sz}px">${n}${sfx?`<u>${un}</u>`:''}</span>${sfx||!un?'':`<span class="un7">${un}</span>`}`,'c'+i).replaceAll('class="arc"',`class="arc" data-d="${i*90}"`).replaceAll('data-d="0"',`data-d="${i*90}"`)+`<span class="cl7" style="left:${x+i*step+d/2-step/2}px;top:${y+d*(1+ex)}px;width:${step}px">${l}</span>`}).join('');
 const ML7={creating:'Creating',relishing:'Relishing',enduring:'Enduring',cocooning:'Cocooning'};
 const CIND7={coffee:'Coffee',mccormick:'Food',elf:'Beauty',ecoflow:'Energy',chloraseptic:'Health'};
 const CSTAT7={ecoflow:['8.1','x','average ROI, hurricane season 2023'],mccormick:['+15.7','%','unaided awareness, 4.8x the CPG benchmark'],elf:['17.3','%','more purchase intent on sunny-day creative'],chloraseptic:['+51','%','conversion rate'],coffee:['$1.67','M','in incremental sales']};
@@ -1867,7 +1865,7 @@ const panes7e=()=>{const k=S.screen;
  if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.26]]]:S.wk==='off'?[SC7E.off,[]]:[SC7E.data,[[912,332,912,664,26,.26]]];
  if(k==='wired'){const m=S.mind7,n=Object.keys(MIND7).indexOf(m);
   return [SC7E.wired,[[496+272*n,424,512,480,26,.26]]]}
- if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[[784,196,1040,808,26,.26]]];
+ if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[[96,508,1728,500,26,.26]]];
  if(k==='success')return [SC7E.success,[[96,452,1728,556,26,.26]]];
  return [SC7E.success,[]]};
 const N7e=(v,u,sz,st='')=>`<span class="n" style="font-size:${sz}px;${st}">${v}${u?`<u>${u}</u>`:''}</span>`;
@@ -1956,16 +1954,15 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
     T.stats.slice(0,2).map(([v,u,l,so],i)=>B7D([1120,1484][i],176,340,0,`${N7e(v,u,96).replace('<u>','<u style="color:#0043CE">')}<p class="lb" style="color:var(--navy);font-size:24px;line-height:31px;margin-top:14px">${l}</p><span class="so">${so||''}</span>`,'',1+i)).join('');
    return top+ks.map((k,j)=>`<button class="a e col7" data-act="mind7" data-v="${k}" aria-pressed="${k===m}" data-fl="${k}" style="left:${96+272*j+(j>n?664:0)}px;width:${j===n?440:248}px;--i:${3+j}"><i style="${pic(k)};background-position:${{creating:'47% 30%',relishing:'50% 50%',enduring:'34% 62%',cocooning:'23% 60%'}[k]||'center'}"></i><b>${ML7[k]}</b><span>${lab(k)}</span></button>`).join('')+
     `<div class="a e" style="left:${576+272*n}px;top:472px;width:400px;--i:5" data-k="m1" data-d="640">${line}<div style="margin-top:26px">${res(112)}${adv}</div></div>`},
-  audience:()=>{const u=UC7[S.uc],T=T7.act,g=nb7d,E=Object.entries(UC7);
-   return B7D(96,196,660,0,hd7d(T.hd[0],T.hd[1],1).replace('class="hd br"','class="hd br" style="font-size:62px;line-height:70px"'))+B7D(96,360,600,0,`<p class="t" style="font-size:27px;line-height:38px">${T.intro}</p>`,'',1)+
-   pickV('uc7',E.map(([k,c])=>[k,c.l,c.k===c.l?'':c.k]),S.uc,96,512,600,96)+B7D(96,512+96*E.length+24,620,0,`<p class="lb2">${T.foot}</p>`,'',3)+
-   `<div class="a e" style="left:784px;top:196px;width:1040px;height:808px;--i:2">
-    <p class="a lb2" style="left:56px;top:40px"><b style="font-weight:600;color:var(--royal)">Weather Agent</b> &nbsp; Sample brief</p>
-    <p class="a" data-k="ask" style="left:56px;top:82px;width:940px;font:300 33px/44px var(--font-sans);letter-spacing:-.02em;color:var(--navy);text-wrap:balance">${u.ask}</p>
-    <ul class="stp7 a" data-k="st" data-d="120" style="left:56px;top:208px;width:930px">${steps7(u).map((t,i)=>`<li style="animation-delay:${.3+i*.25}s">${t}</li>`).join('')}</ul>
-    ${cond7(u,66,372,176,210,62)}
-    <div class="a" style="left:56px;top:694px;width:940px;display:flex;gap:22px" data-k="fx" data-d="160">${facts7(u).map(([a,b])=>`<div><p class="lb2" style="color:var(--royal)">${a}</p><p style="font:400 22px/32px var(--font-sans);color:var(--navy);white-space:nowrap;margin-top:2px">${g(b)}</p></div>`).join('')}</div>
-    <div class="a" style="left:700px;top:330px;width:284px" data-k="cr" data-d="80">${u.ad?`<img class="cre" src="assets/ads/${u.ad}" alt="${u.brand} ad" style="display:block;width:284px;height:auto;max-height:310px;object-fit:cover;border-radius:18px">`:`<div class="cre" style="height:310px;position:relative;border-radius:18px;background-position:50% 74%;background-image:linear-gradient(180deg,rgba(0,17,65,0) 45%,rgba(0,17,65,.72)),url('${AS}${u.img}')"><p style="position:absolute;left:28px;right:20px;bottom:24px;color:#fff;font:300 32px/38px var(--font-sans);letter-spacing:-.015em;text-wrap:balance">${u.line}</p></div>`}<p class="lb2" style="margin-top:16px;font-size:20.5px;white-space:nowrap">Runs on ${u.ch}</p></div></div>`},
+  /* the ad the weather switches on is the picture, standing up out of the sheet; the prompt and its three conditions sit beside it (Ben, Dec 22) */
+  audience:()=>{const u=UC7[S.uc],T=T7.act;
+   return B7D(96,176,680,0,hd7d(T.hd[0],T.hd[1],1).replace('class="hd br"','class="hd br" style="font-size:62px;line-height:70px"'))+B7D(96,336,620,0,`<p class="t" style="font-size:27px;line-height:38px">${T.intro}</p>`,'',1)+
+   pickH('uc7',Object.entries(UC7).map(([k,c])=>[k,c.l]),S.uc,864,188,960)+
+   `<div class="a e wx7" style="left:0;top:0;--i:2"><p class="a lb2" style="left:144px;top:544px;width:680px;font-size:24px;line-height:32px"><b style="font-weight:600;color:var(--royal)">Weather Agent</b> &nbsp;Sample brief</p>
+    <p class="a" data-k="ask" data-d="100" style="left:144px;top:584px;width:680px;font:300 30px/38px var(--font-sans);letter-spacing:-.02em;color:var(--navy);text-wrap:pretty">${u.ask}</p>
+    ${cond7(u,161,764,156,232,52)}
+    <div class="a" style="left:864px;top:316px;width:912px;height:513px" data-k="cr" data-d="500">${u.ad?`<img class="cre" src="assets/ads/${u.ad}" alt="${u.brand} ad" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:18px">`:`<div class="cre" style="height:100%;border-radius:18px;background-size:cover;background-position:50% ${S.uc==='auto'?72:45}%;background-image:linear-gradient(180deg,rgba(0,17,65,.6),rgba(0,17,65,0) 45%),url('${AS}${u.img}')"><p style="position:absolute;left:44px;top:32px;white-space:nowrap;color:#fff;font:300 48px/56px var(--font-sans);letter-spacing:-.02em">${u.line}</p></div>`}</div>
+    <div class="a" style="left:864px;top:864px" data-k="dma" data-d="700"><p class="lb" style="color:var(--royal)">Top DMAs</p><p style="font:400 34px/42px var(--font-sans);letter-spacing:-.01em;color:var(--navy);white-space:nowrap;margin-top:4px">${u.mk.map(m=>m[0]).join(', ')}</p></div></div>`},
   /* one sheet for all four; the photos stand up out of its top edge */
   success:()=>{const n=CASE_ROT7.length,g=n>4?32:40,w=(1728-48*2-g*(n-1))/n;return B7D(96,200,1500,0,hd7d(T7.succ.hd[0],T7.succ.hd[1]))+
    CASE_ROT7.map((k,i)=>{const [v,u,l]=CSTAT7[k];return `<button class="a e pl7" style="left:${144+i*(w+g)}px;top:332px;width:${w}px;height:656px;--i:${i+1}" data-act="story7" data-v="${k}" aria-label="${CASES[k].brand}. Read the story"><span class="ph" style="background-image:url('${AS}${CASEIMG[k][0]}');background-position:${/elf/.test(k)?'62% 40%':'center'}"></span><span class="a" style="left:0;top:308px;height:56px;display:flex;align-items:center">${logo7d(k,44,150)}</span><span class="a" style="left:0;top:384px;white-space:nowrap">${N7e(v,u,n>4?84:92)}</span><span class="a lb" style="left:0;right:0;top:488px;color:var(--navy);font-size:24px;line-height:31px">${l}</span><span class="a" style="left:0;bottom:22px;font:600 24px/32px var(--font-sans);color:var(--royal)">Read the story</span></button>`}).join('')},
@@ -2077,6 +2074,9 @@ function act(a,v){
   case 'reset6':Object.assign(S,DEF,{dir:'d6'});Object.assign(T6,{prox:false,sky:false,prod:false,caseSeen:false});return go('attract');
  }
 }
+/* A tapped button keeps focus, so the next key press (or a shortcut such as a screenshot) drew the browser's square outline on it.
+   Let go of it after a tap; people who move with the Tab key (detail 0) keep theirs. */
+stage.addEventListener('click',e=>{if(e.detail&&document.activeElement&&stage.contains(document.activeElement))document.activeElement.blur()});
 stage.addEventListener('click',e=>{
  const t=e.target.closest('[data-act],[data-go],[data-sec]');if(!t||!stage.contains(t))return;
  if(t.dataset.act)return act(t.dataset.act,t.dataset.v);
