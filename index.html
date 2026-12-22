@@ -747,10 +747,12 @@ button.ph{cursor:pointer}
 .d7e .hdr7e .home{position:absolute;left:96px;top:24px;height:88px;display:flex;align-items:center}.d7e .hdr7e .home img{height:80px;display:block}
 .d7e .nav7e{position:absolute;left:560px;top:28px;height:80px;display:grid;grid-template-columns:194px 292px 268px 262px 240px}
 .d7e .nav7e button{position:relative;z-index:1;height:80px;padding:0;text-align:center;white-space:nowrap;font-size:27px;font-weight:400;color:var(--navy);transition:color .3s}
-.d7e .nav7e button[aria-current]{font-weight:600;color:var(--royal)}
+.d7e .nav7e button[aria-current]{font-weight:600}
 /* the light under the section you are in: it lives on the bottom edge of the glass */
 /* the active tab is pressed softly into the bar: shade gathers along its top, light along its bottom, with no hard lip */
-.d7e .lit{position:absolute;top:4px;height:72px;border-radius:36px;background:linear-gradient(180deg,rgba(60,112,190,.17),rgba(255,255,255,.42));box-shadow:inset 0 5px 14px -3px rgba(0,45,120,.26),inset 0 -5px 12px -4px rgba(255,255,255,.7),0 1px 2px rgba(255,255,255,.5);pointer-events:none}
+.d7e .nav7e::before{content:"";position:absolute;left:-8px;top:-4px;width:1272px;height:88px;border-radius:44px;background:rgba(0,45,120,.085)}
+.d7e .lit{position:absolute;top:2px;height:76px;pointer-events:none}
+.d7e .lit::before{content:"";position:absolute;inset:0 4px;border-radius:38px;background:rgba(255,255,255,.26);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1.5px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.45),0 4px 12px rgba(0,30,90,.10)}
 
 
 /* raised knob: white face, light escaping underneath */
@@ -795,11 +797,16 @@ button.ph{cursor:pointer}
 .d7e .filmkey .st{width:300px;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.7),8px 12px 24px -10px rgba(0,17,65,.22)}
 .d7e .filmkey .play{width:88px;height:88px;background:linear-gradient(180deg,#fff 0%,#fbfdff 45%,#e6eff9 100%);box-shadow:inset 0 1.5px 0 0 #fff,inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -2px 3px -1px rgba(60,110,180,.22),0 0 0 .75px rgba(0,45,120,.14),0 8px 16px -6px rgba(0,30,90,.20)}.d7e .filmkey .play path{fill:#002D9C}
 /* lenses: round photo windows set in the glass */
-.d7e .md7{border-radius:22px;background-size:cover;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 10px 20px -10px rgba(0,17,65,.26);transition:box-shadow .45s var(--ez),transform .45s var(--ez)}
-.d7e .md7 span{position:absolute;left:10px;right:10px;bottom:10px;height:58px;border-radius:14px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:rgba(247,250,254,.88);font-size:22px;color:var(--mute);transition:background .45s}
-.d7e .md7 b{font-weight:400;font-size:28px;color:var(--navy)}
-.d7e .md7[aria-pressed=true]{transform:translateY(-3px);box-shadow:0 0 0 3px #fff,0 0 0 5.5px #0F62FE,0 16px 24px -10px rgba(0,17,65,.32)}
-.d7e .md7[aria-pressed=true] span{background:#fff}.d7e .md7[aria-pressed=true] b{font-weight:600;color:var(--royal)}
+.d7e .win7{border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 18px 34px -18px rgba(0,17,65,.34)}
+.d7e .win7 i{position:absolute;inset:0;background-size:cover;background-position:center}
+.d7e .row7{width:600px;height:102px;text-align:left}.d7e .row7 i{position:absolute;left:0;top:10px;width:136px;height:82px;border-radius:14px;background-size:cover;transition:box-shadow .4s}
+.d7e .row7 b{position:absolute;left:168px;top:31px;font:400 30px/40px var(--font-sans);color:var(--navy)}.d7e .row7 span{position:absolute;left:384px;top:33px;font-size:23px;line-height:38px;color:#1F2D4A}
+.d7e .row7[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 5px #0F62FE}
+.d7e .col7{top:424px;height:584px;text-align:left}.d7e .col7 i{position:absolute;left:0;right:0;top:0;height:480px;border-radius:22px;background-size:cover;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 16px 28px -16px rgba(0,17,65,.34)}
+.d7e .col7 b{position:absolute;left:2px;top:496px;font:400 30px/38px var(--font-sans);color:var(--navy);white-space:nowrap}.d7e .col7 span{position:absolute;left:2px;top:534px;font-size:23px;line-height:30px;color:#1F2D4A;white-space:nowrap}
+.d7e .seg7{width:1712px;height:120px}.d7e .seg7 em{position:absolute;top:0;height:120px;border-radius:20px;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+.d7e .seg7 button{position:absolute;top:0;width:428px;height:120px;text-align:left}.d7e .seg7 b{position:absolute;left:36px;top:22px;font:400 32px/40px var(--font-sans);color:var(--navy)}.d7e .seg7 span{position:absolute;left:36px;top:64px;font-size:23px;line-height:32px;color:#1F2D4A}
+.d7e [data-act=mind7][aria-pressed=true] b{font-weight:600;color:var(--royal)}
 .d7e .cre{box-shadow:0 0 0 1px rgba(255,255,255,.7),8px 12px 24px -10px rgba(0,17,65,.22)}
 .d7e .stp7{list-style:none;margin:0;padding:0}.d7e .stp7 li{display:flex;gap:16px;align-items:center;font:400 23px/36px var(--font-sans);color:var(--mute)}
 .d7e .stp7 li::before{content:"";width:6px;height:6px;border-radius:50%;background:#0F62FE;flex:none}
@@ -1706,7 +1713,7 @@ vec3 wx(vec3 c,vec2 p,float w){
   float s=vn(vec2(p.x*.004,p.y*.007+uT*.35));return c+vec3(1.,.8,.5)*.07*s;
 }
 // a clear sky: G[0..2] are the colors at the top, middle and horizon, G[3] is the light (x, y, shafts, passing shade).
-// G[0].w: 1 for a gradient sky, 0 for a photo. G[1].w: glow strength. G[2].w: glow size
+// G[0].w: 1 for a gradient sky, 0 for a photo, 2 for a photo under a sky. G[1].w: glow strength. G[2].w: glow size
 vec3 sky(vec4 G[4],vec2 p){
   vec2 q=p/1080.,l=G[3].xy;float t=uT;
   // the bands of color rise, sink and tilt slowly
@@ -1727,16 +1734,18 @@ vec3 sky(vec4 G[4],vec2 p){
   return c;
 }
 vec3 pic(sampler2D S,sampler2D F,vec2 Z,vec4 B,vec4 V,vec4 W,vec4 G[4],vec2 p,float g){
-  bool gr=G[0].w>.5;
+  // G[0].w above 1: the photo dissolves into the sky toward its top
+  bool gr=G[0].w>.5,mx=G[0].w>1.5;vec3 k0=gr?sky(G,p):vec3(0.);
   // B: box to fill. V: focus x, focus y, drift, weather. W: white veil from top, from left, from bottom, overall lift
   vec2 q=p;if(V.w>3.5)q.x+=sin(p.y*.045-uT*2.6)*2.2*smoothstep(250.,900.,p.y);
   float k=max(B.z/Z.x,B.w/Z.y);vec2 vis=B.zw/(Z*k),u=(q-B.xy)/(Z*k)+V.xy*(1.-vis);
   vec3 c;
-  if(gr)c=sky(G,p);
+  if(gr&&!mx)c=k0;
   else if(V.z>0.){vec2 fl=(vec2(vn(u*7.+1.7)+.5*vn(u*15.),vn(u*7.+9.2)+.5*vn(u*15.+4.))-.75)*.045+vec2(.034,-.004);fl*=.5*V.z*smoothstep(1.02,.55,u.y);
     float a=fract(uT*.056),b=fract(a+.5);vec2 u1=u+fl*(a-.5),u2=u+fl*(b-.5);c=g>.5?mix(texture(F,u1).rgb,texture(F,u2).rgb,abs(1.-2.*a)):mix(texture(S,u1).rgb,texture(S,u2).rgb,abs(1.-2.*a));}
   else c=g>.5?texture(F,u).rgb:texture(S,u).rgb;
-  if(!gr)c=wx(c,p,V.w);
+  if(!gr||mx)c=wx(c,p,V.w);
+  if(mx)c=mix(k0,c,smoothstep(300.,540.,p.y));
   // the light warms and cools slowly, as if the day were moving
   c*=mix(vec3(.965,.99,1.025),vec3(1.035,1.01,.97),.5+.5*sin(uT*.13));
   vec3 w=vec3(.957,.978,1.);
@@ -1752,24 +1761,15 @@ void main(){
   vec2 p=vec2(gl_FragCoord.x,1080.*uK-gl_FragCoord.y)/uK;
   // one light for the whole scene: the sun where there is one, otherwise high on the left
   vec2 lp=mix(lamp(aV.w,aG),lamp(bV.w,bG),uMix);
-  int hit=-1;float hd=1e4,sh=0.,ns=0.,os=0.;
-  for(int i=0;i<${N};i++){if(uQ[i].y<.01)continue;float d=rb(p,uP[i],uQ[i].x);if(d<1.&&!(hit>=0&&uQ[hit].w>.5)){hit=i;hd=d;os=0.;}
-    // the menu bar floats over everything, so its soft shadow falls on other sheets too
-    if(uQ[i].w>.5){ns=uQ[i].y*.17*smoothstep(34.,-22.,rb(p-vec2(0.,17.),uP[i],uQ[i].x))*step(0.,d);continue;}
+  int hit=-1;float hd=1e4,sh=0.,os=0.;
+  for(int i=0;i<${N};i++){if(uQ[i].y<.01)continue;float d=rb(p,uP[i],uQ[i].x);if(d<1.){hit=i;hd=d;os=0.;}
     vec2 aw=normalize(uP[i].xy+uP[i].zw*.5-lp);float s=rb(p-aw*20.,uP[i],uQ[i].x);float a=uQ[i].y*.13*smoothstep(38.,-14.,s)*step(0.,d);sh=max(sh,a);if(i>hit)os=max(os,a);}
   vec3 c;
-  if(hit<0||hd>-1.){c=sc(p,0.);c*=mix(vec3(1.),vec3(.40,.54,.80),max(sh,ns));}
+  if(hit<0||hd>-1.){c=sc(p,0.);c*=mix(vec3(1.),vec3(.40,.54,.80),sh);}
   if(hit>=0){vec4 P=uP[hit],Q=uQ[hit];vec2 e=vec2(1.5,0.);
     vec2 n=vec2(rb(p+e.xy,P,Q.x)-rb(p-e.xy,P,Q.x),rb(p+e.yx,P,Q.x)-rb(p-e.yx,P,Q.x))/3.;
     float rim=exp(min(hd,0.)/6.);
     vec3 g=sc(p-n*rim*rim*18.,1.);
-    if(Q.w>.5){
-      // the menu bar: a pale raised pill, a bright line along its top edge, a fainter one below
-      g=sc(p,1.);g=mix(g,vec3(.965,.978,.995),min(1.,Q.z+.26*pow(1.-dot(g,vec3(.2126,.7152,.0722)),1.6)))*(1.-.035*smoothstep(P.y,P.y+P.w,p.y));
-      g=mix(g,vec3(1.),exp(min(hd,0.)/1.8)*(.40+.60*max(-n.y,0.)));
-      if(hd>-1.)g=mix(c,g,smoothstep(1.,-1.,hd)*Q.y);
-      o=vec4(g+(h(gl_FragCoord.xy)-.5)*.008,1.);return;
-    }
     // frosted face: the scene's own color, lifted
     // clear glass: a light tint, a little stronger over the dark parts of a photo so text still reads
     g=mix(g,vec3(.975,.988,1.),min(1.,Q.z+.26*pow(1.-dot(g,vec3(.2126,.7152,.0722)),1.6)));
@@ -1792,7 +1792,7 @@ void main(){
     g=mix(g,vec3(.86,.95,1.),exp(min(hd,0.)/13.)*.22*max(-li,0.));
     c=mix(hit>=0&&hd>-1.?c:g,g,smoothstep(1.,-1.,hd)*Q.y);
     if(Q.y<.999&&hd<=-1.)c=mix(sc(p,0.),g,Q.y);
-    c*=mix(vec3(1.),vec3(.40,.54,.80),max(ns,os*1.3));
+    c*=mix(vec3(1.),vec3(.40,.54,.80),os*1.3);
   }
   o=vec4(c+(h(gl_FragCoord.xy)-.5)*.008,1.);
 }`;
@@ -1814,7 +1814,7 @@ void main(){
    /* sky to sky: the sun travels to the new hour, carrying any weather with it, instead of a crossfade */
    if(s.g){s.to={h:s.h,o:off(s.g,s.h)};s.fr=s.to;s.t0=0}
    const on=st.b&&st.mix>.5?st.b:st.a;
-   if(s.g&&on&&on.g){s.fr=skyAt(on);s.t0=performance.now();st.a=s;st.b=null;st.mix=0}
+   if(s.g&&on&&on.g&&s.img===on.img){s.fr=skyAt(on);s.t0=performance.now();st.a=s;st.b=null;st.mix=0}
    else if(!st.a){st.a=s;st.b=null;st.mix=0;st.from=st.to}else{if(st.b&&st.mix>.5)st.a=st.b;const same=st.a.img===s.img&&JSON.stringify([st.a.v,st.a.w,st.a.box])===JSON.stringify([s.v,s.w,s.box]);st.b=same?null:s;st.mix=0}
    st.t0=performance.now()}).catch(e=>console.warn(e.message))}
  const off=(g,h)=>day7e(h).map((v,i)=>g[i]-v);
@@ -1845,15 +1845,14 @@ const wx7e=(t,m,z,gl,sz,sh,shade)=>{const s=at7e(15);s.g=[...hex7e(t),1,...hex7e
 const SC7E={
  users:at7e(6),usage:at7e(7),results:at7e(8),reel:at7e(8.75),
  on:at7e(9.5),off:at7e(10.5),data:at7e(11.5),
- /* photos. v: focus x, focus y, drift, weather */
- creating:{v:[.5,.245,0,1]},relishing:{v:[.5,.5,0,2]},enduring:{v:[.5,.69,0,3]},cocooning:{v:[.5,.55,0,4]},
+ /* photos, used by Wired option C. v: focus x, focus y, drift, weather */
+ creating:{v:[.5,.2,0,1]},relishing:{v:[.5,.5,0,2]},enduring:{v:[.5,.6,0,3]},cocooning:{v:[.5,.55,0,4]},
+ wired:at7e(12),
  /* cold and clear, overcast, hot sun, pale and chilly */
  auto:wx7e('#7FB2E6','#C6DEF6','#F2F8FF',.8,700,.5,0),stream:wx7e('#8AA6CB','#BDD0E6','#EEF3F9',.5,900,.16,.5),
  cpg:wx7e('#55AAF1','#B6DBF9','#FFDFA8',1,960,.8,0),pharma:wx7e('#86AFE2','#CDDDF4','#F6EEF4',.7,760,.3,.35),
  success:at7e(18)};
-/* The menu bar, raised over every scene. The last value marks it as the menu; it lines up with .nav7e */
-const NAV7E=[552,24,1272,88,44,.30,1];
-const scene7e=()=>{const [s,p]=panes7e();return [s,[document.querySelector('#h7e.full7')?null:NAV7E,...p]]};
+const scene7e=()=>panes7e();
 /* Monthly users: two overlapping sheets on the right, global behind and US in front */
 const U7E={back:[1040,176,784,424,26,.14],front:[912,548,556,336,26,.30]};
 /* Proof points: three panels, one open at a time. Each holds two claims; P7E.i is the open one */
@@ -1862,15 +1861,21 @@ const proof7e=()=>{const c=WHO7.results.stats;return c.length===6?[[c[0],c[1]],[
 /* TEST (Ben, Dec 21), may be reverted: the Watch film grows to fill the screen. Set FILL7E to false to keep it a card.
    A tap brings the menu back; another tap fills the screen again. */
 const FILL7E=true,F7E={t:null,held:false};
-const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on);SKY7E.set(...scene7e())};
+const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on)};
 const pan7e=()=>{const n=proof7e().length,g=24,s=300,o=1728-(n-1)*(s+g);let x=96;return Array.from({length:n},(_,i)=>{const w=i===P7E.i?o:s,q=[x,w];x+=w+g;return q})};
+/* TEST (Ben, Dec 22): three layouts for Wired for Weather, a "One window", b "Four skies", c "Low horizon".
+   W steps through them; ?w=a, b or c opens one. Keep the one Ben picks and remove the rest. */
+const W7E={l:(new URLSearchParams(location.search).get('w')||'b').replace(/[^abc]/g,'')||'b'};
 const panes7e=()=>{const k=S.screen;
  if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?[[1148,272,600,600,300,.18]]:s==='results'?pan7e().map(([x,w],i)=>[x,384,w,500,26,i===P7E.i?.26:.10]):[]]}
  if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.18]]]:S.wk==='off'?[SC7E.off,[[840,332,984,448,26,.20]]]:[SC7E.data,[[912,332,912,664,26,.26]]];
- if(k==='wired'){const m=S.mind7;return [{...(SC7E[m]||SC7E.creating),img:MINDIMG7[m][0],w:[.8,0,.12,0],box:[0,0,1190,1080]},[[96,712,842,292,26,.46],[1034,-60,1000,1200,2,.52]]]}
+ if(k==='wired'){const m=S.mind7,n=Object.keys(MIND7).indexOf(m);
+  if(W7E.l==='a')return [SC7E.wired,[[792,680,984,328,26,.24]]];
+  if(W7E.l==='b')return [SC7E.wired,[[496+272*n,424,512,480,26,.24]]];
+  const g=[...SC7E.wired.g];g[3]=2;return [{...SC7E.wired,...SC7E[m],img:MINDIMG7[m][0],box:[0,240,1920,840],g},[[1368,432,456,408,26,.5],[96,872,1728,136,26,.5]]]}
  if(k==='audience')return [SC7E[S.uc]||SC7E.auto,[[784,196,1040,808,26,.22]]];
  if(k==='success')return [SC7E.success,[[96,452,1728,556,26,.20]]];
- return [{img:CASEIMG[S.caseId][0],v:[.5,.5,0,0],w:[.8,0,0,0],box:[0,0,1190,1080]},[[1034,-60,1000,1200,2,.50]]]};
+ return [SC7E.success,[]]};
 const N7e=(v,u,sz,st='')=>`<span class="n" style="font-size:${sz}px;${st}">${v}${u?`<u>${u}</u>`:''}</span>`;
 /* Machined dial: a flat disc with a raised lip, set in a recessed channel. Blue fills the channel to the score and a small marker sits at the value.
    ticks: how many scale marks to cut around it (0 for none) */
@@ -1904,12 +1909,15 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
   const cur=TABS7[scr[2]-1][0];let host=stage.querySelector('#h7e');
   if(!host){stage.innerHTML=`<div class="scr" id="h7e"></div><header class="hdr7e"><button class="home" data-act="home" aria-label="The Weather Company, start over"><img src="${AS}brand-2ink.svg" alt="The Weather Company"></button><nav class="nav7e" aria-label="Sections">${TABS7.map(([id,l])=>`<button data-go="${id}">${l.replace(/<br>/g,' ')}</button>`).join('')}<i class="lit"></i></nav></header>`;host=stage.querySelector('#h7e');host.before(SKY7E.mount())}
   const ov=stage.querySelector('#idleov');if(ov)ov.remove();
-  const was={},txt={};host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob');was[e.dataset.knob]=[k.offsetLeft,k.offsetTop]});host.querySelectorAll('[data-k]').forEach(e=>txt[e.dataset.k]=e.innerHTML);
+  const was={},txt={},fl={},fd={};host.querySelectorAll('[data-fl]').forEach(e=>fl[e.dataset.fl]=[e.offsetLeft,e.offsetWidth]);host.querySelectorAll('[data-fd]').forEach(e=>fd[e.dataset.fd]=getComputedStyle(e).opacity);host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob');was[e.dataset.knob]=[k.offsetLeft,k.offsetTop]});host.querySelectorAll('[data-k]').forEach(e=>txt[e.dataset.k]=e.innerHTML);
   const arcs=[...host.querySelectorAll('.arc')].map(a=>a.getAttribute('stroke-dashoffset')),thm=[...host.querySelectorAll('.thm')].map(a=>+a.dataset.p);
   const lit=stage.querySelector('.lit');stage.querySelectorAll('.nav7e button').forEach(b=>{if(b.dataset.go===cur){b.setAttribute('aria-current','page');const l=b.offsetLeft,w=b.offsetWidth,o=parseFloat(lit.style.left),ow=parseFloat(lit.style.width);lit.style.left=l+'px';lit.style.width=w+'px';if(o>=0&&o!==l&&!RM)lit.animate([{left:o+'px',width:ow+'px'},{left:l+'px',width:w+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.3,1)'})}else b.removeAttribute('aria-current')});
-  host.className='scr'+(isNew?' new':'')+(S.screen!=='attract'&&!scene7e()[0].g?' ph7':'');host.innerHTML=this.r[S.screen]();
+  host.className='scr'+(isNew?' new':'')+(S.screen==='wired'&&W7E.l==='c'?' ph7':'');host.innerHTML=this.r[S.screen]();
   if(S.screen!=='attract')SKY7E.set(...scene7e());if(RM)return;
   host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob'),f=was[e.dataset.knob];if(f&&(f[0]!==k.offsetLeft||f[1]!==k.offsetTop))k.animate([{left:f[0]+'px',top:f[1]+'px'},{left:k.offsetLeft+'px',top:k.offsetTop+'px'}],{duration:480,easing:'cubic-bezier(.3,.9,.3,1)'})});
+  /* photos that widen or slide glide with the glass (same curve and time as the sheets); stacked photos crossfade */
+  if(!isNew){host.querySelectorAll('[data-fl]').forEach(e=>{const f=fl[e.dataset.fl];if(f&&(f[0]!==e.offsetLeft||f[1]!==e.offsetWidth))e.animate([{left:f[0]+'px',width:f[1]+'px'},{left:e.offsetLeft+'px',width:e.offsetWidth+'px'}],{duration:900,easing:'cubic-bezier(.65,0,.35,1)'})});
+   host.querySelectorAll('[data-fd]').forEach(e=>{const f=fd[e.dataset.fd];if(f!=null&&f!==e.style.opacity)e.animate([{opacity:f},{opacity:e.style.opacity}],{duration:700,easing:'ease-in-out'})})}
   host.querySelectorAll('.arc').forEach((a,i)=>{const t=a.getAttribute('stroke-dashoffset'),f=isNew||!arcs[i]?a.getAttribute('stroke-dasharray'):arcs[i];if(f!==t)a.animate([{strokeDashoffset:f},{strokeDashoffset:t}],{duration:1300,delay:isNew?350:0,fill:'backwards',easing:'cubic-bezier(.4,.14,.2,1)'})});
   host.querySelectorAll('.thm').forEach((a,i)=>{const t=+a.dataset.p,f=isNew||thm[i]==null?0:thm[i];if(f!==t)a.animate([{transform:`rotate(${f*360}deg)`},{transform:`rotate(${t*360}deg)`}],{duration:1300,delay:isNew?350:0,fill:'backwards',easing:'cubic-bezier(.4,.14,.2,1)'})});
   if(!isNew)host.querySelectorAll('[data-k]').forEach(e=>{if(txt[e.dataset.k]!==e.innerHTML)e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:620,delay:+(e.dataset.d||0),fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'})});
@@ -1938,13 +1946,19 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
    :B7D(96,316,740,0,`<p style="font:400 34px/44px var(--font-sans);letter-spacing:-.01em;color:var(--royal)">${T.data.lead}</p>`,'',1)+
      `<div class="a e rows pt" style="left:96px;top:384px;width:740px;--i:2">${T.data.points.map(t=>`<div class="t" style="height:${Math.floor(624/T.data.points.length)}px;padding-top:24px">${t}</div>`).join('')}</div>`+
      B7D(912,332,912,664,`<p class="lb a" style="left:48px;top:32px;color:var(--navy)">Trusted by</p>`+D7D.r.work().match(/<div class="logos a"[\s\S]*$/)[0].replace('left:32px;right:32px;top:72px;bottom:24px','left:8px;right:8px;top:72px;bottom:20px').replace(/<\/div>$/,''),'',3))},
-  /* a split like the stories: the chosen mindset lives in the photo, the case and the four choices on the glass */
-  wired:()=>{const m=S.mind7,T=T7.wired,ks=Object.keys(MIND7),s=SKIES[MIND2SKY[m]],cw=360,ch=186,rows=Math.ceil(ks.length/2);
-   return B7D(1088,176,736,0,hd7d(T.hd[0],T.hd[1],1).replace('class="hd br"','class="hd br" style="font-size:72px;line-height:78px"'))+
-   T.stats.slice(0,2).map(([v,u,l,so],i)=>B7D(1088+376*i,372,350,0,`${N7e(v,u,96)}<p class="lb" style="color:var(--navy);font-size:24px;line-height:31px;margin-top:14px">${l}</p><span class="so">${so||''}</span>`,'',1+i)).join('')+
-   `<div class="a e" style="left:0;top:0;--i:2"><div class="a" style="left:144px;top:750px;width:360px" data-k="m1">${N7e(ML7[m],'',72,'letter-spacing:-.03em')}<p class="t" style="font-size:29px;line-height:38px;color:var(--navy);margin-top:18px">${s.head.join(' ')}</p></div>
-    <div class="a" style="left:530px;top:750px;width:376px" data-k="m2" data-d="70">${s.val==null?`<p style="font:300 40px/46px var(--font-sans);letter-spacing:-.02em;color:var(--royal)">${s.stat}</p>`:`${N7e(s.pre+num(s.val,0,'m7'),s.unit,88,'color:var(--royal)')}<p class="lb" style="margin-top:12px;color:var(--navy)">${s.stat}</p>`}<p class="t" style="margin-top:12px;font-size:23px;line-height:31px">${MIND7[m].opp}</p></div></div>`+
-   ks.map((k,i)=>`<button class="a e md7" data-act="mind7" data-v="${k}" aria-pressed="${k===m}" style="left:${1088+(i%2)*(cw+16)}px;top:${1004-rows*ch-(rows-1)*16+Math.floor(i/2)*(ch+16)}px;width:${cw}px;height:${ch}px;--i:${3+i};background-image:url('${AS}${MINDIMG7[k][0]}');background-position:${{creating:'50% 22%',relishing:'60% 60%',enduring:'40% 62%',cocooning:'50% 60%'}[k]||'center'}"><span><b>${ML7[k]}</b>${SKIES[MIND2SKY[k]].label}</span></button>`).join('')},
+  wired:()=>{const m=S.mind7,T=T7.wired,ks=Object.keys(MIND7),n=ks.indexOf(m),s=SKIES[MIND2SKY[m]],L=W7E.l,sx=L==='a'?[96,408]:[1120,1484],sw=L==='a'?290:340;
+   const pic=k=>`background-image:url('${AS}${MINDIMG7[k][0]}')`,lab=k=>SKIES[MIND2SKY[k]].label,line=`<p style="font:400 29px/38px var(--font-sans);color:var(--navy);text-wrap:pretty">${s.head.join(' ')}</p>`;
+   const res=z=>s.val==null?`<p style="font:300 40px/46px var(--font-sans);letter-spacing:-.02em;color:var(--royal)">${s.stat}</p>`:`${N7e(s.pre+num(s.val,0,'m7'),s.unit,z,'color:var(--royal)')}<p style="font:400 24px/32px var(--font-sans);margin-top:12px;color:var(--navy)">${s.stat}</p>`;
+   const adv=`<p class="t" style="margin-top:12px;font-size:23px;line-height:31px">${MIND7[m].opp}</p>`;
+   const top=B7D(96,176,736,0,hd7d(T.hd[0],T.hd[1],1).replace('class="hd br"','class="hd br" style="font-size:72px;line-height:78px"'))+
+    T.stats.slice(0,2).map(([v,u,l,so],i)=>B7D(sx[i],L==='a'?372:176,sw,0,`${N7e(v,u,96).replace('<u>','<u style="color:#0043CE">')}<p class="lb" style="color:var(--navy);font-size:24px;line-height:31px;margin-top:14px">${l}</p><span class="so">${so||''}</span>`,'',1+i)).join('');
+   if(L==='a')return top+`<div class="a e win7" style="left:744px;top:176px;width:1080px;height:560px;--i:2">${ks.map(k=>`<i data-fd="${k}" style="${pic(k)};background-position:50% ${{creating:22,relishing:55,enduring:66,cocooning:62}[k]||50}%;opacity:${+(k===m)}"></i>`).join('')}</div>
+    <div class="a e" style="left:832px;top:762px;width:420px;--i:3" data-k="m1"><p style="font:300 64px/68px var(--font-sans);letter-spacing:-.03em;color:var(--navy);margin-bottom:12px">${ML7[m]}</p>${line}</div><div class="a e" style="left:1288px;top:762px;width:448px;--i:4" data-k="m2" data-d="70">${res(88)}${adv}</div>`+
+    ks.map((k,i)=>`<button class="a e row7" data-act="mind7" data-v="${k}" aria-pressed="${k===m}" style="left:96px;top:${600+102*i}px;--i:${3+i}"><i style="${pic(k)};background-position:${{creating:'50% 22%',enduring:'34% 66%',cocooning:'23% 70%'}[k]||'66% 60%'}"></i><b>${ML7[k]}</b><span>${lab(k)}</span></button>`).join('');
+   if(L==='b')return top+ks.map((k,j)=>`<button class="a e col7" data-act="mind7" data-v="${k}" aria-pressed="${k===m}" data-fl="${k}" style="left:${96+272*j+(j>n?664:0)}px;width:${j===n?440:248}px;--i:${3+j}"><i style="${pic(k)};background-position:${{creating:'47% 30%',relishing:'66% 60%',enduring:'34% 62%',cocooning:'23% 60%'}[k]||'center'}"></i><b>${ML7[k]}</b><span>${lab(k)}</span></button>`).join('')+
+    `<div class="a e" style="left:${576+272*n}px;top:472px;width:400px;--i:5" data-k="m1" data-d="640">${line}<div style="margin-top:26px">${res(112)}${adv}</div></div>`;
+   return top+`<div class="a e" style="left:1404px;top:462px;width:384px;--i:3" data-k="m1" data-d="300">${line}<div style="margin-top:18px">${res(88)}${adv}</div></div>`+
+    `<div class="a e seg7" style="left:104px;top:880px;--i:4"><em data-fl="seg" style="left:${428*n}px;width:428px"></em>${ks.map((k,i)=>`<button data-act="mind7" data-v="${k}" aria-pressed="${k===m}" style="left:${428*i}px"><b>${ML7[k]}</b><span>${lab(k)}</span></button>`).join('')}</div>`},
   audience:()=>{const u=UC7[S.uc],T=T7.act,[top,...oth]=u.mk,g=nb7d,E=Object.entries(UC7);
    return B7D(96,196,660,0,hd7d(T.hd[0],T.hd[1],1).replace('class="hd br"','class="hd br" style="font-size:62px;line-height:70px"'))+B7D(96,360,600,0,`<p class="t" style="font-size:27px;line-height:38px">${T.intro}</p>`,'',1)+
    pickV('uc7',E.map(([k,c])=>[k,c.l,c.k]),S.uc,96,512,600,96)+B7D(96,512+96*E.length+24,620,0,`<p class="lb2">${T.foot}</p>`,'',3)+
@@ -1959,7 +1973,8 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
   /* one sheet for all four; the photos stand up out of its top edge */
   success:()=>{const n=CASE_ROT7.length,g=40,w=(1728-48*2-g*(n-1))/n;return B7D(96,200,1500,0,hd7d(T7.succ.hd[0],T7.succ.hd[1]))+
    CASE_ROT7.map((k,i)=>{const [v,u,l]=CSTAT7[k];return `<button class="a e pl7" style="left:${144+i*(w+g)}px;top:332px;width:${w}px;height:656px;--i:${i+1}" data-act="story7" data-v="${k}" aria-label="${CASES[k].brand}. Read the story"><span class="ph" style="background-image:url('${AS}${CASEIMG[k][0]}');background-position:${/elf/.test(k)?'62% 40%':'center'}"></span><span class="a" style="left:0;top:308px;height:56px;display:flex;align-items:center">${logo7d(k,44,150)}</span><span class="a" style="left:0;top:384px;white-space:nowrap">${N7e(v,u,92)}</span><span class="a lb" style="left:0;right:0;top:488px;color:var(--navy);font-size:24px;line-height:31px">${l}</span><span class="a" style="left:0;bottom:22px;font:600 24px/32px var(--font-sans);color:var(--royal)">Read the story</span></button>`}).join('')},
-  story:()=>{const k=S.caseId,c={...cs(),...(CSTORY7[k]||{})};return `<button class="a e" style="left:1088px;top:176px;height:92px;display:flex;align-items:center;gap:22px;font-size:27px;font-weight:500;color:var(--royal);--i:1" data-go="success"><span class="rnd">${IC7D.l}</span>All stories</button><button class="a e rnd" style="left:1616px;top:176px;--i:1" data-act="prevcase" aria-label="Previous story">${IC7D.l}</button><button class="a e rnd" style="left:1732px;top:176px;--i:1" data-act="nextcase" aria-label="Next story">${IC7D.r}</button>`+
+  /* the photo is a window on the sky, so nothing but sky runs under the menu */
+  story:()=>{const k=S.caseId,c={...cs(),...(CSTORY7[k]||{})};return `<div class="a e win7" style="left:96px;top:176px;width:890px;height:832px" data-k="ph"><i style="background-image:url('${AS}${CASEIMG[k][0]}')"></i></div><button class="a e" style="left:1088px;top:176px;height:92px;display:flex;align-items:center;gap:22px;font-size:27px;font-weight:500;color:var(--royal);--i:1" data-go="success"><span class="rnd">${IC7D.l}</span>All stories</button><button class="a e rnd" style="left:1616px;top:176px;--i:1" data-act="prevcase" aria-label="Previous story">${IC7D.l}</button><button class="a e rnd" style="left:1732px;top:176px;--i:1" data-act="nextcase" aria-label="Next story">${IC7D.r}</button>`+
    B7D(1088,322,736,0,`<div data-k="st"><div style="height:56px;display:flex;align-items:center">${logo7d(k,56,220)}</div><h2 class="hd" style="font-size:60px;line-height:68px;margin-top:22px">${c.head[0]}${c.head[1]?` <strong>${c.head[1]}</strong>`:''}</h2><div style="margin-top:34px">${c.val==null?'':N7e(c.pre+num(c.val,c.dec,'case'),c.unit,200)}</div><p class="t" style="font-size:29px;color:var(--navy);margin-top:26px">${c.label}</p><span class="so">${c.src||''}</span><p class="t" style="margin-top:26px">${c.support}</p></div>`,'',2)}
  }
 };
@@ -2111,6 +2126,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='h'||e.key==='H')toggleBar();
  /* Temporary (Ben, Dec 21): D flips between the current look (7c) and depth (7e) on the same screen. Remove before the show. */
  else if(e.key==='d'||e.key==='D'){const n=S.dir==='d7e'?'d7c':'d7e';if(!SHOWN.includes(n))SHOWN.push(n);switchDir(n)}
+ /* Temporary (Ben, Dec 22): W steps through the three Wired for Weather layouts in 7e */
+ else if((e.key==='w'||e.key==='W')&&S.dir==='d7e'&&S.screen==='wired'){W7E.l='abc'[('abc'.indexOf(W7E.l)+1)%3];upd()}
  else if(e.key==='ArrowRight')stepScreen(1);
  else if(e.key==='ArrowLeft')stepScreen(-1);
  else if(/^[1-7]$/.test(e.key))switchDir('d'+e.key);
