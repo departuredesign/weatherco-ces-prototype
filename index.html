@@ -853,7 +853,7 @@ button.ph{cursor:pointer}
 .d7e .full7 .shr7{opacity:.92;pointer-events:auto;transition-delay:.8s}
 .d7e #h7e{transition:opacity .6s var(--ez),scale .9s var(--ez)}
 .d7e #h7e.away7{opacity:0;scale:.985;pointer-events:none}
-/* the prompt after 45 s untouched: the page steps back into its own sky and one dial counts the 10 s left */
+/* the prompt after a while untouched: the page steps back into its own sky and one dial counts the seconds left */
 .still7{position:absolute;inset:0;z-index:5;animation:still7 .7s cubic-bezier(.2,.8,.2,1) .25s both;transition:opacity .35s}
 .still7.out{opacity:0}
 .still7 .hd{font-size:104px;line-height:112px}
@@ -2130,20 +2130,22 @@ stage.addEventListener('click',e=>{
 });
 
 /* ---------- idle reset (off by default) ---------- */
-let idleOn=false,idleT=null,idleCd=null;const IDLE_S=10;
-function poke(){clearTimeout(idleT);if(idleOn)idleT=setTimeout(showIdle,45000)}
+let idleOn=false,idleT=null,idleCd=null;
+/* seconds untouched before the prompt, and seconds it counts down. Set in Sanity (Kiosk settings); 45 and 10 are built in */
+const IDLE_WAIT=CMS?.kiosk?.wait||45,IDLE_S=CMS?.kiosk?.count||10;
+function poke(){clearTimeout(idleT);if(idleOn)idleT=setTimeout(showIdle,IDLE_WAIT*1000)}
 function showIdle(){
  if(S.screen==='attract'||[...stage.querySelectorAll('video')].some(v=>!v.paused&&!v.ended&&!v.loop)){poke();return} /* a film; the looping IM examples don't count */
  if(S.dir==='d7e')return still7e();
  const o=document.createElement('div');o.className='idle';o.id='idleov';
- o.innerHTML=`<div class="twc-card idlecard"><p class="headline-2" style="margin:0">Still here?</p><p class="tb">Tap anywhere to keep going.</p><p class="twc-source" id="icd">Starting over in 10</p><div>${btn('Keep going','data-act="keep"')}</div></div>`;
- o.dataset.act='keep';stage.appendChild(o);let n=10;
+ o.innerHTML=`<div class="twc-card idlecard"><p class="headline-2" style="margin:0">Still here?</p><p class="tb">Tap anywhere to keep going.</p><p class="twc-source" id="icd">Starting over in ${IDLE_S}</p><div>${btn('Keep going','data-act="keep"')}</div></div>`;
+ o.dataset.act='keep';stage.appendChild(o);let n=IDLE_S;
  idleCd=setInterval(()=>{n--;const el=$('#icd');if(el)el.textContent='Starting over in '+n;if(n<=0)idleOver()},1000);
 }
 function idleOver(){hideIdle();if(SHOWN[0]==='d7e')S.dir='d7e';startOver()}
 function hideIdle(re){clearInterval(idleCd);const o=$('#idleov');if(o){if(o.close7)o.close7();else o.remove()}if(re)poke()}
 /* 7e: no card and no scrim. The page fades back into the sky it already stands on, its glass glides together into one round
-   sheet, and a dial on it fills clockwise over the 10 s. The menu stays, so people see their place is held. */
+   sheet, and a dial on it fills clockwise over the countdown. The menu stays, so people see their place is held. */
 function still7e(){
  const host=$('#h7e'),x=U7DIAL[1],o=document.createElement('div');o.className='still7';o.id='idleov';
  o.innerHTML=`<div class="a" style="left:96px;top:388px;width:1000px">${hd7d('Still','exploring?',1)}<p style="font:400 36px/48px var(--font-sans);color:var(--navy);margin-top:32px;">Touch anywhere<br>to pick up where you left off.</p></div>
@@ -2237,7 +2239,7 @@ if(KIOSK){
  setInterval(beat,30000);setTimeout(beat,2000);
 
  /* Anonymous visitor log (docs/kiosk.md, "Visitor log"). A visit runs from the first touch until the screen has been
-    untouched for 55 s, the same as idle reset. Each event goes straight to the local agent, which keeps it on this PC, so
+    untouched until idle reset starts over (IDLE_WAIT + IDLE_S). Each event goes straight to the local agent, which keeps it on this PC, so
     it works offline. Works for any five-tab design: it reads what was tapped and what the page shows afterwards. */
  let visit=null,sending=false;const outbox=[];
  const plain=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
@@ -2279,7 +2281,7 @@ if(KIOSK){
   if(f){const off=!f.el.isConnected||(f.k==='portfolio'&&!f.el.closest('.sc').classList.contains('on'));
    if(off)stopFilm();else{f.s=Math.max(f.s,f.el.currentTime);if(!f.el.paused)visit.last=Date.now()}}
   /* Five corner taps opened the network screen: that was us, not a visitor. (boot: it opened by itself.) */
-  if(NET.open){if(!boot)logEv('staff');endVisit()}else if(Date.now()-visit.last>55000)endVisit();
+  if(NET.open){if(!boot)logEv('staff');endVisit()}else if(Date.now()-visit.last>(IDLE_WAIT+IDLE_S)*1000)endVisit();
  },1000);
 
  /* Hidden network screen for the install crew: 5 taps in the top-left corner within 3 seconds.
