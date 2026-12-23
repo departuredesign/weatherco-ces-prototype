@@ -2031,7 +2031,8 @@ const ALIAS5={what:'attract',audience:'attract',wired:'signals',why:'signals',ap
 /* ---------- render ---------- */
 function clearTimers(){TIMERS.forEach(t=>clearInterval(t));TIMERS=[]}
 function has(id){return D().screens.some(s=>s[0]===id)}
-function go(id){if(!has(id))id='attract';S.film7=false;S.screen=id;render(true)}
+/* every change of section restarts the idle timer, however it happened: a tap, a key, or starting over */
+function go(id){if(!has(id))id='attract';poke();S.film7=false;S.screen=id;render(true)}
 function upd(){render(false)}
 function render(isNew){
  clearTimers();hideIdle();if(isNew)LAST={};
@@ -2163,6 +2164,7 @@ function still7e(){
   ['pointerup','pointercancel'].forEach(e=>addEventListener(e,()=>setTimeout(()=>o.remove(),400),{once:true}))});
 }
 stage.addEventListener('pointerdown',poke,true);
+addEventListener('keydown',()=>{if(!$('#idleov'))poke()},true);
 
 /* ---------- switcher bar ---------- */
 if(SHOWN.length<2)[$('#dirs'),$('#dirs').previousElementSibling].forEach(el=>el.style.display='none');
@@ -2224,7 +2226,6 @@ const NET={open:false,msg:['','']};
 if(KIOSK){
  document.documentElement.classList.add('kiosk');document.body.classList.add('kiosk','nobar');
  idleOn=true;$('#idle').checked=true;
- poke(); /* count from the moment the page opens, not from the first touch */
  let lastTouch=Date.now();
  addEventListener('pointerdown',()=>{lastTouch=Date.now()},true);
  /* A mouse (testing without the touch display) shows the cursor; it hides again after 5 s still or on a touch. */
