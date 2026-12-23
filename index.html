@@ -744,7 +744,8 @@ button.ph{cursor:pointer}
 
 .d7e button{padding:0;background:none;text-align:left}
 .d7e button:active{transform:none}
-.d7e .hdr7e{position:absolute;left:0;top:0;width:1920px;height:136px;z-index:4}
+/* The menu sits as far from the top as the pause button does from the bottom, 46px (Ben, Dec 23) */
+.d7e .hdr7e{position:absolute;left:0;top:22px;width:1920px;height:136px;z-index:4}
 .d7e .hdr7e .home{position:absolute;left:96px;top:20px;height:96px;display:flex;align-items:center}.d7e .hdr7e .home img{height:92px;display:block}
 .d7e .nav7e{position:absolute;left:560px;top:28px;height:80px;display:grid;grid-template-columns:194px 292px 268px 262px 240px}
 .d7e .nav7e button{position:relative;z-index:1;height:80px;padding:0;text-align:center;white-space:nowrap;font-size:27px;font-weight:400;color:var(--navy);transition:color .3s}
@@ -833,15 +834,15 @@ button.ph{cursor:pointer}
 .d7e .full7 .prog7,.d7e .full7 .pz{opacity:0;pointer-events:none}
 /* Over the full-screen film the logo and menu stay, smaller and in white (Ben, Dec 23). The film has white and cream shots, so a navy
    shade sits behind them. The menu's buttons keep a full-size touch area. */
-.d7e .hdr7e::before{content:"";position:absolute;left:0;top:0;width:1920px;height:232px;pointer-events:none;opacity:0;transition:opacity .8s;background:linear-gradient(rgba(0,17,65,.8),rgba(0,17,65,.66) 42%,rgba(0,17,65,.26) 76%,rgba(0,17,65,0))}
+.d7e .hdr7e::before{content:"";position:absolute;left:0;top:-22px;width:1920px;height:248px;pointer-events:none;opacity:0;transition:opacity .8s;background:linear-gradient(rgba(0,17,65,.8),rgba(0,17,65,.66) 42%,rgba(0,17,65,.26) 76%,rgba(0,17,65,0))}
 .d7e .hdr7e .home,.d7e .nav7e{transition:transform 1.2s cubic-bezier(.65,0,.2,1)}
 .d7e .hdr7e .home{transform-origin:0 0}.d7e .nav7e{transform-origin:100% 0}
 .d7e .hdr7e .home img{transition:opacity .8s}.d7e .hdr7e .home .wh{position:absolute;left:0;top:2px;opacity:0}
 .d7e .nav7e::before,.d7e .lit::before{transition:background .8s,box-shadow .8s}
 .d7e .full7~.hdr7e::before,.d7e .full7~.hdr7e .home .wh{opacity:1}
 .d7e .full7~.hdr7e .home img:not(.wh){opacity:0}
-.d7e .full7~.hdr7e .home{transform:translate(-48px,12px) scale(.76)}
-.d7e .full7~.hdr7e .nav7e{transform:translate(48px,8px) scale(.8)}
+.d7e .full7~.hdr7e .home{transform:translate(-48px,5px) scale(.76)}
+.d7e .full7~.hdr7e .nav7e{transform:translate(48px,1px) scale(.8)}
 .d7e .full7~.hdr7e .nav7e button{color:#fff}
 .d7e .full7~.hdr7e .nav7e button::after{content:"";position:absolute;inset:-14px 0}
 .d7e .full7~.hdr7e .nav7e::before{background:rgba(255,255,255,.13)}
