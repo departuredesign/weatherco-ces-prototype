@@ -25,8 +25,8 @@ Sanity publish -> Vercel build -> release.json + files        (public, same URL 
 
 ## What `?kiosk` changes in the page
 
-Only Prototype 7e, no bar, no cursor. (D flips to the original, 7c, until it's removed before the show; an idle reset, a reload or a restart goes back to 7e.) Idle reset is on: after 45 s untouched, a "Still here?" card counts down 10 s and
-starts over from attract (not while a film is playing; the looping IM examples don't count as one). Pinch zoom, long-press menus, right-click, text selection and
+Only Prototype 7e, no bar, no cursor. (D flips to the original, 7c, until it's removed before the show; an idle reset, a reload or a restart goes back to 7e.) Idle reset is on: after 45 s untouched, the page steps back into the sky and a "Still exploring?" dial
+counts down 10 s, then it starts over from attract; a touch anywhere brings the page back as it was (not while a film is playing; the looping IM examples don't count as one). Pinch zoom, long-press menus, right-click, text selection and
 drag are blocked. Every 30 s it posts `{screen, idleMs, film}` to `/api/heartbeat`; if the agent answers
 `reload: true` (a new release was swapped in) it reloads.
 
