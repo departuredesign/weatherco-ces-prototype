@@ -84,7 +84,7 @@ Numbers now come from TWC's own doc, so the old holds on audience size, "most ac
 
 ## Prototype 7c, Five tabs light (added Dec 11, round 2 same day)
 Light restyle of 7b. Round 1 used the booth's drop and cloud shapes; Ben cut them (visitors are surrounded by those graphics in the booth). Round 2 follows the art director's plan-r2 (ces-content/7c-plan/plan-r2.md): airy sky ground with two soft glows, white glass surfaces, light headlines with one bold phrase, full-bleed photos fading into white. Content and numbers are identical to 7b.
-- Two-colour TWC logo (assets/site/brand-2ink.svg) is our recolour of the white logo. Needs cleared artwork from TWC brand.
+- Logo: 7c, 7d and 7e use the supplied The Weather Company and The Weather Channel lockup (Dec 23). All four versions (full color, black, white, reversed with a blue drop) are in assets/site/logo/. Earlier prototypes keep the old white logo.
 - Bold phrases on the three Who We Are headlines ("the weather with us.", "A daily habit.", "the world trusts.") are our picks. Needs sign-off.
 - Corner radii 20 / 28 / 36px go beyond twc-tokens.css (stops at 10px). Scoped to 7c for now; add as tokens if 7c is chosen.
 - The 43% glass ring is drawn from the Amplitude figure; no other data graphic is added.
