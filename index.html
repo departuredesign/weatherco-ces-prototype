@@ -827,8 +827,9 @@ button.ph{cursor:pointer}
 .d7e .idx7 .knob{left:calc(100%*(var(--on) + .5)/var(--n) - 14px);top:66px;width:28px;height:28px;transition:left .6s cubic-bezier(.3,.9,.3,1)}
 /* the film grows from its card to the whole screen (1280x720 to 1920x1080) and the controls step back */
 /* the brief is a message to the agent: the blue bubble from 7c */
-.d7e .bub7{position:relative;transform-origin:100% 100%;width:fit-content;margin-left:auto;padding:18px 28px;border-radius:28px;background:var(--blue);color:#fff;font:400 23px/31px var(--font-sans);letter-spacing:-.01em;text-wrap:pretty}
-.d7e .bub7::after{content:'';position:absolute;right:-14px;bottom:0;width:34px;height:31px;background:inherit;clip-path:path('M0 0H20V7C20 18 25 26 34 30C25 32.5 15 29.5 10 24.4Z')}
+.d7e .bub7{position:relative;transform-origin:calc(100% + 16px) calc(100% + 14px);width:fit-content;margin-left:auto;padding:18px 28px;border-radius:28px 28px 0 28px;background:var(--blue);color:#fff;font:400 23px/31px var(--font-sans);letter-spacing:-.01em;text-wrap:pretty}
+/* the corner draws out to a point on the curve of the logo's drop, with no notch where it leaves the bubble (Ben, Dec 23) */
+.d7e .bub7::after{content:'';position:absolute;right:-16px;bottom:-14px;width:72px;height:62px;background:inherit;clip-path:path('M0 48C26 48 51 50 72 62C62 50 56 33 56 0H0Z')}
 .d7e .wx7 .cl7{font-size:25px}.d7e .wx7 .un7{font-size:25px}
 .d7e .film{transition:scale 1.2s cubic-bezier(.65,0,.2,1),translate 1.2s cubic-bezier(.65,0,.2,1),border-radius 1.2s}
 .d7e .full7 .film{scale:1.5;translate:0 -24px;border-radius:0}
