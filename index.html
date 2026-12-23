@@ -828,7 +828,8 @@ button.ph{cursor:pointer}
 .d7e .idx7 .knob{left:calc(100%*(var(--on) + .5)/var(--n) - 14px);top:66px;width:28px;height:28px;transition:left .6s cubic-bezier(.3,.9,.3,1)}
 /* the film grows from its card to the whole screen (1280x720 to 1920x1080) and the controls step back */
 /* the brief is a message to the agent: the blue bubble from 7c */
-.d7e .bub7{width:fit-content;margin-left:auto;padding:18px 28px;border-radius:28px 28px 8px 28px;background:var(--blue);color:#fff;font:400 26px/34px var(--font-sans);letter-spacing:-.01em;text-wrap:pretty}
+.d7e .bub7{position:relative;transform-origin:100% 100%;width:fit-content;margin-left:auto;padding:18px 28px;border-radius:28px;background:var(--blue);color:#fff;font:400 26px/34px var(--font-sans);letter-spacing:-.01em;text-wrap:pretty}
+.d7e .bub7::after{content:'';position:absolute;right:-14px;bottom:0;width:34px;height:31px;background:inherit;clip-path:path('M0 0H20V7C20 18 25 26 34 30C25 32.5 15 29.5 10 24.4Z')}
 .d7e .wx7 .cl7{font-size:25px}.d7e .wx7 .un7{font-size:25px}
 .d7e .film{transition:scale 1.2s cubic-bezier(.65,0,.2,1),translate 1.2s cubic-bezier(.65,0,.2,1),border-radius 1.2s}
 .d7e .full7 .film{scale:1.5;translate:0 -24px;border-radius:0}
@@ -1949,10 +1950,18 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
  sweep(host,wait){if(RM)return;const o=a=>({duration:1300,delay:wait+(+a.dataset.d||0),fill:'backwards',easing:'cubic-bezier(.4,.14,.2,1)'});
   host.querySelectorAll('.arc').forEach(a=>a.animate([{strokeDashoffset:parseFloat(a.getAttribute('stroke-dasharray'))+1},{strokeDashoffset:+a.getAttribute('stroke-dashoffset')}],o(a)));
   host.querySelectorAll('.thm').forEach(a=>a.animate([{transform:`rotate(${a.dataset.f*360}deg)`},{transform:`rotate(${a.dataset.p*360}deg)`}],o(a)))},
+ /* the prompt arrives like a message being sent: the bubble grows out of its tail, then the words type in. About a second in all (Ben, Dec 23) */
+ say(host,isNew,was){const e=host.querySelector('[data-say]');if(!e||RM||(!isNew&&was===e.textContent))return;
+  const t=e.textContent,wait=isNew?450:80,t0=performance.now()+wait+240,b=e.parentElement;let at=-1;
+  b.animate([{opacity:0,transform:'scale(.55,.4)'},{opacity:1,offset:.45},{opacity:1,transform:'none'}],{duration:420,delay:wait,fill:'backwards',easing:'cubic-bezier(.2,.9,.25,1)'});
+  /* the words still to come stay in place, unseen, so the lines never reflow */
+  const rest=document.createElement('span');rest.style.opacity=0;const f=now=>{if(!e.isConnected)return;const n=Math.max(0,Math.min(t.length,Math.round((now-t0)/650*t.length)));
+   if(n!==at){at=n;rest.textContent=t.slice(n);e.replaceChildren(t.slice(0,n),rest)}if(n<t.length)requestAnimationFrame(f);else e.textContent=t};f(performance.now())},
  mount(isNew,scr){
   const cur=TABS7[scr[2]-1][0];let host=stage.querySelector('#h7e');
   if(!host){stage.innerHTML=`<div class="scr" id="h7e"></div><header class="hdr7e"><button class="home" data-act="home" aria-label="The Weather Company, start over"><img src="${AS}logo/twco-twch-full-color.svg" alt="The Weather Company and The Weather Channel"><img class="wh" src="${AS}logo/twco-twch-white.svg" alt=""></button><nav class="nav7e" aria-label="Sections">${TABS7.map(([id,l])=>`<button data-go="${id}">${l.replace(/<br>/g,' ')}</button>`).join('')}<i class="lit"></i></nav></header>`;host=stage.querySelector('#h7e');host.before(SKY7E.mount())}
   const ov=stage.querySelector('#idleov');if(ov)ov.remove();
+  const said=host.querySelector('[data-say]')?.textContent;
   const was={},txt={},fl={};host.querySelectorAll('[data-fl]').forEach(e=>fl[e.dataset.fl]=[e.offsetLeft,e.offsetWidth]);host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob');was[e.dataset.knob]=[k.offsetLeft,k.offsetTop]});host.querySelectorAll('[data-k]').forEach(e=>txt[e.dataset.k]=e.innerHTML);
   const lit=stage.querySelector('.lit');stage.querySelectorAll('.nav7e button').forEach(b=>{if(b.dataset.go===cur){b.setAttribute('aria-current','page');const l=b.offsetLeft,w=b.offsetWidth,o=parseFloat(lit.style.left),ow=parseFloat(lit.style.width);lit.style.left=l+'px';lit.style.width=w+'px';if(o>=0&&o!==l&&!RM)lit.animate([{left:o+'px',width:ow+'px'},{left:l+'px',width:w+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.3,1)'})}else b.removeAttribute('aria-current')});
   host.className='scr'+(isNew?' new':'');host.innerHTML=this.r[S.screen]();
@@ -1960,7 +1969,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
   host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob'),f=was[e.dataset.knob];if(f&&(f[0]!==k.offsetLeft||f[1]!==k.offsetTop))k.animate([{left:f[0]+'px',top:f[1]+'px'},{left:k.offsetLeft+'px',top:k.offsetTop+'px'}],{duration:480,easing:'cubic-bezier(.3,.9,.3,1)'})});
   /* photos that widen or slide glide with the glass (same curve and time as the sheets) */
   if(!isNew){host.querySelectorAll('[data-fl]').forEach(e=>{const f=fl[e.dataset.fl];if(f&&(f[0]!==e.offsetLeft||f[1]!==e.offsetWidth))e.animate([{left:f[0]+'px',width:f[1]+'px'},{left:e.offsetLeft+'px',width:e.offsetWidth+'px'}],{duration:900,easing:'cubic-bezier(.65,0,.35,1)'})});}
-  this.sweep(host,isNew?350:0);
+  this.sweep(host,isNew?350:0);this.say(host,isNew,said);
   if(!isNew)host.querySelectorAll('[data-k]').forEach(e=>{if(txt[e.dataset.k]!==e.innerHTML)e.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:620,delay:+(e.dataset.d||0),fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'})});
  },
  r:{...D7D.r,
@@ -2004,7 +2013,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
    return B7D(96,176,680,0,hd7d(T.hd[0],T.hd[1],1).replace('class="hd br"','class="hd br" style="font-size:62px;line-height:70px"'))+B7D(96,336,620,0,`<p class="t" style="font-size:27px;line-height:38px">${T.intro}</p>`,'',1)+
    pickH('uc7',Object.entries(UC7).map(([k,c])=>[k,c.l]),S.uc,864,188,960)+
    `<div class="a e wx7" style="left:0;top:0;--i:2"><p class="a lb2" style="left:144px;top:544px;width:680px;font-size:24px;line-height:32px"><b style="font-weight:600;color:var(--royal)">Weather Agent</b> &nbsp;Sample brief</p>
-    <div class="a" data-k="ask" data-d="100" style="left:144px;top:586px;width:680px"><p class="bub7">${u.ask}</p></div>
+    <div class="a" style="left:144px;top:586px;width:680px"><p class="bub7"><span data-say>${u.ask}</span></p></div>
     ${cond7(u,161,776,156,232,52)}
     <div class="a" style="left:864px;top:316px;width:912px;height:513px" data-k="cr" data-d="500">${u.ad?`<img class="cre" src="assets/ads/${u.ad}" alt="${u.brand} ad" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:18px">`:`<div class="cre" style="height:100%;border-radius:18px;background-size:cover;background-position:50% ${S.uc==='auto'?72:45}%;background-image:linear-gradient(180deg,rgba(0,17,65,.6),rgba(0,17,65,0) 45%),url('${AS}${u.img}')"><p style="position:absolute;left:44px;top:32px;white-space:nowrap;color:#fff;font:300 48px/56px var(--font-sans);letter-spacing:-.02em">${u.line}</p></div>`}</div>
     <div class="a" style="left:864px;top:864px" data-k="dma" data-d="700"><p class="lb" style="color:var(--royal)">Top DMAs</p><p style="font:400 34px/42px var(--font-sans);letter-spacing:-.01em;color:var(--navy);white-space:nowrap;margin-top:4px">${u.mk.map(m=>m[0]).join(', ')}</p></div></div>`},
