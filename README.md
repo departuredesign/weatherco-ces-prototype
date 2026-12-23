@@ -19,3 +19,7 @@ Static site. Vercel framework preset: Other. The build step (`npm run build`) on
 ## Prototype 7e, "Depth" (the default since Dec 22)
 
 It opens by default. Press D to flip between it and the original (7c) on the same screen. It keeps 7c's structure, content and Sanity fields. One WebGL scene (`SKY7E` in `index.html`) draws the sky or photo, its changing light and the sheets of glass behind the text. The skies follow one day, from dawn on Who we are to golden hour on Success stories: `SC7E` gives each screen its hour, `DAY7E` holds the colors for the day, and `wx7e()` sets a brief's own weather. `scene7e()` places the glass. Remove the D key before the show.
+
+## The 7e sky (Dec 22)
+
+`skies7e.js` draws the sky: real light scattering, with thin high cirrus (Ben's pick from three). Cloud speed is `clock` in `SKY7E` (`index.html`). The last number in a brief's `wx7e()` is its fog: 0 for none, 0.5 for full overcast fog. On a computer that is too slow, the page switches to the simple gradient sky by itself. Press F to check how smoothly a computer runs it (also works in the kiosk; remove before the show). `?sky=now` opens with the simple gradient.
