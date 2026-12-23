@@ -554,7 +554,7 @@ button.ph{cursor:pointer}
 .d7c .prog7 button.on{color:var(--navy)}
 .d7c .prog7 button i{height:4px;background:rgba(15,98,254,.18);overflow:visible}.d7c .prog7 button i::after{background:var(--blue)}
 .d7c .pause7{height:80px;bottom:40px;background:var(--glass-tap);border:1.5px solid #fff;border-radius:999px;color:var(--royal);box-shadow:var(--sh-tap);z-index:3}
-.d7c img[src*="assets/site/"][alt]:not([alt$="ad"]):not([src*="brand-2ink"]):not([src*="-t.png"]):not([src*="channels/"]){filter:brightness(0);opacity:.7!important}
+.d7c img[src*="assets/site/"][alt]:not([alt$="ad"]):not([src*="site/logo/"]):not([src*="-t.png"]):not([src*="channels/"]){filter:brightness(0);opacity:.7!important}
 .d7c .twc-mindset{border:0;border-radius:999px;background:#fff;box-shadow:var(--sh-info);padding:14px 24px 14px 20px}
 .d7c .wa7 .g3 .bs b u,.d7c .wa7 .row7 .bs b u{margin-left:8px}.d7c .k7 b u{margin-left:6px}.d7c .case7 .bd b u{margin-left:4px}
 .d7c .wa7 .s0 .bs b{font-size:160px}.d7c .wa7 .s0 .bs b u{font-size:72px}
@@ -745,7 +745,7 @@ button.ph{cursor:pointer}
 .d7e button{padding:0;background:none;text-align:left}
 .d7e button:active{transform:none}
 .d7e .hdr7e{position:absolute;left:0;top:0;width:1920px;height:136px;z-index:4}
-.d7e .hdr7e .home{position:absolute;left:96px;top:24px;height:88px;display:flex;align-items:center}.d7e .hdr7e .home img{height:80px;display:block}
+.d7e .hdr7e .home{position:absolute;left:96px;top:20px;height:96px;display:flex;align-items:center}.d7e .hdr7e .home img{height:92px;display:block}
 .d7e .nav7e{position:absolute;left:560px;top:28px;height:80px;display:grid;grid-template-columns:194px 292px 268px 262px 240px}
 .d7e .nav7e button{position:relative;z-index:1;height:80px;padding:0;text-align:center;white-space:nowrap;font-size:27px;font-weight:400;color:var(--navy);transition:color .3s}
 .d7e .nav7e button[aria-current]{font-weight:600}
@@ -829,9 +829,24 @@ button.ph{cursor:pointer}
 .d7e .wx7 .cl7{font-size:25px}.d7e .wx7 .un7{font-size:25px}
 .d7e .film{transition:scale 1.2s cubic-bezier(.65,0,.2,1),translate 1.2s cubic-bezier(.65,0,.2,1),border-radius 1.2s}
 .d7e .full7 .film{scale:1.5;translate:0 -24px;border-radius:0}
-.d7e .hdr7e,.d7e .prog7,.d7e .pz{transition:opacity .6s}
-.d7e .full7~.hdr7e,.d7e .full7 .prog7,.d7e .full7 .pz{opacity:0;pointer-events:none}
-.d7e .shr7{left:1768px;top:56px;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s}
+.d7e .prog7,.d7e .pz{transition:opacity .6s}
+.d7e .full7 .prog7,.d7e .full7 .pz{opacity:0;pointer-events:none}
+/* Over the full-screen film the logo and menu stay, smaller and in white (Ben, Dec 23). The film has white and cream shots, so a navy
+   shade sits behind them. The menu's buttons keep a full-size touch area. */
+.d7e .hdr7e::before{content:"";position:absolute;left:0;top:0;width:1920px;height:232px;pointer-events:none;opacity:0;transition:opacity .8s;background:linear-gradient(rgba(0,17,65,.8),rgba(0,17,65,.66) 42%,rgba(0,17,65,.26) 76%,rgba(0,17,65,0))}
+.d7e .hdr7e .home,.d7e .nav7e{transition:transform 1.2s cubic-bezier(.65,0,.2,1)}
+.d7e .hdr7e .home{transform-origin:0 0}.d7e .nav7e{transform-origin:100% 0}
+.d7e .hdr7e .home img{transition:opacity .8s}.d7e .hdr7e .home .wh{position:absolute;left:0;top:2px;opacity:0}
+.d7e .nav7e::before,.d7e .lit::before{transition:background .8s,box-shadow .8s}
+.d7e .full7~.hdr7e::before,.d7e .full7~.hdr7e .home .wh{opacity:1}
+.d7e .full7~.hdr7e .home img:not(.wh){opacity:0}
+.d7e .full7~.hdr7e .home{transform:translate(-48px,12px) scale(.76)}
+.d7e .full7~.hdr7e .nav7e{transform:translate(48px,8px) scale(.8)}
+.d7e .full7~.hdr7e .nav7e button{color:#fff}
+.d7e .full7~.hdr7e .nav7e button::after{content:"";position:absolute;inset:-14px 0}
+.d7e .full7~.hdr7e .nav7e::before{background:rgba(255,255,255,.13)}
+.d7e .full7~.hdr7e .lit::before{background:rgba(255,255,255,.2);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1.5px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.25)}
+.d7e .shr7{left:1784px;top:944px;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s}
 .d7e .full7 .shr7{opacity:.92;pointer-events:auto;transition-delay:.8s}
 @media (prefers-reduced-motion: reduce){.d7e *{animation:none!important;transition:none!important}}
 </style>
@@ -1563,7 +1578,7 @@ const D7C={...D7B,id:'d7c',name:'Five tabs, light',label:'Prototype 7c: Five tab
  durs:{results:durP7()},
  after:{attract(){W7.i=0;W7.paused=false;wa7();sky7c()},audience(){D7E.sweep(stage,1900)}},
  screens:[['attract','1 Who we are · animated',1],...D7.screens.slice(1)],
- frame:(inner,sec)=>`${inner}${A(96,48,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:104px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer"><img src="${AS}brand-2ink.svg" alt="The Weather Company" style="height:88px;width:auto;display:block"></button>`,'z-index:2')}${tabs7(TABS7[sec-1][0])}`,
+ frame:(inner,sec)=>`${inner}${A(96,48,0,`<button data-act="home" aria-label="The Weather Company, start over" style="height:104px;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer"><img src="${AS}logo/twco-twch-full-color.svg" alt="The Weather Company and The Weather Channel" style="height:88px;width:auto;display:block"></button>`,'z-index:2')}${tabs7(TABS7[sec-1][0])}`,
  r:{...D7B.r,
   story:()=>D7.r.story().replace('class="img a desat"','class="img a desat bleed7c"')+'<div class="tl7c" aria-hidden="true"></div>',
   attract:()=>`<div class="wa7" id="wa7" data-sc="0">
@@ -1643,7 +1658,7 @@ const D7D={...D7B,id:'d7d',name:'Five tabs, clear glass',label:'Prototype 7d: Fi
  /* Persistent shell. Before the content swaps we note where each selected tile and Wired photo was, then animate from there. */
  mount(isNew,scr){
   const cur=TABS7[scr[2]-1][0];let host=stage.querySelector('#h7d');
-  if(!host){stage.innerHTML=`<div class="gnd7d"></div><div class="scr" id="h7d"></div><header class="hdr7d"><button class="home" data-act="home" aria-label="The Weather Company, start over"><img src="${AS}brand-2ink.svg" alt="The Weather Company"></button><nav class="tabs tray" data-tray="tabs" aria-label="Sections"><i class="ind"></i>${TABS7.map(([id,l])=>`<button data-go="${id}">${l.replace(/<br>/g,' ')}</button>`).join('')}</nav></header>`;host=stage.querySelector('#h7d')}
+  if(!host){stage.innerHTML=`<div class="gnd7d"></div><div class="scr" id="h7d"></div><header class="hdr7d"><button class="home" data-act="home" aria-label="The Weather Company, start over"><img src="${AS}logo/twco-twch-full-color.svg" alt="The Weather Company and The Weather Channel"></button><nav class="tabs tray" data-tray="tabs" aria-label="Sections"><i class="ind"></i>${TABS7.map(([id,l])=>`<button data-go="${id}">${l.replace(/<br>/g,' ')}</button>`).join('')}</nav></header>`;host=stage.querySelector('#h7d')}
   const ov=stage.querySelector('#idleov');if(ov)ov.remove();
   const box=el=>({left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
   const was={},wide={},txt={};
@@ -1877,7 +1892,7 @@ const U7E={back:[1040,176,784,424,26,.20],front:[912,548,556,336,26,.26]};
 const U7DIAL=[700,1284];
 const P7E={on:null};
 /* TEST (Ben, Dec 21), may be reverted: the Watch film grows to fill the screen. Set FILL7E to false to keep it a card.
-   A tap brings the menu back; another tap fills the screen again. */
+   A tap makes it small again; another tap fills the screen again. The logo and menu stay over it, small and in white. */
 const FILL7E=true,F7E={t:null,held:false};
 const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on)};
 const panes7e=()=>{const k=S.screen;
@@ -1926,7 +1941,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
   host.querySelectorAll('.thm').forEach(a=>a.animate([{transform:`rotate(${a.dataset.f*360}deg)`},{transform:`rotate(${a.dataset.p*360}deg)`}],o(a)))},
  mount(isNew,scr){
   const cur=TABS7[scr[2]-1][0];let host=stage.querySelector('#h7e');
-  if(!host){stage.innerHTML=`<div class="scr" id="h7e"></div><header class="hdr7e"><button class="home" data-act="home" aria-label="The Weather Company, start over"><img src="${AS}brand-2ink.svg" alt="The Weather Company"></button><nav class="nav7e" aria-label="Sections">${TABS7.map(([id,l])=>`<button data-go="${id}">${l.replace(/<br>/g,' ')}</button>`).join('')}<i class="lit"></i></nav></header>`;host=stage.querySelector('#h7e');host.before(SKY7E.mount())}
+  if(!host){stage.innerHTML=`<div class="scr" id="h7e"></div><header class="hdr7e"><button class="home" data-act="home" aria-label="The Weather Company, start over"><img src="${AS}logo/twco-twch-full-color.svg" alt="The Weather Company and The Weather Channel"><img class="wh" src="${AS}logo/twco-twch-white.svg" alt=""></button><nav class="nav7e" aria-label="Sections">${TABS7.map(([id,l])=>`<button data-go="${id}">${l.replace(/<br>/g,' ')}</button>`).join('')}<i class="lit"></i></nav></header>`;host=stage.querySelector('#h7e');host.before(SKY7E.mount())}
   const ov=stage.querySelector('#idleov');if(ov)ov.remove();
   const was={},txt={},fl={};host.querySelectorAll('[data-fl]').forEach(e=>fl[e.dataset.fl]=[e.offsetLeft,e.offsetWidth]);host.querySelectorAll('[data-knob]').forEach(e=>{const k=e.querySelector('.knob');was[e.dataset.knob]=[k.offsetLeft,k.offsetTop]});host.querySelectorAll('[data-k]').forEach(e=>txt[e.dataset.k]=e.innerHTML);
   const lit=stage.querySelector('.lit');stage.querySelectorAll('.nav7e button').forEach(b=>{if(b.dataset.go===cur){b.setAttribute('aria-current','page');const l=b.offsetLeft,w=b.offsetWidth,o=parseFloat(lit.style.left),ow=parseFloat(lit.style.width);lit.style.left=l+'px';lit.style.width=w+'px';if(o>=0&&o!==l&&!RM)lit.animate([{left:o+'px',width:ow+'px'},{left:l+'px',width:w+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.3,1)'})}else b.removeAttribute('aria-current')});
@@ -1949,7 +1964,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
     return `<div class="sc">${In(96,410,600,.1,hd7d(G.hd[0],G.hd[1],1))}${In(96,622,500,.3,`<p class="t" style="font-size:29px;line-height:40px;color:var(--navy)">Our active app audience engages with us directly on ${a[0]}${a[1]} of days each month.</p>`)}<div class="a in" style="left:0;top:0;animation-delay:.15s">${b?dial7e(x1+63,333,414,Math.min(1,(parseFloat(a[0])||0)/100),face(a[0],a[1],'of days each month'),'u7',30)+src(x1,a[3])+dial7e(x2+63,333,414,1,face(b[0],b[1],b[2]),'v7',24,k)+src(x2,b[3]):dial7e(x2+63,333,414,Math.min(1,(parseFloat(a[0])||0)/100),face(a[0],a[1],'of days each month'),'u7',30)+src(x2,a[3])}</div></div>`}
    if(s.k==='results')return `<div class="sc">${In(96,216,1700,.1,hd7d(C.hd[0],C.hd[1]))}${pts7((v,u,z)=>N7e(v,u,z),320,220)}</div>`;
    return `<div class="sc"><div class="a film in"${FILL7E?' data-act="fill7"':''} style="animation-delay:.2s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`}).join('')}</div>
-   ${FILL7E?'<button class="a rnd shr7" data-act="fill7" aria-label="Make the film smaller and show the menu"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#002D9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8H4M18 26v-8h8M12 12 4 4M18 18l8 8"/></svg></button>':''}<button class="a rnd pz" id="pause7" data-act="pause7" aria-label="Pause">${IC7D.pause}</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`},
+   ${FILL7E?'<button class="a rnd shr7" data-act="fill7" aria-label="Exit full screen"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#002D9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8H4M18 26v-8h8M12 12 4 4M18 18l8 8"/></svg></button>':''}<button class="a rnd pz" id="pause7" data-act="pause7" aria-label="Pause">${IC7D.pause}</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`},
   work:()=>{const w=S.wk,T=T7.work,[h1,h2]=split7d(T[w].hd),f=FMT7[S.fmt],c=IMADS[S.imi%IMADS.length]||IMADS[0],F=Object.entries(FMT7).filter(([,x])=>!x.hide);
    return B7D(96,196,1000,0,`<div data-k="hd">${hd7d(h1,h2)}</div>`)+pickH('wk7',['on','off','data'].map(k=>[k,T[k].btn]),w,1104,188,720)+
    (w==='on'?B7D(96,316,640,0,`<p class="t" style="font-size:27px;line-height:39px">${T.on.intro}</p>`,'',1)+
