@@ -59,6 +59,9 @@ function asset(url, where = 'site', { png = false, keepColor = false } = {}) {
   return 'cms/' + name;
 }
 
+/* A number setting: whole, inside its limits, or null (the page then uses its built-in value). */
+const setting = (v, min, max) => (Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : null);
+
 function need(doc, name) {
   if (!doc) throw new Error(`Missing published document: ${name}. Publish it in the Studio.`);
   return doc;
@@ -101,6 +104,7 @@ function transform(r) {
 
   return {
     builtAt: new Date().toISOString(),
+    kiosk: { wait: setting(r.kiosk?.idleWait, 15, 300), count: setting(r.kiosk?.idleCountdown, 5, 30) },
     tabs: [who.tabLabel, work.tabLabel, wired.tabLabel, act.tabLabel, succ.tabLabel].map(lines),
     who: { users: loop(who.monthlyUsers), usage: loop(who.usage), results: loop(who.proofPoints), showResults: who.showProofPoints !== false, vid: esc(who.videoLabel) },
     work: { ey: esc(work.eyebrow), fmt,

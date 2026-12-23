@@ -28,6 +28,7 @@ Set `CMS_OPTIONAL=1` to build anyway with whatever `content.js` is already there
 | 4. Weather in action | Headline, intro, footnote, and the ordered list of use cases |
 | Use case | One brief for the Weather Agent: question, audience, three weather conditions (value, unit, label, ring fill), top DMAs, switch on, mindset, channels, creative |
 | 5. Success stories | Headline and the ordered list of stories |
+| Kiosk settings | Seconds without a touch before "Still exploring?" (45; 15 to 300), and how long its dial counts down (10; 5 to 30). Out-of-range numbers are pulled to the nearest limit, and an empty field uses the default |
 | Success story | Brand, industry, headlines, card stat, story stat, summary, photo, logo |
 
 Proof points: the last stat in the list stays on screen, large, on the left. The others take turns on the right, in list order.

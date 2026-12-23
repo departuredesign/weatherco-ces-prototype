@@ -1,4 +1,5 @@
 {
+  "kiosk": *[_id == "kioskSettings"][0]{idleWait, idleCountdown},
   "who": *[_id == "whoWeAre"][0]{tabLabel, showProofPoints, videoLabel,
     monthlyUsers{progressLabel, eyebrow, headline, headlineBold, stats[]{value, unit, label, source}},
     usage{progressLabel, eyebrow, headline, headlineBold, stats[]{value, unit, label, source}},

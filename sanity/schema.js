@@ -226,3 +226,14 @@
     { name: 'stories', type: 'array', of: [{ type: 'reference', to: [{ type: 'successStory' }] }], description: 'Drag to reorder' }
   ]
 }
+
+{
+  name: 'kioskSettings',
+  title: 'Kiosk settings',
+  type: 'document',
+  fields: [
+    { name: 'title', type: 'string', readOnly: true, initialValue: 'Idle prompt timing', description: 'Only names this document in the Studio' },
+    { name: 'idleWait', title: 'Seconds before "Still exploring?"', type: 'number', initialValue: 45, description: 'How long the screen can go untouched before the prompt appears. 15 to 300. It never appears while a film is playing.', validation: (Rule) => Rule.required().integer().min(15).max(300) },
+    { name: 'idleCountdown', title: 'Seconds on the countdown dial', type: 'number', initialValue: 10, description: 'How long the dial counts before the touchscreen starts over. 5 to 30.', validation: (Rule) => Rule.required().integer().min(5).max(30) }
+  ]
+}

@@ -25,7 +25,7 @@ Sanity publish -> Vercel build -> release.json + files        (public, same URL 
 
 ## What `?kiosk` changes in the page
 
-Only Prototype 7e, no bar, no cursor. (D flips to the original, 7c, until it's removed before the show; an idle reset, a reload or a restart goes back to 7e.) Idle reset is on: after 45 s untouched, the page steps back into the sky and a "Still exploring?" dial
+Only Prototype 7e, no bar, no cursor. (D flips to the original, 7c, until it's removed before the show; an idle reset, a reload or a restart goes back to 7e.) Idle reset is on: after 45 s untouched (both times are set in Sanity, *Kiosk settings*), the page steps back into the sky and a "Still exploring?" dial
 counts down 10 s, then it starts over from attract; a touch anywhere brings the page back as it was (not while a film is playing; the looping IM examples don't count as one). Pinch zoom, long-press menus, right-click, text selection and
 drag are blocked. Every 30 s it posts `{screen, idleMs, film}` to `/api/heartbeat`; if the agent answers
 `reload: true` (a new release was swapped in) it reloads.
@@ -68,7 +68,7 @@ Remote and choose *See results* (or go to `http://<the NUC's Tailscale address>:
 busiest hours, visits per day, films, and what people opened. *Download spreadsheet* gives one row per visit;
 *Print or save PDF* makes a copy to share.
 
-- **What a visit is.** First touch until 55 s untouched (the same moment idle reset starts over). A film someone started
+- **What a visit is.** First touch until idle reset starts over: 55 s untouched, or the two times in *Kiosk settings* added together. A film someone started
   counts as activity while it plays. Length runs from the first touch to the last touch or film. People who use the screen
   back to back count as one visit. It records no names, images or anything else about the person.
 - **Testing stays out of the show numbers.** Only visits on the show days count (`showStart` to `showEnd` in
