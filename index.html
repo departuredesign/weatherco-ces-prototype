@@ -2224,6 +2224,7 @@ const NET={open:false,msg:['','']};
 if(KIOSK){
  document.documentElement.classList.add('kiosk');document.body.classList.add('kiosk','nobar');
  idleOn=true;$('#idle').checked=true;
+ poke(); /* count from the moment the page opens, not from the first touch */
  let lastTouch=Date.now();
  addEventListener('pointerdown',()=>{lastTouch=Date.now()},true);
  /* A mouse (testing without the touch display) shows the cursor; it hides again after 5 s still or on a touch. */
