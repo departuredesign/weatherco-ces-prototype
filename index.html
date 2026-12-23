@@ -851,6 +851,13 @@ button.ph{cursor:pointer}
 .d7e .full7~.hdr7e .lit::before{background:rgba(255,255,255,.2);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1.5px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.25)}
 .d7e .shr7{left:1784px;top:944px;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s}
 .d7e .full7 .shr7{opacity:.92;pointer-events:auto;transition-delay:.8s}
+.d7e #h7e{transition:opacity .6s var(--ez),scale .9s var(--ez)}
+.d7e #h7e.away7{opacity:0;scale:.985;pointer-events:none}
+/* the prompt after 45 s untouched: the page steps back into its own sky and one dial counts the 10 s left */
+.still7{position:absolute;inset:0;z-index:5;animation:still7 .7s cubic-bezier(.2,.8,.2,1) .25s both;transition:opacity .35s}
+.still7.out{opacity:0}
+.still7 .hd{font-size:104px;line-height:112px}
+@keyframes still7{from{opacity:0}}
 @media (prefers-reduced-motion: reduce){.d7e *{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -2123,16 +2130,36 @@ stage.addEventListener('click',e=>{
 });
 
 /* ---------- idle reset (off by default) ---------- */
-let idleOn=false,idleT=null,idleCd=null;
+let idleOn=false,idleT=null,idleCd=null;const IDLE_S=10;
 function poke(){clearTimeout(idleT);if(idleOn)idleT=setTimeout(showIdle,45000)}
 function showIdle(){
  if(S.screen==='attract'||[...stage.querySelectorAll('video')].some(v=>!v.paused&&!v.ended&&!v.loop)){poke();return} /* a film; the looping IM examples don't count */
+ if(S.dir==='d7e')return still7e();
  const o=document.createElement('div');o.className='idle';o.id='idleov';
  o.innerHTML=`<div class="twc-card idlecard"><p class="headline-2" style="margin:0">Still here?</p><p class="tb">Tap anywhere to keep going.</p><p class="twc-source" id="icd">Starting over in 10</p><div>${btn('Keep going','data-act="keep"')}</div></div>`;
  o.dataset.act='keep';stage.appendChild(o);let n=10;
- idleCd=setInterval(()=>{n--;const el=$('#icd');if(el)el.textContent='Starting over in '+n;if(n<=0){hideIdle();if(SHOWN[0]==='d7e')S.dir='d7e';startOver()}},1000);
+ idleCd=setInterval(()=>{n--;const el=$('#icd');if(el)el.textContent='Starting over in '+n;if(n<=0)idleOver()},1000);
 }
-function hideIdle(re){clearInterval(idleCd);const o=$('#idleov');if(o)o.remove();if(re)poke()}
+function idleOver(){hideIdle();if(SHOWN[0]==='d7e')S.dir='d7e';startOver()}
+function hideIdle(re){clearInterval(idleCd);const o=$('#idleov');if(o){if(o.close7)o.close7();else o.remove()}if(re)poke()}
+/* 7e: no card and no scrim. The page fades back into the sky it already stands on, its glass glides together into one round
+   sheet, and a dial on it fills clockwise over the 10 s. The menu stays, so people see their place is held. */
+function still7e(){
+ const host=$('#h7e'),x=U7DIAL[1],o=document.createElement('div');o.className='still7';o.id='idleov';
+ o.innerHTML=`<div class="a" style="left:96px;top:388px;width:1000px">${hd7d('Still','exploring?',1)}<p style="font:400 36px/48px var(--font-sans);color:var(--navy);margin-top:32px;">Touch anywhere<br>to pick up where you left off.</p></div>
+  ${dial7e(x+63,333,414,1,`<span class="n" style="font-size:184px"><span id="icd">${IDLE_S}</span><u>s</u></span><span style="margin-top:16px;color:var(--navy);font:400 26px/34px var(--font-sans)">until we start over</span>`,'i7')}`;
+ stage.appendChild(o);host.classList.add('away7');SKY7E.set(scene7e()[0],[[x,270,540,540,270,.26]]);
+ /* the ring is the countdown, so it runs even with reduced motion. One loop moves the blue and its marker, so they never drift apart */
+ const arcs=[...o.querySelectorAll('.arc')],thm=o.querySelector('.thm'),c=parseFloat(arcs[0].getAttribute('stroke-dasharray')),t0=performance.now();
+ const turn=()=>{const p=Math.min(1,(performance.now()-t0)/(IDLE_S*1000));arcs.forEach(a=>a.setAttribute('stroke-dashoffset',c*(1-p)+(p?0:1)));thm.style.transform=`rotate(${p*360}deg)`;if(o.isConnected&&p<1&&!o.classList.contains('out'))requestAnimationFrame(turn)};turn();
+ let n=IDLE_S,held=false;
+ idleCd=setInterval(()=>{n--;if(n<=0)return idleOver();$('#icd').textContent=n},1000);
+ /* the overlay fades out; after a touch it stays on top until the finger lifts, so that touch opens nothing underneath */
+ o.close7=()=>{o.removeAttribute('id');o.classList.add('out');if(!held)o.style.pointerEvents='none';setTimeout(()=>o.remove(),held?10000:400);
+  if(host.isConnected&&S.dir==='d7e'){host.classList.remove('away7');if(S.screen!=='attract')SKY7E.set(...scene7e())}};
+ o.addEventListener('pointerdown',()=>{if(held)return;held=true;hideIdle(true);
+  ['pointerup','pointercancel'].forEach(e=>addEventListener(e,()=>setTimeout(()=>o.remove(),400),{once:true}))});
+}
 stage.addEventListener('pointerdown',poke,true);
 
 /* ---------- switcher bar ---------- */
