@@ -31,7 +31,7 @@ Set `CMS_OPTIONAL=1` to build anyway with whatever `content.js` is already there
 | Kiosk settings | Seconds without a touch before "Still exploring?" (45; 15 to 300), and how long its dial counts down (10; 5 to 30). Out-of-range numbers are pulled to the nearest limit, and an empty field uses the default |
 | Success story | Brand, industry, headlines, card stat, story stat, summary, photo, logo |
 
-Proof points: the last stat in the list stays on screen, large, on the left. The others take turns on the right, in list order.
+Proof points: the last stat in the list stays on screen on the left, as a sentence. The others take turns on the right with a big number, in list order. **Slider word** is the word shown for a stat on the slider; when it is empty, the built-in word for that claim is used, or the number.
 
 To preview new wording or layouts before publishing in Sanity, add `?builtin` to the address. The page then uses the
 built-in copy in `index.html`.

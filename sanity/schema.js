@@ -6,7 +6,8 @@
     { name: 'value', type: 'string', description: 'The number as shown, e.g. 120, #1, +15.7' },
     { name: 'unit', type: 'string', description: 'Shown smaller after the number, e.g. M+, %, x' },
     { name: 'label', type: 'string' },
-    { name: 'source', type: 'string', description: 'Shown under the stat. Leave empty for none.' }
+    { name: 'source', type: 'string', description: 'Shown under the stat. Leave empty for none.' },
+    { name: 'shortLabel', title: 'Slider word', type: 'string', description: 'Proof points only: one word for the slider, e.g. Accuracy. Leave empty to show the number.' }
   ]
 }
 

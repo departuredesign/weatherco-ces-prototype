@@ -29,7 +29,7 @@ const flag = (n) => { const i = args.indexOf(n); return i < 0 ? null : (args[i +
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); // **bold**
 const lines = (s) => esc(s).replace(/\n/g, '<br>');
-const stat = (s) => [esc(s?.value), esc(s?.unit), esc(s?.label), esc(s?.source)];
+const stat = (s) => [esc(s?.value), esc(s?.unit), esc(s?.label), esc(s?.source), '', esc(s?.shortLabel)];
 const decimals = (n) => { const m = String(n ?? '').match(/\.(\d+)/); return m ? m[1].length : 0; };
 
 async function fetchContent() {

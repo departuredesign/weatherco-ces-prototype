@@ -3,7 +3,7 @@
   "who": *[_id == "whoWeAre"][0]{tabLabel, showProofPoints, videoLabel,
     monthlyUsers{progressLabel, eyebrow, headline, headlineBold, stats[]{value, unit, label, source}},
     usage{progressLabel, eyebrow, headline, headlineBold, stats[]{value, unit, label, source}},
-    proofPoints{progressLabel, eyebrow, headline, headlineBold, stats[]{value, unit, label, source}}},
+    proofPoints{progressLabel, eyebrow, headline, headlineBold, stats[]{value, unit, label, source, shortLabel}}},
   "work": *[_id == "howToWork"][0]{tabLabel, eyebrow, onPlatformButton, onPlatformHeadline, onPlatformIntro,
     formats[]{key, label, tag, description, hidden},
     imCreatives[]{title, group, note, hidden, "video": video.asset->url, "poster": poster.asset->url},

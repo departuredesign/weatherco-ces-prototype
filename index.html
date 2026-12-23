@@ -817,12 +817,11 @@ button.ph{cursor:pointer}
 .d7e .filmov7 .fr{border-radius:12px}
 .d7e .big7 .hd{font-size:84px;line-height:94px}
 .d7e .prog7 button:focus-visible{outline:none}
-.d7e .fix7{left:96px;top:372px;width:640px}.d7e .turn7{left:784px;top:372px;width:1040px;height:520px}
-.d7e .fix7 .n{color:var(--royal);margin-left:-10px}
-.d7e .fix7 .lb{font-size:44px;line-height:54px;color:var(--navy);margin-top:32px;text-wrap:balance}
-.d7e .p7{left:64px;right:64px;top:40px}.d7e .p7 .lb{font-size:36px;line-height:46px;color:var(--navy);margin-top:34px;max-width:none}
-.d7e .pts7 .so{margin-top:8px}
-.d7e .idx7{left:40px;right:40px;bottom:16px;height:104px}
+.d7e .fix7{left:96px;top:402px;width:500px}.d7e .turn7{left:784px;top:372px;width:1040px;height:412px}
+.d7e .fix7 .say{font:300 60px/70px var(--font-sans);letter-spacing:-.02em;color:var(--navy)}.d7e .fix7 .say strong{font-weight:600;color:var(--royal);white-space:nowrap}
+.d7e .p7{left:64px;right:40px;top:32px}.d7e .p7 .n{height:250px;line-height:216px;margin-left:-8px}.d7e .p7 .lb{font-size:36px;line-height:46px;color:var(--navy);max-width:none}
+.d7e .pts7 .so{font-size:24px;line-height:32px;margin-top:8px}.d7e .fix7 .so{margin-top:22px}
+.d7e .idx7{left:0;right:0;top:420px;height:104px}
 .d7e .idx7 button{height:104px;padding-bottom:30px;text-align:center;font-size:27px;color:var(--navy);transition:color .3s}.d7e .idx7 button[aria-pressed=true]{font-weight:600;color:var(--royal)}
 .d7e .idx7 .groove{left:calc(50%/var(--n));right:calc(50%/var(--n));top:79px;height:2px}
 .d7e .idx7 .knob{left:calc(100%*(var(--on) + .5)/var(--n) - 14px);top:66px;width:28px;height:28px;transition:left .6s cubic-bezier(.3,.9,.3,1)}
@@ -1391,7 +1390,9 @@ const FMT7={
    Set SHOW_RESULTS7=true to restore it in 7 (tab) and 7b/7c (loop). */
 const SHOW_RESULTS7=CMS?CMS.who.showResults:true; /* Dec 18: back on as Proof points (TWC feedback doc). Demographics from Audience Key Demographics still to add. */
 /* The last claim stays on screen, large, while the others take turns (Ben, Dec 22) */
-const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 2021–2024'],['4','x','nearly 4x more accurate than our next closest competitor','ForecastWatch, 2021–2024'],['Top 10','','most trusted brand in America','Morning Consult'],['100','TB','of data daily',''],['25','B+','daily forecasts',''],['2.2','B','locations spanned by our data',''],['#1','','Weather is the largest factor influencing consumer demand','NRF']];
+const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 2021–2024','','Accuracy'],['4','x','nearly 4x more accurate than our next closest competitor','ForecastWatch, 2021–2024','','Lead'],['Top 10','','most trusted brand in America','Morning Consult','','Trust'],['100','TB','of data daily','','','Data'],['25','B+','daily forecasts','','','Forecasts'],['2.2','B','locations spanned by our data','','','Locations'],['#1','','Weather is the largest factor influencing consumer demand','NRF','','Demand']];
+/* the slider words in 7e: from Sanity, else the built-in word for the same claim, else the number itself */
+const WORD7=Object.fromEntries(CLAIMS7.map(c=>[c[2],c[5]])),word7=([v,u,l,,,w])=>w||WORD7[l]||v+u;
 const SZ7=AS+'twc-gtm-sizzle.mp4',SZP7=AS+'twc-gtm-sizzle-poster.jpg';
 const VID7=[{l:'Advertising portfolio',poster:'twc-gtm-sizzle-poster.jpg',src:'twc-gtm-sizzle.mp4'}];
 /* Interactive Marquee showcase: full-screen app recordings from TWC (Dec 21 selects; Moana 2 left out at Disney's request). Sanity's Interactive Marquee creative list replaces these. */
@@ -1549,6 +1550,10 @@ function turn7(){clearTimeout(P7.t);const root=$('#wa7'),on=WA7[W7.i].k==='resul
 /* num(value, unit, size) draws a number in the look of the version */
 const pts7=(num,big,mid)=>{const {fix,pts}=proof7(),txt=([v,u,l,so],n,c='')=>`${num(v,u,n)}<span class="lb${c}">${l}</span>${so?`<span class="so">${so}</span>`:''}`;
  return `<div class="pts7" style="--n:${pts.length};--on:${P7.i}">${fix?`<div class="fix7 in" style="animation-delay:.3s">${txt(fix,big)}</div>`:''}<div class="turn7 in" style="animation-delay:.45s">${pts.map((p,i)=>`<div class="p7${i===P7.i?' on':''}" aria-hidden="${i!==P7.i}">${txt(p,mid)}</div>`).join('')}<div class="idx7"><i class="groove"></i><i class="knob"></i>${pts.map(([v,u,l],i)=>`<button data-act="pt7" data-v="${i}" aria-pressed="${i===P7.i}" aria-label="${v}${u} ${l}">${v}${u}</button>`).join('')}</div></div></div>`};
+/* 7e (Ben, Dec 23: a big #1 next to a #1 stat was bothering him): the fixed claim is a sentence and only the turning ones have a big number */
+const say7=([v,u,l])=>/largest factor/i.test(l)?l.replace(/largest factor/i,'<strong>$&</strong>'):`<strong>${v}${u}</strong> ${l}`;
+const pts7e=num=>{const {fix,pts}=proof7(),so=s=>s?`<span class="so">${s}</span>`:'';
+ return `<div class="pts7" style="--n:${pts.length};--on:${P7.i}">${fix?`<div class="fix7 in" style="animation-delay:.3s"><p class="say">${say7(fix)}</p>${so(fix[3])}</div>`:''}<div class="turn7 in" style="animation-delay:.45s">${pts.map((p,i)=>`<div class="p7${i===P7.i?' on':''}" aria-hidden="${i!==P7.i}">${num(p[0],p[1],240)}<span class="lb">${p[2]}</span>${so(p[3])}</div>`).join('')}<div class="idx7"><i class="groove"></i><i class="knob"></i>${pts.map((p,i)=>`<button data-act="pt7" data-v="${i}" aria-pressed="${i===P7.i}" aria-label="${word7(p)}: ${p[0]}${p[1]} ${p[2]}">${word7(p)}</button>`).join('')}</div></div></div>`};
 /* a direction can hold a slide longer (durs) */
 const dur7=j=>(D().durs||{})[WA7[j].k]||WA7[j].dur;
 function wa7(){const root=$('#wa7');if(!root)return;clearTimeout(W7.t);
@@ -1908,7 +1913,7 @@ const P7E={on:null};
 const FILL7E=true,F7E={t:null,held:false};
 const fill7e=on=>{const h=document.querySelector('#h7e');if(!h||h.classList.contains('full7')===on)return;h.classList.toggle('full7',on)};
 const panes7e=()=>{const k=S.screen;
- if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?(WHO7.usage.stats.length>1?U7DIAL:U7DIAL.slice(1)).map(x=>[x,270,540,540,270,.26]):s==='results'?[[...(proof7().fix?[784,372,1040]:[96,372,1728]),520,26,.26]]:[]]}
+ if(k==='attract'){const s=WA7[W7.i].k;return [SC7E[s]||SC7E.users,s==='users'?(WHO7.users.stats.length>1?[U7E.back,U7E.front]:[U7E.back]):s==='usage'?(WHO7.usage.stats.length>1?U7DIAL:U7DIAL.slice(1)).map(x=>[x,270,540,540,270,.26]):s==='results'?[[...(proof7().fix?[784,372,1040]:[96,372,1728]),412,26,.26]]:[]]}
  if(k==='work')return S.wk==='on'?[SC7E.on,[[856,372,968,560,26,.26]]]:S.wk==='off'?[SC7E.off,[]]:[SC7E.data,[[912,332,912,664,26,.26]]];
  if(k==='wired'){const m=S.mind7,n=Object.keys(MIND7).indexOf(m);
   return [SC7E.wired,[[496+272*n,424,512,480,26,.26]]]}
@@ -1982,7 +1987,7 @@ const D7E={...D7D,id:'d7e',name:'Five tabs, depth',label:'Prototype 7e: Five tab
    if(s.k==='usage'){const a=G.stats[0]||['43','%'],b=G.stats[1],[x1,x2]=U7DIAL,k=b?Math.max(1,Math.min(12,Math.round(parseFloat(b[0])||1))):0,
      face=(v,u,l)=>`${N7e(v,u,184)}<span class="lb" style="margin-top:16px;max-width:330px;color:var(--navy);font-size:26px;line-height:34px;text-wrap:balance">${l}</span>`,src=(x,t)=>t?`<span class="so a" style="left:${x}px;top:828px;width:540px;text-align:center">${t}</span>`:'';
     return `<div class="sc">${In(96,410,600,.1,hd7d(G.hd[0],G.hd[1],1))}${In(96,622,500,.3,`<p class="t" style="font-size:29px;line-height:40px;color:var(--navy)">Our active app audience engages with us directly on ${a[0]}${a[1]} of days each month.</p>`)}<div class="a in" style="left:0;top:0;animation-delay:.15s">${b?dial7e(x1+63,333,414,Math.min(1,(parseFloat(a[0])||0)/100),face(a[0],a[1],'of days each month'),'u7',30)+src(x1,a[3])+dial7e(x2+63,333,414,1,face(b[0],b[1],b[2]),'v7',24,k)+src(x2,b[3]):dial7e(x2+63,333,414,Math.min(1,(parseFloat(a[0])||0)/100),face(a[0],a[1],'of days each month'),'u7',30)+src(x2,a[3])}</div></div>`}
-   if(s.k==='results')return `<div class="sc">${In(96,216,1700,.1,hd7d(C.hd[0],C.hd[1]))}${pts7((v,u,z)=>N7e(v,u,z),320,220)}</div>`;
+   if(s.k==='results')return `<div class="sc">${In(96,216,1700,.1,hd7d(C.hd[0],C.hd[1]))}${pts7e(N7e)}</div>`;
    return `<div class="sc"><div class="a film in"${FILL7E?' data-act="fill7"':''} style="animation-delay:.2s"><video class="szv" src="${SZ7}" poster="${SZP7}" muted playsinline preload="auto"></video></div></div>`}).join('')}</div>
    ${FILL7E?'<button class="a rnd shr7" data-act="fill7" aria-label="Exit full screen"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#002D9C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8H4M18 26v-8h8M12 12 4 4M18 18l8 8"/></svg></button>':''}<button class="a rnd pz" id="pause7" data-act="pause7" aria-label="Pause">${IC7D.pause}</button><nav class="prog7" aria-label="Who we are">${WA7.map((s,j)=>`<button data-act="wa7" data-v="${j}"><i></i>${s.l}</button>`).join('')}</nav>`},
   work:()=>{const w=S.wk,T=T7.work,[h1,h2]=split7d(T[w].hd),f=FMT7[S.fmt],c=IMADS[S.imi%IMADS.length]||IMADS[0],F=Object.entries(FMT7).filter(([,x])=>!x.hide);
