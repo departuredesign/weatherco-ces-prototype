@@ -30,6 +30,11 @@ counts down 10 s, then it starts over from attract; a touch anywhere brings the 
 drag are blocked. Every 30 s it posts `{screen, idleMs, film}` to `/api/heartbeat`; if the agent answers
 `reload: true` (a new release was swapped in) it reloads.
 
+## Setup guide for The Weather Company
+
+`setup/index.html` is the booth team's guide, live at `/setup` on the site. It's public, so keep passwords, remote access
+and monitoring details out of it. It isn't part of `release.json`, so changing it never updates the booth.
+
 ## Getting online at the booth
 
 Ethernet is the default: plug in a cable and it's online, no setup. Without a cable, the install crew can join Wi-Fi from
