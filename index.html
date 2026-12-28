@@ -266,6 +266,7 @@ button.ph{cursor:pointer}
 .im7 .wx{height:170px;background:linear-gradient(180deg,rgba(6,22,63,.0),#06163f 30%);padding:18px 22px;color:#fff}
 .im7row{display:flex;align-items:center;gap:28px}
 .phone7.imv{width:290px;height:598px}
+.phone7 .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .phone7.imv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#dfe6ee}
 .imcap7{width:380px;margin-left:20px}
 .imcap7 .tb{font-size:24px;line-height:1.35}
@@ -699,7 +700,6 @@ button.ph{cursor:pointer}
 .d7d .app7{padding:52px 22px 0}.d7d .app7 .t{font:300 104px/1 var(--font-sans);color:#fff;letter-spacing:-.04em;margin-left:-4px}.d7d .app7 .c{font-weight:400;opacity:1!important;font-size:22px}
 .d7d .app7 .hr{height:auto;background:none;margin-top:24px;padding:18px 0;border-top:1px solid rgba(255,255,255,.28);font:400 20px/1.4 var(--font-sans)}.d7d .app7 .hr span{display:grid}.d7d .app7 .hr b{font-weight:500;font-size:24px}
 .d7d .phone7 .adimg{position:absolute;left:22px;right:22px;bottom:22px;width:260px;height:auto;max-height:260px;object-fit:cover;border-radius:20px;display:block}
-.d7d .spon{margin-top:28px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.14)}.d7d .spon p{padding:14px 14px;white-space:nowrap;letter-spacing:-.01em;font:500 20px/26px var(--font-sans);background:#c8102e;color:#fff}.d7d .spon div{display:flex;justify-content:space-between;padding:16px 18px;font:400 20px/1.4 var(--font-sans)}.d7d .spon b{font-weight:500;font-size:24px;display:block}
 .d7d .rows>div{border-top:1px solid var(--hair)}
 .d7d .pager{display:flex;align-items:flex-end;gap:14px;height:28px}.d7d .pager i{width:2px;height:12px;background:var(--tick)}.d7d .pager i.on{width:3px;height:28px;background:var(--blue)}
 .d7d .ph7{gap:14px 20px}.d7d .ph7 img{height:150px;border-radius:18px}.d7d .ph7 b,.d7e .ph7 b{font-weight:500;color:var(--navy)}.d7d .ph7 small{color:var(--mute)}.d7d .ph7 p{margin-top:6px}
@@ -1406,12 +1406,14 @@ const IMADS=[
  {v:'im/energizer.mp4',p:'im/energizer.jpg',t:'Energizer Power Disruption',g:'Index',n:'A power disruption index, timely during this winter’s super El Niño.'},
  {v:'im/pressure.mp4',p:'im/pressure.jpg',t:'Pressure',g:'Entertainment',n:'A film about the importance of meteorology, featured in The Weather Channel app.'}];
 const IMNOTE7='Animations made in-house from clients’ static assets.';
+/* Sponsorships: the allergy forecast phone from TWC's 2026 product deck, slide 40 (Ben, Dec 28) */
+const SPONS7='<img class="shot" src="assets/ads/allergy-sponsorship.jpg" alt="Allergy forecast in The Weather Channel app, sponsored by Amazon Pharmacy">';
 const slot7=(ad,alt,st='')=>`<div class="adslot7" style="${st}"><span class="bl" style="background-image:url('assets/ads/${ad}')"></span><img src="assets/ads/${ad}" alt="${alt}"></div>`;
 const appTop=(t,c)=>`<div class="app7"><div class="c" style="opacity:.7;margin:0 0 8px">Tampa, FL</div><div class="t">${t}</div><div class="c">${c}</div>`;
 function device7(k){
  if(k==='im'){const c=IMADS[S.imi%IMADS.length]||IMADS[0];return `<div class="im7row"><button class="sidearrow" data-act="im7" data-v="-1" aria-label="Previous creative">‹</button><div class="phone7 imv"><div class="scrn"><video src="assets/ads/${c.v}"${c.p?` poster="assets/ads/${c.p}"`:''} autoplay muted loop playsinline preload="auto" aria-label="${c.t} Interactive Marquee"></video></div></div><button class="sidearrow" data-act="im7" data-v="1" aria-label="Next creative">›</button><div class="imcap7"><p class="grp7" style="margin:0">${c.g}</p><p class="h3" style="margin:12px 0 0">${c.t}</p><p class="tb" style="margin:12px 0 0">${c.n}</p><div class="cdots" style="margin-top:28px">${IMADS.map((_,i)=>`<i class="${i===S.imi?'on':''}"></i>`).join('')}</div>${/animation/i.test(c.g)?`<p class="src7">${IMNOTE7}</p>`:''}</div></div>`}
  if(k==='display')return `<div class="phone7"><div class="scrn">${appTop('74°','Partly sunny')}<div class="hr"><span>1PM 74°</span><span>2PM 75°</span><span>3PM 76°</span></div>${slot7('ad-ecoflow.jpg','EcoFlow ad','height:220px;margin-top:6px')}<div class="card"></div><div class="card"></div></div></div></div>`;
- if(k==='spons')return `<div class="phone7"><div class="scrn">${appTop('70°','Sunny weekend')}<div style="margin-top:22px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.1)"><div style="padding:12px 16px;font:500 14px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;background:#c8102e;color:#fff">Grilling forecast · presented by Grill Mates</div><div style="display:flex;justify-content:space-between;padding:16px;font:500 18px/1.5 var(--font-sans)"><span>Sat<br><b style="font-size:26px">Ideal</b></span><span>Sun<br><b style="font-size:26px">Great</b></span><span>Mon<br><b style="font-size:26px">Fair</b></span></div></div><div class="card"></div><div class="card"></div></div></div></div>`;
+ if(k==='spons')return `<div class="phone7 imv"><div class="scrn">${SPONS7}</div></div>`;
  if(k==='aud')return `<div style="display:flex;align-items:center;gap:40px"><div class="phone7"><div class="scrn">${appTop('70°','Sunny weekend')}<div class="hr"><span>Sat 70°</span><span>Sun 72°</span><span>Mon 68°</span></div>${slot7('ad-grillmates.jpg','McCormick Grill Mates ad','height:220px;margin-top:6px')}<div class="card"></div></div></div></div><div class="aud7"><small>Audience</small><b>Weekend grillers</b><small>Signal</small><b>Sunny, 68 to 71°F</b><small>Where</small><b>High-index ZIPs</b></div></div>`;
  if(k==='wt')return `<div style="display:flex;align-items:center;gap:40px"><div class="phone7"><div class="scrn">${appTop('91°','Hot and humid')}<div class="hr"><span>1PM 91°</span><span>2PM 93°</span><span>3PM 94°</span></div>${slot7('ad-elf-sunscreen.jpg','e.l.f. SKIN ad','height:220px;margin-top:6px')}<div class="card"></div></div></div></div><div class="aud7"><small>Your audience</small><b>Beauty shoppers</b><small>Weather signal</small><b>UV index high, 90°F+</b><small>Creative served</small><b>Sun-care version</b></div></div>`;
  if(k==='pmp')return `<div class="pmp7"><p class="grp7" style="margin:0 0 8px">Private marketplace deal</p>${[['Inventory','The Weather Channel app and weather.com'],['Deal type','PMP or programmatic guaranteed'],['Audience','Weather and first-party segments'],['Trigger','Optional: live with the forecast']].map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join('')}</div>`;
@@ -1656,11 +1658,11 @@ const dial7d=()=>{const [v,u]=WHO7.usage.stats[0]||['43','%'],P=Math.max(0,Math.
  ${ticks7d(320,280,300,100,P,0,360)}<circle cx="320" cy="320" r="244" fill="url(#f7d)" filter="url(#s7d)"/><circle cx="320" cy="320" r="243" fill="none" stroke="#fff" stroke-width="2"/>${needle7d(320,258,312,P*360,0)}</svg>
  <div class="num">${n7d(v,u)}<span class="lb">of days each month</span></div></div>`};
 const app7d=(t,c,hrs)=>`<div class="app7"><div class="c" style="margin:0 0 6px">Tampa, FL</div><div class="t">${t}</div><div class="c">${c}</div>${hrs?`<div class="hr">${hrs.map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('')}</div>`:''}</div>`;
-const AD7D={display:['ad-ecoflow.jpg','EcoFlow ad'],spons:['ad-grillmates.jpg',''],aud:['ad-grillmates.jpg','McCormick Grill Mates ad'],wt:['ad-elf-sunscreen.jpg','e.l.f. SKIN ad']};
+const AD7D={display:['ad-ecoflow.jpg','EcoFlow ad'],spons:['allergy-sponsorship.jpg',''],aud:['ad-grillmates.jpg','McCormick Grill Mates ad'],wt:['ad-elf-sunscreen.jpg','e.l.f. SKIN ad']};
 const phone7d=k=>{const c=IMADS[S.imi%IMADS.length]||IMADS[0],ad=AD7D[k]?`<img class="adimg" src="assets/ads/${AD7D[k][0]}" alt="${AD7D[k][1]}">`:'';
  const inner=k==='im'?`<video src="assets/ads/${c.v}"${c.p?` poster="assets/ads/${c.p}"`:''} autoplay muted loop playsinline preload="auto" aria-label="${c.t} Interactive Marquee"></video>`
   :k==='display'?app7d('74°','Partly sunny',[['1 PM','74°'],['2 PM','75°'],['3 PM','76°']])+ad
-  :k==='spons'?app7d('70°','Sunny weekend').replace(/<\/div>$/,`<div class="spon"><p>Grilling forecast<br>presented by Grill Mates</p><div><span>Sat<b>Ideal</b></span><span>Sun<b>Great</b></span><span>Mon<b>Fair</b></span></div></div></div>`)
+  :k==='spons'?SPONS7
   :k==='aud'?app7d('70°','Sunny weekend',[['Sat','70°'],['Sun','72°'],['Mon','68°']])+ad
   :k==='wt'?app7d('91°','Hot and humid',[['1 PM','91°'],['2 PM','93°'],['3 PM','94°']])+ad:'';
  return `<div class="phone7" style="left:72px;top:28px"><div class="scrn">${inner}</div></div>`};
