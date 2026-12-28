@@ -1376,7 +1376,7 @@ const tabs7=cur=>`<nav class="tabs7" aria-label="Sections">${TABS7.map(([id,l])=
 const k7=(v,u,l,s,cls='')=>`<div class="k7 ${cls}"><b>${v}${u?`<u>${u}</u>`:''}</b><span>${l}</span>${s?`<i>${s}</i>`:''}</div>`;
 const grp=t=>`<p class="grp7">${t}</p>`;
 const FMT7={
- im:{l:'Interactive Marquee',tag:'Showcase',wide:true,s:'A full-screen, premium takeover inside The Weather Channel app.'},
+ im:{l:'Integrated Marquee',tag:'Showcase',wide:true,s:'A full-screen, premium takeover inside The Weather Channel app.'},
  display:{l:'Display',tag:'',s:'Banner and native units across The Weather Channel app and weather.com.'},
  spons:{l:'Sponsorships',tag:'',s:'Own a weather moment: a branded forecast, a season or a severe-weather feature.'},
  aud:{l:'Audience targeting',tag:'',s:'Reach the right people on our platforms, using weather and first-party audiences.'},
@@ -1395,9 +1395,9 @@ const CLAIMS7=[['#1','','most accurate forecaster in the world','ForecastWatch, 
 const WORD7=Object.fromEntries(CLAIMS7.map(c=>[c[2],c[5]])),word7=([v,u,l,,,w])=>w||WORD7[l]||v+u;
 const SZ7=AS+'twc-gtm-sizzle.mp4',SZP7=AS+'twc-gtm-sizzle-poster.jpg';
 const VID7=[{l:'Advertising portfolio',poster:'twc-gtm-sizzle-poster.jpg',src:'twc-gtm-sizzle.mp4'}];
-/* Interactive Marquee showcase: full-screen app recordings from TWC (Dec 21 selects; Moana 2 left out at Disney's request). Sanity's Interactive Marquee creative list replaces these. */
+/* Integrated Marquee showcase: full-screen app recordings from TWC (Dec 21 selects; Moana 2 left out at Disney's request). Sanity's Integrated Marquee creative list replaces these. */
 const IMADS=[
- {v:'im/rei-opt-outside.mp4',p:'im/rei-opt-outside.jpg',t:'REI Opt Outside',g:'Standard',n:'A static execution with a strong brand fit for the Interactive Marquee.'},
+ {v:'im/rei-opt-outside.mp4',p:'im/rei-opt-outside.jpg',t:'REI Opt Outside',g:'Standard',n:'A static execution with a strong brand fit for the Integrated Marquee.'},
  {v:'im/hersheys-smores.mp4',p:'im/hersheys-smores.jpg',t:'Hershey’s S’mores',g:'Standard',n:'Shows indoor or outdoor creative based on the current temperature.'},
  {v:'im/cooper-tires.mp4',p:'im/cooper-tires.jpg',t:'Cooper Tires',g:'Generative animation',n:'Our “endless treadmill” technique: the vehicle stays locked in frame and drives on as the landscape flows by.'},
  {v:'im/target-halloween.mp4',p:'im/target-halloween.jpg',t:'Target Halloween',g:'Generative animation',n:'A holiday build with an animation that would have taken far longer to make by hand.'},
@@ -1409,7 +1409,7 @@ const IMNOTE7='Animations made in-house from clients’ static assets.';
 const slot7=(ad,alt,st='')=>`<div class="adslot7" style="${st}"><span class="bl" style="background-image:url('assets/ads/${ad}')"></span><img src="assets/ads/${ad}" alt="${alt}"></div>`;
 const appTop=(t,c)=>`<div class="app7"><div class="c" style="opacity:.7;margin:0 0 8px">Tampa, FL</div><div class="t">${t}</div><div class="c">${c}</div>`;
 function device7(k){
- if(k==='im'){const c=IMADS[S.imi%IMADS.length]||IMADS[0];return `<div class="im7row"><button class="sidearrow" data-act="im7" data-v="-1" aria-label="Previous creative">‹</button><div class="phone7 imv"><div class="scrn"><video src="assets/ads/${c.v}"${c.p?` poster="assets/ads/${c.p}"`:''} autoplay muted loop playsinline preload="auto" aria-label="${c.t} Interactive Marquee"></video></div></div><button class="sidearrow" data-act="im7" data-v="1" aria-label="Next creative">›</button><div class="imcap7"><p class="grp7" style="margin:0">${c.g}</p><p class="h3" style="margin:12px 0 0">${c.t}</p><p class="tb" style="margin:12px 0 0">${c.n}</p><div class="cdots" style="margin-top:28px">${IMADS.map((_,i)=>`<i class="${i===S.imi?'on':''}"></i>`).join('')}</div>${/animation/i.test(c.g)?`<p class="src7">${IMNOTE7}</p>`:''}</div></div>`}
+ if(k==='im'){const c=IMADS[S.imi%IMADS.length]||IMADS[0];return `<div class="im7row"><button class="sidearrow" data-act="im7" data-v="-1" aria-label="Previous creative">‹</button><div class="phone7 imv"><div class="scrn"><video src="assets/ads/${c.v}"${c.p?` poster="assets/ads/${c.p}"`:''} autoplay muted loop playsinline preload="auto" aria-label="${c.t} Integrated Marquee"></video></div></div><button class="sidearrow" data-act="im7" data-v="1" aria-label="Next creative">›</button><div class="imcap7"><p class="grp7" style="margin:0">${c.g}</p><p class="h3" style="margin:12px 0 0">${c.t}</p><p class="tb" style="margin:12px 0 0">${c.n}</p><div class="cdots" style="margin-top:28px">${IMADS.map((_,i)=>`<i class="${i===S.imi?'on':''}"></i>`).join('')}</div>${/animation/i.test(c.g)?`<p class="src7">${IMNOTE7}</p>`:''}</div></div>`}
  if(k==='display')return `<div class="phone7"><div class="scrn">${appTop('74°','Partly sunny')}<div class="hr"><span>1PM 74°</span><span>2PM 75°</span><span>3PM 76°</span></div>${slot7('ad-ecoflow.jpg','EcoFlow ad','height:220px;margin-top:6px')}<div class="card"></div><div class="card"></div></div></div></div>`;
  if(k==='spons')return `<div class="phone7"><div class="scrn">${appTop('70°','Sunny weekend')}<div style="margin-top:22px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.1)"><div style="padding:12px 16px;font:500 14px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;background:#c8102e;color:#fff">Grilling forecast · presented by Grill Mates</div><div style="display:flex;justify-content:space-between;padding:16px;font:500 18px/1.5 var(--font-sans)"><span>Sat<br><b style="font-size:26px">Ideal</b></span><span>Sun<br><b style="font-size:26px">Great</b></span><span>Mon<br><b style="font-size:26px">Fair</b></span></div></div><div class="card"></div><div class="card"></div></div></div></div>`;
  if(k==='aud')return `<div style="display:flex;align-items:center;gap:40px"><div class="phone7"><div class="scrn">${appTop('70°','Sunny weekend')}<div class="hr"><span>Sat 70°</span><span>Sun 72°</span><span>Mon 68°</span></div>${slot7('ad-grillmates.jpg','McCormick Grill Mates ad','height:220px;margin-top:6px')}<div class="card"></div></div></div></div><div class="aud7"><small>Audience</small><b>Weekend grillers</b><small>Signal</small><b>Sunny, 68 to 71°F</b><small>Where</small><b>High-index ZIPs</b></div></div>`;
@@ -1658,7 +1658,7 @@ const dial7d=()=>{const [v,u]=WHO7.usage.stats[0]||['43','%'],P=Math.max(0,Math.
 const app7d=(t,c,hrs)=>`<div class="app7"><div class="c" style="margin:0 0 6px">Tampa, FL</div><div class="t">${t}</div><div class="c">${c}</div>${hrs?`<div class="hr">${hrs.map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('')}</div>`:''}</div>`;
 const AD7D={display:['ad-ecoflow.jpg','EcoFlow ad'],spons:['ad-grillmates.jpg',''],aud:['ad-grillmates.jpg','McCormick Grill Mates ad'],wt:['ad-elf-sunscreen.jpg','e.l.f. SKIN ad']};
 const phone7d=k=>{const c=IMADS[S.imi%IMADS.length]||IMADS[0],ad=AD7D[k]?`<img class="adimg" src="assets/ads/${AD7D[k][0]}" alt="${AD7D[k][1]}">`:'';
- const inner=k==='im'?`<video src="assets/ads/${c.v}"${c.p?` poster="assets/ads/${c.p}"`:''} autoplay muted loop playsinline preload="auto" aria-label="${c.t} Interactive Marquee"></video>`
+ const inner=k==='im'?`<video src="assets/ads/${c.v}"${c.p?` poster="assets/ads/${c.p}"`:''} autoplay muted loop playsinline preload="auto" aria-label="${c.t} Integrated Marquee"></video>`
   :k==='display'?app7d('74°','Partly sunny',[['1 PM','74°'],['2 PM','75°'],['3 PM','76°']])+ad
   :k==='spons'?app7d('70°','Sunny weekend').replace(/<\/div>$/,`<div class="spon"><p>Grilling forecast<br>presented by Grill Mates</p><div><span>Sat<b>Ideal</b></span><span>Sun<b>Great</b></span><span>Mon<b>Fair</b></span></div></div></div>`)
   :k==='aud'?app7d('70°','Sunny weekend',[['Sat','70°'],['Sun','72°'],['Mon','68°']])+ad

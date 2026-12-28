@@ -72,7 +72,7 @@
 
 {
   name: 'imCreative',
-  title: 'Interactive Marquee creative',
+  title: 'Integrated Marquee creative',
   type: 'object',
   fields: [
     { name: 'title', type: 'string', description: 'Brand and campaign, e.g. REI Opt Outside' },
@@ -95,7 +95,7 @@
     { name: 'onPlatformHeadline', type: 'string' },
     { name: 'onPlatformIntro', type: 'text', rows: 3, description: 'Wrap words in **double asterisks** to make them bold.' },
     { name: 'formats', type: 'array', of: [{ type: 'adFormat' }] },
-    { name: 'imCreatives', title: 'Interactive Marquee showcase', type: 'array', of: [{ type: 'imCreative' }], description: 'The videos in the Interactive Marquee carousel, in order. Leave empty to use the built-in set.' },
+    { name: 'imCreatives', title: 'Integrated Marquee showcase', type: 'array', of: [{ type: 'imCreative' }], description: 'The videos in the Integrated Marquee carousel, in order. Leave empty to use the built-in set.' },
     { name: 'offPlatformButton', type: 'string' },
     { name: 'offPlatformHeadline', type: 'string' },
     { name: 'offPlatformItems', type: 'array', of: [{ type: 'titledItem' }] },
