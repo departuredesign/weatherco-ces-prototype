@@ -4,6 +4,8 @@ The five-tab touchscreen (Prototypes 7, 7b and 7c) reads its copy, stats and ima
 The page is still a static site. Sanity is only read at build time, so the booth never depends on it.
 
 - Studio (where people edit): https://twc-ces-touchscreen.sanity.studio/
+- Guide for editors, with screenshots: `edit/index.html`, live at `/edit` on the site. It's public, so keep account details out of it.
+  It isn't part of `release.json`, so changing it never updates the booth
 - Project: `hlmnre7c`, dataset `production` (public, read-only without a token)
 
 ## How it works
