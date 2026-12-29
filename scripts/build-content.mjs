@@ -109,11 +109,12 @@ function transform(r) {
     who: { users: loop(who.monthlyUsers), usage: loop(who.usage), results: loop(who.proofPoints), showResults: who.showProofPoints !== false, vid: esc(who.videoLabel) },
     work: { ey: esc(work.eyebrow), fmt,
       im: (work.imCreatives || []).filter((c) => c.video && !c.hidden).map((c) => ({ v: asset(c.video, 'ads'), p: asset(c.poster, 'ads'), t: esc(c.title), g: esc(c.group), n: esc(c.note) })),
+      meas: (work.measurementAreas || []).map((m) => [esc(m.title), esc(m.description), esc(m.partners)]),
       on: { btn: esc(work.onPlatformButton), hd: esc(work.onPlatformHeadline), intro: rich(work.onPlatformIntro) },
       off: { btn: esc(work.offPlatformButton), hd: esc(work.offPlatformHeadline), items: (work.offPlatformItems || []).map((i) => [esc(i.title), esc(i.description)]), film: esc(work.filmTitle) },
       data: { btn: esc(work.dataButton), hd: esc(work.dataHeadline), lead: esc(work.dataLead), points: (work.dataPoints || []).map(rich) },
       partners: (work.partners || []).filter((p) => p.logo).map((p) => [asset(p.logo, 'site', { png: true }).replace(/\.png$/, ''), esc(p.name)]) },
-    wired: { ey: esc(wired.eyebrow), hd: [esc(wired.headline), esc(wired.headlineBold)], stats: (wired.stats || []).map(stat), mindLabel: esc(wired.mindsetsLabel), minds },
+    wired: { ey: esc(wired.eyebrow), hd: [esc(wired.headline), esc(wired.headlineBold)], stats: (wired.stats || []).map(stat), sub: esc(wired.subline), mindLabel: esc(wired.mindsetsLabel), minds },
     act: { ey: esc(act.eyebrow), hd: [esc(act.headline), esc(act.headlineBold)], intro: esc(act.intro), foot: esc(act.footnote), uc },
     succ: { ey: esc(succ.eyebrow), hd: [esc(succ.headline), esc(succ.headlineBold)], cases },
   };

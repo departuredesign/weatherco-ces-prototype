@@ -62,6 +62,17 @@
 }
 
 {
+  name: 'measurementArea',
+  title: 'Measurement area',
+  type: 'object',
+  fields: [
+    { name: 'title', type: 'string' },
+    { name: 'description', type: 'text', rows: 2 },
+    { name: 'partners', type: 'string', description: 'Separated by commas' }
+  ]
+}
+
+{
   name: 'partner',
   type: 'object',
   fields: [
@@ -72,7 +83,7 @@
 
 {
   name: 'imCreative',
-  title: 'Interactive Marquee creative',
+  title: 'Integrated Marquee creative',
   type: 'object',
   fields: [
     { name: 'title', type: 'string', description: 'Brand and campaign, e.g. REI Opt Outside' },
@@ -95,7 +106,8 @@
     { name: 'onPlatformHeadline', type: 'string' },
     { name: 'onPlatformIntro', type: 'text', rows: 3, description: 'Wrap words in **double asterisks** to make them bold.' },
     { name: 'formats', type: 'array', of: [{ type: 'adFormat' }] },
-    { name: 'imCreatives', title: 'Interactive Marquee showcase', type: 'array', of: [{ type: 'imCreative' }], description: 'The videos in the Interactive Marquee carousel, in order. Leave empty to use the built-in set.' },
+    { name: 'measurementAreas', title: 'Measurement areas', type: 'array', of: [{ type: 'measurementArea' }], description: 'The list on Measurement Capabilities, in order. Five fit the panel. Leave empty to use the built-in set.' },
+    { name: 'imCreatives', title: 'Integrated Marquee showcase', type: 'array', of: [{ type: 'imCreative' }], description: 'The videos in the Integrated Marquee carousel, in order. Leave empty to use the built-in set.' },
     { name: 'offPlatformButton', type: 'string' },
     { name: 'offPlatformHeadline', type: 'string' },
     { name: 'offPlatformItems', type: 'array', of: [{ type: 'titledItem' }] },
@@ -134,6 +146,7 @@
     { name: 'eyebrow', type: 'string' },
     { name: 'headline', type: 'string' },
     { name: 'headlineBold', title: 'Headline, bold part', type: 'string' },
+    { name: 'subline', title: 'Line under the headline', type: 'text', rows: 2, description: 'Shown in italics' },
     { name: 'stats', type: 'array', of: [{ type: 'stat' }] },
     { name: 'mindsetsLabel', type: 'string' },
     { name: 'mindsets', type: 'array', of: [{ type: 'mindset' }] }
