@@ -24,14 +24,20 @@ Set `CMS_OPTIONAL=1` to build anyway with whatever `content.js` is already there
 
 | Studio document | Drives |
 | --- | --- |
-| 1. Who we are | Tab label, the three loop sections (label, eyebrow, headline, stats), proof points on/off, film label |
+| 1. Who we are | Tab label, the three loop sections (label, headline, stats), proof points on/off |
 | 2. How to work with us | On platform intro and ad formats (show/hide, label, description), the five Measurement Capabilities areas (title, description, partners), the Integrated Marquee showcase (videos, title, group, note), off platform items, data partnerships, partner logos |
 | 3. Wired for Weather | Headline, the italic line under it, the two Neuro-Insight stats, the four mindsets (weather, headline, stat, opportunity, photo) |
-| 4. Weather in action | Headline, intro, footnote, and the ordered list of use cases |
-| Use case | One brief for the Weather Agent: question, audience, three weather conditions (value, unit, label, ring fill), top DMAs, switch on, mindset, channels, creative |
+| 4. Weather in action | Headline, intro, and the ordered list of use cases |
+| Use case | One brief for the Weather Agent: question, audience, three weather conditions (value, unit, label, ring fill), top DMAs, creative |
 | 5. Success stories | Headline and the ordered list of stories |
 | Kiosk settings | Seconds without a touch before "Still exploring?" (45; 15 to 300), and how long its dial counts down (10; 5 to 30). Out-of-range numbers are pulled to the nearest limit, and an empty field uses the default |
-| Success story | Brand, industry, headlines, card stat, story stat, summary, photo, logo |
+| Success story | Brand, headlines, card stat, story stat, summary, photo, logo |
+
+Fields the 7e design doesn't show are `hidden: true` in the schema (Dec 29): every eyebrow, the film label, ad format tag,
+mindsets label, footnote, DMA score, both industry fields, and a use case's audience, index name, switch on, hold spend,
+mindset and channels. Their content is still in Sanity and still goes into `content.js`, because the older designs
+(`?7c`, `?all`) read it. To bring one back, remove `hidden` in `sanity/schema.js` and update the Studio. The photo crop tool is off too,
+since 7e sets photo positions in code.
 
 Proof points: the last stat in the list stays on screen on the left, as a sentence. The others take turns on the right with a big number, in list order. **Slider word** is the word shown for a stat on the slider; when it is empty, the built-in word for that claim is used, or the number.
 
