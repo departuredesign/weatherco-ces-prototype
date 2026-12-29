@@ -797,7 +797,7 @@ button.ph{cursor:pointer}
 /* Measurement Capabilities list, and the italic line under a headline (TWC, Dec 29) */
 .meas7{display:grid;margin-top:14px}.meas7>div{display:grid;grid-template-columns:1fr 316px;gap:36px;align-items:center;min-height:100px;padding:10px 0;border-top:1px solid rgba(0,30,90,.13)}
 .meas7 p{margin:0}.meas7 b{display:block;font:500 27px/34px var(--font-sans)}.meas7 span{display:block;text-wrap:balance;margin-top:2px;font:400 21px/27px var(--font-sans);opacity:.86}.meas7 em{font:400 21px/27px var(--font-sans);font-style:normal;color:var(--royal,var(--accent))}
-.meas7>div:last-child{grid-template-columns:1fr}
+.meas7>div:not(:has(em)){grid-template-columns:1fr}
 .sub7i{font:italic 400 25px/33px var(--font-sans);color:inherit;max-width:820px;margin:16px 0 0;text-wrap:balance}
 .d7e .meas7 b,.d7d .meas7 b{color:var(--navy)}.d7e .sub7i,.d7d .sub7i{color:var(--navy)}
 .d7e .rows>div{border-color:rgba(0,30,90,.13)}.d7e .rows>div:first-child{border-top:0}
